@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Lock, RefreshCw, Search, ShieldCheck, Users, Activity, BookOpen, MessageCircle, Flag, VolumeX, Volume2, Ban, Undo2 } from 'lucide-react';
+import { Lock, RefreshCw, Search, ShieldCheck, Users, Activity, BookOpen, MessageCircle, Flag, VolumeX, Volume2, Ban, Undo2, Lightbulb, ExternalLink, Check, X } from 'lucide-react';
 import './admin.css';
 
 // Site admin dashboard. Everything comes from SECURITY DEFINER RPCs in 034_app_admin.sql,
@@ -11,7 +11,7 @@ const L = {
     kicker: 'لوحة الإشراف', title: 'إدارة الموقع',
     desc: 'نظرة عامة على الموقع والمستخدمين، مع الحفاظ على خصوصية كل واحد.',
     privacy: 'خصوصية المستخدمين محفوظة: اللوحة دي بتعرض أرقام عامة وبيانات أساسية بس. اليوميات والملاحظات والمهام والعادات والصلاة والأذكار والنقاط الشخصية مش ظاهرة لأي مشرف.',
-    tabs: { overview: 'نظرة عامة', users: 'المستخدمين' },
+    tabs: { overview: 'نظرة عامة', users: 'المستخدمين', suggestions: 'اقتراحات المصادر' },
     refresh: 'تحديث', loading: 'جاري التحميل…', denied: 'الصفحة دي للمشرفين بس.', error: 'حصلت مشكلة، جرّبي تاني.',
     users: 'المستخدمين', verified: 'أكدوا الإيميل', new7: 'جداد آخر ٧ أيام', new30: 'جداد آخر ٣٠ يوم',
     active1: 'نشطين النهارده', active7: 'نشطين آخر ٧ أيام', active30: 'نشطين آخر ٣٠ يوم',
@@ -28,12 +28,20 @@ const L = {
     st: { active: 'نشط', banned: 'محظور' }, mutedUntil: 'مكتوم لحد',
     mute: 'كتم ٢٤ ساعة', unmute: 'إلغاء الكتم', ban: 'حظر من المجتمع', unban: 'إلغاء الحظر', sure: 'متأكدة؟ اضغطي تاني',
     done: 'اتنفذ', more: 'عرض المزيد', never: '—',
+    sg: { pending: 'مستنية المراجعة', accepted: 'اتقبلت', rejected: 'اترفضت', empty: 'مفيش اقتراحات هنا.',
+      lesson: 'الدرس', by: 'من', sameLink: n => `${n} أشخاص اقترحوا نفس الرابط`, exists: 'الرابط ده موجود كمصدر في درس تاني',
+      review: 'مراجعة وقبول', accept: 'قبول وإضافة للدرس', reject: 'رفض', rejectNote: 'سبب الرفض (هيظهر لصاحب الاقتراح، اختياري)',
+      title: 'الاسم اللي هيظهر', author: 'صاحبه أو المؤلف', kind: 'النوع', domain: 'المجال', importance: 'مكانه في الدرس', note: 'ملاحظة تحت المصدر في الدرس (اختياري)',
+      kinds: { video: 'فيديو', book: 'كتاب', article: 'مقال', audio: 'صوتي', other: 'تاني' },
+      domains: { general: 'عام', islamic: 'إسلامي', psychological: 'نفسي', scientific: 'علمي' },
+      imp: { enrichment: 'إثراء اختياري', supplementary: 'للتوسع', core: 'أساسي' },
+      open: 'افتحي الرابط', check: 'راجعي المحتوى بنفسك قبل القبول: اللي هيتقبل هيظهر لكل المستخدمين.', accepted_ok: 'اتضاف للدرس', rejected_ok: 'اترفض' },
   },
   en: {
     kicker: 'Admin', title: 'Site administration',
     desc: 'An overview of the site and its users, with everyone’s privacy kept.',
     privacy: 'User privacy is protected: this page shows totals and basic profile details only. Journals, notes, tasks, habits, prayer, adhkar and personal points are never visible to any admin.',
-    tabs: { overview: 'Overview', users: 'Users' },
+    tabs: { overview: 'Overview', users: 'Users', suggestions: 'Resource suggestions' },
     refresh: 'Refresh', loading: 'Loading…', denied: 'This page is for admins only.', error: 'Something went wrong. Try again.',
     users: 'Users', verified: 'Verified email', new7: 'New, last 7 days', new30: 'New, last 30 days',
     active1: 'Active today', active7: 'Active, last 7 days', active30: 'Active, last 30 days',
@@ -50,6 +58,14 @@ const L = {
     st: { active: 'Active', banned: 'Banned' }, mutedUntil: 'Muted until',
     mute: 'Mute 24h', unmute: 'Unmute', ban: 'Ban from community', unban: 'Unban', sure: 'Sure? Click again',
     done: 'Done', more: 'Show more', never: '—',
+    sg: { pending: 'Pending', accepted: 'Accepted', rejected: 'Rejected', empty: 'No suggestions here.',
+      lesson: 'Lesson', by: 'By', sameLink: n => `${n} people suggested this link`, exists: 'This link is already a resource in another lesson',
+      review: 'Review & accept', accept: 'Accept and add to lesson', reject: 'Reject', rejectNote: 'Reason (shown to the suggester, optional)',
+      title: 'Display title', author: 'Creator / author', kind: 'Type', domain: 'Domain', importance: 'Place in lesson', note: 'Note under the resource (optional)',
+      kinds: { video: 'Video', book: 'Book', article: 'Article', audio: 'Audio', other: 'Other' },
+      domains: { general: 'General', islamic: 'Islamic', psychological: 'Psychological', scientific: 'Scientific' },
+      imp: { enrichment: 'Optional enrichment', supplementary: 'To go further', core: 'Core' },
+      open: 'Open link', check: 'Check the content yourself before accepting: accepted links are shown to all users.', accepted_ok: 'Added to the lesson', rejected_ok: 'Rejected' },
   },
 };
 
@@ -179,14 +195,85 @@ function UsersTab({ sb, t, ar, notify }) {
   </section>;
 }
 
+
+function SuggestionCard({ sb, s, t, ar, lang, notify, onDone }) {
+  const g = t.sg, [open, setOpen] = useState(false), [busy, setBusy] = useState(false);
+  const [f, setF] = useState({ title: s.title, author: s.author || '', kind: s.kind, domain: 'general', importance: 'enrichment', note: '', reject: '' });
+  const set = k => e => setF(x => ({ ...x, [k]: e.target.value }));
+  const review = async action => {
+    setBusy(true);
+    const { error } = await sb.rpc('admin_review_suggestion', action === 'accept'
+      ? { p_id: s.id, p_action: 'accept', p_title: f.title, p_author: f.author || null, p_kind: f.kind, p_domain: f.domain, p_importance: f.importance, p_lesson_note: f.note || null }
+      : { p_id: s.id, p_action: 'reject', p_admin_note: f.reject || null });
+    setBusy(false);
+    if (error) { notify?.(t.error); return; }
+    notify?.(action === 'accept' ? g.accepted_ok : g.rejected_ok); onDone();
+  };
+  const thumb = s.youtube_id ? `https://i.ytimg.com/vi/${s.youtube_id}/mqdefault.jpg` : null;
+  return <article className="panel adm-sg">
+    <div className="adm-sg-top">
+      {thumb && <a href={s.url} target="_blank" rel="noreferrer noopener" className="adm-sg-thumb"><img src={thumb} alt="" loading="lazy" /></a>}
+      <div className="adm-sg-main">
+        <small className="adm-muted">{g.lesson}: <bdi>{s.lesson_code}</bdi> · {tr(s.lesson_title, lang)}</small>
+        <h4 dir="auto">{g.kinds[s.kind] || s.kind} · {s.title}</h4>
+        {s.author && <small dir="auto">{s.author}</small>}
+        <a className="adm-sg-url" dir="ltr" href={s.url} target="_blank" rel="noreferrer noopener"><ExternalLink size={12} /> {s.url}</a>
+        {s.note && <p dir="auto" className="adm-sg-note">«{s.note}»</p>}
+        <div className="adm-meta">
+          <span>{g.by}: {s.by_name || '—'} {s.by_code && <code dir="ltr">{s.by_code}</code>}</span>
+          <span>{fmtDate(s.created_at, ar)}</span>
+          {s.same_link_count > 1 && <span className="adm-tag ok">{g.sameLink(num(s.same_link_count, ar))}</span>}
+          {s.existing_resource_id && <span className="adm-tag">{g.exists}</span>}
+          {s.status !== 'pending' && <span className={'adm-tag ' + (s.status === 'accepted' ? 'ok' : 'bad')}>{g[s.status]}</span>}
+          {s.admin_note && <span>· {s.admin_note}</span>}
+        </div>
+      </div>
+      {s.status === 'pending' && !open && <button className="secondary-btn adm-sg-btn" onClick={() => setOpen(true)}>{g.review}</button>}
+    </div>
+    {open && <div className="adm-sg-form stack-form">
+      <p className="adm-privacy"><Lightbulb size={15} /><span>{g.check}</span></p>
+      <div className="form-grid">
+        <label>{g.title}<input dir="auto" maxLength={200} value={f.title} onChange={set('title')} /></label>
+        <label>{g.author}<input dir="auto" maxLength={120} value={f.author} onChange={set('author')} /></label>
+        <label>{g.kind}<select value={f.kind} onChange={set('kind')}>{Object.entries(g.kinds).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label>{g.domain}<select value={f.domain} onChange={set('domain')}>{Object.entries(g.domains).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label>{g.importance}<select value={f.importance} onChange={set('importance')}>{Object.entries(g.imp).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label>{g.note}<input dir="auto" value={f.note} onChange={set('note')} /></label>
+      </div>
+      <div className="adm-sg-actions">
+        <button className="primary-btn" disabled={busy} onClick={() => review('accept')}><Check size={15} /> {g.accept}</button>
+        <input className="adm-sg-reject" dir="auto" maxLength={300} placeholder={g.rejectNote} value={f.reject} onChange={set('reject')} />
+        <button className="danger-btn" disabled={busy} onClick={() => review('reject')}><X size={14} /> {g.reject}</button>
+        <button className="ghost-btn" onClick={() => setOpen(false)}>{ar ? 'إغلاق' : 'Close'}</button>
+      </div>
+    </div>}
+  </article>;
+}
+
+function SuggestionsTab({ sb, t, ar, lang, notify, onCount }) {
+  const [status, setStatus] = useState('pending'), [rows, setRows] = useState(null);
+  const load = useCallback(async () => {
+    const { data, error } = await sb.rpc('admin_list_suggestions', { p_status: status });
+    if (error) { notify?.(t.error); return; }
+    setRows(data); if (status === 'pending') onCount?.(data.length);
+  }, [sb, status]);
+  useEffect(() => { setRows(null); load(); }, [load]);
+  return <>
+    <div className="task-filters adm-tabs">{['pending', 'accepted', 'rejected'].map(k => <button key={k} className={status === k ? 'active' : ''} onClick={() => setStatus(k)}>{t.sg[k]}</button>)}</div>
+    {!rows ? <div className="loading">{t.loading}</div> : !rows.length ? <div className="panel adm-card adm-muted">{t.sg.empty}</div>
+      : <div className="adm-sg-list">{rows.map(s => <SuggestionCard key={s.id} sb={sb} s={s} t={t} ar={ar} lang={lang} notify={notify} onDone={load} />)}</div>}
+  </>;
+}
+
 export default function AdminPage({ sb, lang, notify, onGo }) {
   const ar = lang === 'ar', t = L[ar ? 'ar' : 'en'];
-  const [tab, setTab] = useState('overview'), [o, setO] = useState(null), [denied, setDenied] = useState(false);
+  const [tab, setTab] = useState('overview'), [o, setO] = useState(null), [denied, setDenied] = useState(false), [pending, setPending] = useState(0);
   const load = useCallback(async () => {
     if (!sb) return;
     const { data, error } = await sb.rpc('admin_overview');
     if (error) { if (/not_allowed/.test(error.message)) setDenied(true); else notify?.(t.error); return; }
     setO(data);
+    const sg = await sb.rpc('admin_list_suggestions', { p_status: 'pending' }); if (!sg.error) setPending(sg.data.length);
   }, [sb]);
   useEffect(() => { load(); }, [load]);
   if (denied) return <div className="content"><div className="panel adm-denied"><Lock size={18} />{t.denied}</div></div>;
@@ -195,9 +282,10 @@ export default function AdminPage({ sb, lang, notify, onGo }) {
       <button className="ghost-btn" onClick={load}><RefreshCw size={15} /> {t.refresh}</button></div>
     <p className="adm-privacy"><Lock size={15} /><span>{t.privacy}</span></p>
     <div className="task-filters adm-tabs" role="tablist">
-      {Object.entries(t.tabs).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
+      {Object.entries(t.tabs).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}{k === 'suggestions' && pending > 0 && <span className="adm-count">{num(pending, ar)}</span>}</button>)}
     </div>
     {tab === 'overview' ? (o ? <Overview o={o} t={t} ar={ar} lang={lang} onGo={onGo} /> : <div className="loading">{t.loading}</div>)
-      : <UsersTab sb={sb} t={t} ar={ar} notify={notify} />}
+      : tab === 'users' ? <UsersTab sb={sb} t={t} ar={ar} notify={notify} />
+      : <SuggestionsTab sb={sb} t={t} ar={ar} lang={lang} notify={notify} onCount={setPending} />}
   </div>;
 }
