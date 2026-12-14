@@ -243,7 +243,7 @@
     "en": "Review yourself without self-flagellation or excuses"
    },
    "importance": "supplementary",
-   "launch_phase": 2,
+   "launch_phase": 1,
    "challenge_domain": "SPR",
    "display_order": 3
   },
@@ -311,7 +311,7 @@
     "en": "Rest as part of care, not laziness"
    },
    "importance": "supplementary",
-   "launch_phase": 2,
+   "launch_phase": 1,
    "challenge_domain": "EMO",
    "display_order": 4
   },
@@ -549,7 +549,7 @@
     "en": "Sleep, movement and food"
    },
    "importance": "supplementary",
-   "launch_phase": 2,
+   "launch_phase": 1,
    "challenge_domain": "BOD",
    "display_order": 2
   },
@@ -569,6 +569,23 @@
    "launch_phase": 3,
    "challenge_domain": "LIF",
    "display_order": 3
+  },
+  {
+   "code": "P04-M05",
+   "pillar": "P04",
+   "slug": "brain-and-nervous-system",
+   "title": {
+    "ar": "الدماغ والجهاز العصبي",
+    "en": "The Brain & the Nervous System"
+   },
+   "central_question": {
+    "ar": "كيف يعمل دماغي وجهازي العصبي، وكيف أهدّئه وأحميه؟",
+    "en": "How do my brain and nervous system work, and how do I calm and protect them?"
+   },
+   "importance": "core",
+   "launch_phase": 1,
+   "challenge_domain": "EMO",
+   "display_order": 5
   }
  ],
  "lessons": [
@@ -4571,6 +4588,17 @@
      "why_selected": "من سلسلة البناء التزكوي المكتملة.",
      "link_confidence": "عالية",
      "map_row": 159
+    },
+    {
+     "key": "url:https://binbaz.org.sa/",
+     "display_order": 13,
+     "learning_role": "foundation",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 1,
+     "summary": "موقع الشيخ ابن باز للدروس والفتاوى في العبادات. المخرج: يعرف أين يسأل أهل العلم عن الأحكام. المنصة لا تُفتي.",
+     "why_selected": "السجل 3 كان غير مستخدم.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -4767,6 +4795,17 @@
      "summary": "حوار مع د. أحمد العربي عن الطريق إلى القلب السليم. المخرج: يحدد عملًا قلبيًا يريد تقويته.",
      "why_selected": "من قائمة «تاء توت».",
      "link_confidence": "إضافة النسخة الثانية (توزيع المصادر): اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "url:https://mawred.io/",
+     "display_order": 13,
+     "learning_role": "foundation",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "منصة موارد: دورات وبرامج مبنية على مواد الشيخ أحمد السيد. المخرج: يختار دورة واحدة للتعمق.",
+     "why_selected": "السجل 52 مرتبط بالسجل 1.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -5397,6 +5436,17 @@
      "why_selected": "دورة مجانية متسلسلة قصيرة الحلقات (5 إلى 37 دقيقة) من أخصائي نفسي بمنهج معرفي سلوكي.",
      "link_confidence": "متوسطة: قناة صغيرة، هوية الأخصائي ومؤهله تحتاج تحقق؛ للتثقيف لا التشخيص",
      "map_row": 200
+    },
+    {
+     "key": "yt:obhciS90EWA",
+     "display_order": 17,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "النبوءة التي تحقق نفسها: كيف تصنع توقعاتنا الواقع. المخرج: يراجع توقعًا سلبيًا عن نفسه.",
+     "why_selected": "يكمل أنماط التفكير.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -6045,23 +6095,33 @@
    "display_order": 4,
    "slug": "p04-m04-l04",
    "title": {
-    "ar": "النوم",
-    "en": "Sleep"
+    "ar": "التنفس والتهدئة السريعة",
+    "en": "Breathing and Quick Calming"
    },
    "suggested_week": 16,
-   "estimated_effort_minutes": 16,
+   "estimated_effort_minutes": 9,
    "videos": [
     {
-     "key": "yt:qioJf8Y8828",
+     "key": "yt:ayhDwGyCWso",
      "display_order": 11,
+     "learning_role": "application",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 16,
+     "summary": "التنفس الصحيح وأثره على الهدوء. المخرج: يتدرب على تنفس بطيء دقيقتين مرتين يوميًا.",
+     "why_selected": "الخانة صارت للتهدئة بعد نقل النوم لمكان واحد.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:Byu1cFWYO84",
+     "display_order": 12,
      "learning_role": "application",
      "importance": "supplementary",
      "resource_role": "supplementary",
      "suggested_week": 16,
-     "summary": "عشر عادات لروتين الليل لتحسين النوم. المخرج: يطبق عادة نوم واحدة.",
-     "why_selected": "يربط الراحة بالجسد.",
-     "link_confidence": "متوسطة: يُتحقق من الادعاءات العلمية",
-     "map_row": 232
+     "summary": "التنفس من البطن وعلاقته بالأفكار السلبية. المخرج: يجرب التنفس البطني عند بداية القلق.",
+     "why_selected": "مصدر ثانٍ لنفس النقطة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -6245,6 +6305,17 @@
      "summary": "فخ الهجر: الخوف من فقدان من نحب (من سلسلة فخاخ الحياة). المخرج: يلاحظ أثر هذا الخوف على علاقاته.",
      "why_selected": "عشماوي في العلاقات.",
      "link_confidence": "إضافة النسخة الثانية (توزيع المصادر): اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:73vK6STcuoI",
+     "display_order": 16,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "حلقة توعية قصيرة عن العنف الأسري. المخرج: يعرف أن العنف ليس أمرًا طبيعيًا وأن طلب المساعدة حق.",
+     "why_selected": "المصدر 46 كان غير مستخدم؛ اخترت حلقة التوعية فقط لأن بقية محتواه لا يناسب منطلقات المنصة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -6909,6 +6980,50 @@
      "why_selected": "من نفس السلسلة.",
      "link_confidence": "عالية",
      "map_row": 272
+    },
+    {
+     "key": "yt:dfQxpz8af9I",
+     "display_order": 13,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "مغالطة الخلط بين الارتباط والسببية. المخرج: يراجع خبرًا يخلط بينهما.",
+     "why_selected": "مصادر متعددة لنفس النقطة في خانة واحدة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:6Po1k_yXq9o",
+     "display_order": 14,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "انحياز الإتاحة: لماذا تؤثر القصة أكثر من الأرقام. المخرج: يطلب الرقم قبل الحكم.",
+     "why_selected": "نفس الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:hA2y3DwLYug",
+     "display_order": 15,
+     "learning_role": "reflection",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "أثر دانينغ كروجر: ثقة الجاهل وتواضع العالم. المخرج: يحدد مجالًا يحتاج فيه للتعلم قبل الرأي.",
+     "why_selected": "نفس الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:m678ClZ9La0",
+     "display_order": 16,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "انحياز التأكيد: نبحث عما يؤكد رأينا. المخرج: يقرأ رأيًا مخالفًا بإنصاف.",
+     "why_selected": "نفس الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -7035,6 +7150,17 @@
      "why_selected": "مهم لمن تؤذيه الأفكار القهرية؛ يربط بـP04.",
      "link_confidence": "عالية",
      "map_row": 279
+    },
+    {
+     "key": "yt:TPfQRaUoU1w",
+     "display_order": 14,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 6,
+     "summary": "موقف ستيفن هوكينغ من وجود الله ونقده. المخرج: يفرق بين سلطة العالم في تخصصه ورأيه في الغيب.",
+     "why_selected": "مصدر 16 في خانته الطبيعية.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -7087,6 +7213,28 @@
      "why_selected": "أشهر حلقات البرنامج (5.6 مليون مشاهدة).",
      "link_confidence": "متوسطة: معلومات علمية قديمة (التسعينات)، تُقدم كتأمل لا كمرجع علمي",
      "map_row": 281
+    },
+    {
+     "key": "yt:s1yi6kaR44M",
+     "display_order": 12,
+     "learning_role": "reflection",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 7,
+     "summary": "حلقة من «العلم والإيمان» عن لغة التخاطب في عالم الأحياء. المخرج: يتأمل آية في الخلق.",
+     "why_selected": "نُقلت هنا لتجتمع حلقات «العلم والإيمان» في خانة واحدة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:cKAdi4-4qTg",
+     "display_order": 13,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 7,
+     "summary": "الإنتروبي كدليل على وجود الله. المخرج: يفهم دليلًا عقليًا من الفيزياء.",
+     "why_selected": "مصدر 16 كان شبه غير مستخدم.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -7435,6 +7583,17 @@
      "why_selected": "من أحمد سالم.",
      "link_confidence": "عالية",
      "map_row": 297
+    },
+    {
+     "key": "yt:FQrs9QiwWic",
+     "display_order": 13,
+     "learning_role": "reflection",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 14,
+     "summary": "المقارنة الاجتماعية وأثرها. المخرج: يلاحظ متى يقارن نفسه بغيره على السوشيال ميديا.",
+     "why_selected": "يكمل خانة السوشيال ميديا.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -7850,23 +8009,44 @@
    "display_order": 4,
    "slug": "p07-m03-l04",
    "title": {
-    "ar": "التأمل في الخلق",
-    "en": "Reflecting on Creation"
+    "ar": "العلم في حياتنا اليومية",
+    "en": "Science in Everyday Life"
    },
    "suggested_week": 11,
-   "estimated_effort_minutes": 44,
+   "estimated_effort_minutes": 5,
    "videos": [
     {
-     "key": "yt:s1yi6kaR44M",
+     "key": "yt:z9VlaSRmcWE",
      "display_order": 11,
+     "learning_role": "understanding",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 11,
+     "summary": "لماذا يصعب نطق اللغات الأجنبية: إدراك الكلام. المخرج: يلاحظ كيف يتعلم الدماغ الأصوات.",
+     "why_selected": "تبسيط علمي ممتع.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:shkThcSCWqM",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 11,
+     "summary": "مدخل لعلم فوق الجينات (Epigenetics). المخرج: يفهم أن البيئة والعادات تؤثر في الجسد.",
+     "why_selected": "يكمل الفضول العلمي.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:xSaSS197mGk",
+     "display_order": 13,
      "learning_role": "reflection",
      "importance": "enrichment",
      "resource_role": "supplementary",
      "suggested_week": 11,
-     "summary": "لغة التخاطب في الحيوان. المخرج: يتأمل آية في الخلق.",
-     "why_selected": "ربط العلم بالإيمان.",
-     "link_confidence": "متوسطة: معلومات قديمة، تأمل لا مرجع",
-     "map_row": 319
+     "summary": "السبات عند الكائنات انطلاقًا من قصة أصحاب الكهف. المخرج: يربط بين التأمل في الخلق والعلم.",
+     "why_selected": "ربط لطيف بين القرآن والعلم، للتأمل لا للتفسير.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -8454,6 +8634,17 @@
      "why_selected": "مدخل عام.",
      "link_confidence": "متوسطة: لا يُعد نصيحة مالية، ويُراجع الحكم الشرعي لأي منتج",
      "map_row": 344
+    },
+    {
+     "key": "yt:1V7DVYpnSPs",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "التضخم ببساطة: لماذا تقل قيمة الفلوس. المخرج: يفهم أثر التضخم على مدخراته.",
+     "why_selected": "الدحيح موزع على المال.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -8492,6 +8683,17 @@
      "why_selected": "ربط.",
      "link_confidence": "متوسطة",
      "map_row": 346
+    },
+    {
+     "key": "yt:KpP97oZV1fs",
+     "display_order": 13,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 4,
+     "summary": "محاضرة من هارفارد (بالإنجليزية) عن الدماغ مع قلة النوم. المخرج: يفهم لماذا النوم أساس للتركيز والمزاج.",
+     "why_selected": "يجمع مصادر النوم في خانة واحدة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   },
@@ -8872,6 +9074,346 @@
      "summary": "نص الحديث 42 من الأربعين النووية بالعربية والإنجليزية على Sunnah.com. المخرج: يقرأ نص الحديث قبل الشرح.",
      "why_selected": "مصدر نصوص الحديث في السجل (60).",
      "link_confidence": "إضافة النسخة الثانية (توزيع المصادر): اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P04-M05-L01",
+   "module": "P04-M05",
+   "display_order": 1,
+   "slug": "p04-m05-l01",
+   "title": {
+    "ar": "كيف يعمل دماغك",
+    "en": "How Your Brain Works"
+   },
+   "suggested_week": 1,
+   "estimated_effort_minutes": 28,
+   "videos": [
+    {
+     "key": "yt:3z3xLhexAnA",
+     "display_order": 11,
+     "learning_role": "foundation",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 1,
+     "summary": "رحلة داخل الدماغ: كيف تصنع اللوزة الدماغية الخوف وكيف يهدأ. المخرج: يفهم أن الخوف استجابة جسدية يمكن تهدئتها.",
+     "why_selected": "مدخل مبسط ومرئي للدماغ.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:KoT7SJMzyz0",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 1,
+     "summary": "حوار مطول مع عالم أعصاب عن أسرار الدماغ. المخرج: يختار معلومة واحدة تغير نظرته لنفسه.",
+     "why_selected": "بدون ورق لم يكن مستخدمًا تقريبًا.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:uau3MdbOowU",
+     "display_order": 13,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 1,
+     "summary": "حلقة عن الهرمونات وتأثيرها في المزاج والسلوك. المخرج: يربط بين حالته الجسدية ومشاعره.",
+     "why_selected": "يوزع د. مصطفى محمود على مسار النفس.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P04-M05-L02",
+   "module": "P04-M05",
+   "display_order": 2,
+   "slug": "p04-m05-l02",
+   "title": {
+    "ar": "الجهاز العصبي: من التوتر إلى الهدوء",
+    "en": "The Nervous System: From Stress to Calm"
+   },
+   "suggested_week": 2,
+   "estimated_effort_minutes": 10,
+   "videos": [
+    {
+     "key": "yt:mIGitI5vRK4",
+     "display_order": 11,
+     "learning_role": "application",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 2,
+     "summary": "عادات تنظم الجهاز العصبي وتنقله من التوتر للهدوء. المخرج: يجرب عادة تهدئة واحدة يوميًا لمدة أسبوع.",
+     "why_selected": "عملي وقصير.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:8s3waZw1as0",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 2,
+     "summary": "الضغط العصبي: ماذا يحدث في الجسم تحت الضغط. المخرج: يتعرف على علامات الضغط في جسده.",
+     "why_selected": "حلقة الدحيح على AJ+ كبريت، تبسيط علمي.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P04-M05-L03",
+   "module": "P04-M05",
+   "display_order": 3,
+   "slug": "p04-m05-l03",
+   "title": {
+    "ar": "الدوبامين والمتعة والإدمان",
+    "en": "Dopamine, Pleasure and Addiction"
+   },
+   "suggested_week": 3,
+   "estimated_effort_minutes": 37,
+   "videos": [
+    {
+     "key": "yt:1_5e2flND5g",
+     "display_order": 11,
+     "learning_role": "understanding",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 3,
+     "summary": "الجزء الأول من شرح كتاب «أمة الدوبامين»: كيف تقود المتعة السريعة إلى الإدمان. المخرج: يحدد مصدر متعة سريعة يستهلك وقته.",
+     "why_selected": "سلسلة شرح كتاب كاملة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:ejPGEM3ZZsU",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "ملخص قصير لكتاب «أمة الدوبامين»: عندما تتحول المتعة إلى ألم. المخرج: يفهم التوازن بين اللذة والألم.",
+     "why_selected": "ملخص مختصر لنفس الكتاب من مصدر آخر في نفس الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:cZT9dKrxPJM",
+     "display_order": 13,
+     "learning_role": "application",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "صيام الدوبامين: إعادة ضبط اليوم. المخرج: يجرب يومًا مخففًا من المحفزات.",
+     "why_selected": "تطبيق عملي.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:n1cktysJq9k",
+     "display_order": 14,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "حوار مطول عن الدوبامين وعلاقته بالإدمان والحب. المخرج: يلاحظ متى يبحث عن مكافأة سريعة.",
+     "why_selected": "منعم لم يكن مستخدمًا تقريبًا.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:wNwjd99-AV4",
+     "display_order": 15,
+     "learning_role": "understanding",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 3,
+     "summary": "ملخص كتاب عن أثر الإباحية في الدماغ. المخرج: يفهم كيف تتشكل الدائرة الإدمانية وطريق الخروج منها.",
+     "why_selected": "موضوع حساس ومهم للتعافي؛ مكانه الإثراء.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P04-M05-L04",
+   "module": "P04-M05",
+   "display_order": 4,
+   "slug": "p04-m05-l04",
+   "title": {
+    "ar": "الانتباه في زمن الشاشات",
+    "en": "Attention in the Age of Screens"
+   },
+   "suggested_week": 4,
+   "estimated_effort_minutes": 23,
+   "videos": [
+    {
+     "key": "yt:1hWbccrddAI",
+     "display_order": 11,
+     "learning_role": "understanding",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 4,
+     "summary": "تعفن الدماغ وأثره على الذاكرة والتركيز. المخرج: يقيس وقت الشاشة يومًا واحدًا.",
+     "why_selected": "الحزيمي، بأسلوب قريب.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:V0cwx589Js8",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 4,
+     "summary": "ملخص كتاب «السطحيون»: ماذا يفعل الإنترنت بأدمغتنا. المخرج: يحدد عادة تصفح يريد تقليلها.",
+     "why_selected": "مصدر ثانٍ لنفس النقطة في نفس الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:j5vk174ttG8",
+     "display_order": 13,
+     "learning_role": "application",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 4,
+     "summary": "عادات تقوي الدماغ. المخرج: يختار عادة واحدة يبدأ بها.",
+     "why_selected": "تطبيقي.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:aN8yDfHVUTQ",
+     "display_order": 14,
+     "learning_role": "application",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 4,
+     "summary": "حوار عن إنقاذ النفس من تعفن الدماغ. المخرج: يضع حدًا يوميًا للمحتوى القصير.",
+     "why_selected": "إثراء.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P04-M05-L05",
+   "module": "P04-M05",
+   "display_order": 5,
+   "slug": "p04-m05-l05",
+   "title": {
+    "ar": "الذاكرة: كيف نتذكر وننسى",
+    "en": "Memory: How We Remember and Forget"
+   },
+   "suggested_week": 5,
+   "estimated_effort_minutes": 7,
+   "videos": [
+    {
+     "key": "yt:LpsIXtCN-EM",
+     "display_order": 11,
+     "learning_role": "understanding",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 5,
+     "summary": "حلقة عن فقدان الذاكرة وكيف تتكون الذكريات. المخرج: يفهم أن الذاكرة بناء وليست تسجيلًا.",
+     "why_selected": "الدحيح لم يكن مستخدمًا تقريبًا.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:08AF2au-Y0w",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "ذاكرة اللحظات القوية ولماذا نثق فيها أكثر مما ينبغي. المخرج: يراجع ذكرى قديمة بتواضع.",
+     "why_selected": "يكمل الحلقة السابقة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:ZavCg_DcSiU",
+     "display_order": 13,
+     "learning_role": "application",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "ندوة من ستانفورد (بالإنجليزية) عن روابط الدماغ والتعلم الأفضل. المخرج: يطبق تقنية مراجعة واحدة.",
+     "why_selected": "ستانفورد كان شبه غير مستخدم.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P06-M01-L06",
+   "module": "P06-M01",
+   "display_order": 6,
+   "slug": "p06-m01-l06",
+   "title": {
+    "ar": "التشكك العلمي والمصادر الموثوقة",
+    "en": "Scientific Skepticism and Reliable Sources"
+   },
+   "suggested_week": 5,
+   "estimated_effort_minutes": 14,
+   "videos": [
+    {
+     "key": "yt:OmV0UfDcRVY",
+     "display_order": 11,
+     "learning_role": "foundation",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 5,
+     "summary": "التشكك العلمي: كيف نختبر الادعاءات. المخرج: يسأل «ما الدليل؟» قبل نشر معلومة.",
+     "why_selected": "خانة جديدة لمنهج التحقق.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "yt:YgKyFV8n9Js",
+     "display_order": 12,
+     "learning_role": "understanding",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "مراجعة الأقران وكيف يصبح المصدر موثوقًا. المخرج: يفرق بين دراسة محكّمة ورأي.",
+     "why_selected": "يكمل الخانة.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    }
+   ]
+  },
+  {
+   "code": "P07-M01-L06",
+   "module": "P07-M01",
+   "display_order": 6,
+   "slug": "p07-m01-l06",
+   "title": {
+    "ar": "أين أتعلم مجانًا؟",
+    "en": "Where Can I Learn for Free?"
+   },
+   "suggested_week": 5,
+   "estimated_effort_minutes": 20,
+   "videos": [
+    {
+     "key": "url:https://www.edraak.org/",
+     "display_order": 11,
+     "learning_role": "application",
+     "importance": "core",
+     "resource_role": "core",
+     "suggested_week": 5,
+     "summary": "منصة إدراك: دورات مجانية بالعربية في مجالات كثيرة. المخرج: يسجل في دورة واحدة تناسب هدفه.",
+     "why_selected": "السجل 55 كان غير مستخدم.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "url:https://www.coursera.org/",
+     "display_order": 12,
+     "learning_role": "application",
+     "importance": "supplementary",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "Coursera: دورات جامعية؛ كثير منها يمكن حضوره مجانًا والشهادة قد تكون مدفوعة. المخرج: يجد دورة مجانية في مجاله.",
+     "why_selected": "السجل 54.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
+    },
+    {
+     "key": "url:https://www.udemy.com/",
+     "display_order": 13,
+     "learning_role": "application",
+     "importance": "enrichment",
+     "resource_role": "supplementary",
+     "suggested_week": 5,
+     "summary": "Udemy: دورات متنوعة منها المجاني؛ راجع التقييمات والمدرّس قبل البدء. المخرج: يقارن بين دورتين قبل الاختيار.",
+     "why_selected": "السجل 53.",
+     "link_confidence": "إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد"
     }
    ]
   }
@@ -14336,6 +14878,461 @@
    "registry_no": 14,
    "language": "ar",
    "domain": "general"
+  },
+  {
+   "key": "yt:3z3xLhexAnA",
+   "type": "video",
+   "video_id": "3z3xLhexAnA",
+   "url": "https://www.youtube.com/watch?v=3z3xLhexAnA",
+   "title": "رحلة داخل دماغك: كيف تصنع اللوزة الدماغية خوفنا؟ وكيف نكسره؟",
+   "channel": "AJ+ كبريت",
+   "minutes": 28,
+   "format": "فيديو",
+   "registry_no": 32,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:KoT7SJMzyz0",
+   "type": "video",
+   "video_id": "KoT7SJMzyz0",
+   "url": "https://www.youtube.com/watch?v=KoT7SJMzyz0",
+   "title": "أسرار الدماغ كما يشرحها عالم أعصاب | د.جاسم الهاشل | بودكاست بدون ورق",
+   "channel": "بودكاست بدون ورق",
+   "minutes": 138,
+   "format": "فيديو",
+   "registry_no": 43,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:uau3MdbOowU",
+   "type": "video",
+   "video_id": "uau3MdbOowU",
+   "url": "https://www.youtube.com/watch?v=uau3MdbOowU",
+   "title": "رحلة مذهلة داخل الهرمونات كيف تتحكم في كل جانب من حياتنا | الدكتور مصطفى محمود رحمه الله",
+   "channel": "القناة الرسمية للدكتور مصطفى محمود",
+   "minutes": 41,
+   "format": "فيديو",
+   "registry_no": 33,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:mIGitI5vRK4",
+   "type": "video",
+   "video_id": "mIGitI5vRK4",
+   "url": "https://www.youtube.com/watch?v=mIGitI5vRK4",
+   "title": "عادات تنظم جهازك العصبي - من التوتر للهدوء",
+   "channel": "عبدالله العلاوي",
+   "minutes": 10,
+   "format": "فيديو",
+   "registry_no": 35,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:8s3waZw1as0",
+   "type": "video",
+   "video_id": "8s3waZw1as0",
+   "url": "https://www.youtube.com/watch?v=8s3waZw1as0",
+   "title": "الدحيح - الضغط العصبي",
+   "channel": "AJ+ كبريت",
+   "minutes": 16,
+   "format": "فيديو",
+   "registry_no": 32,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:1_5e2flND5g",
+   "type": "video",
+   "video_id": "1_5e2flND5g",
+   "url": "https://www.youtube.com/watch?v=1_5e2flND5g",
+   "title": "الإدمان يعطّل حياتك ويقتل أهدافك - كتاب أمة الدوبامين - الجزء الأول - دوباميكافين",
+   "channel": "دوباميكافين Dupamicaffeine",
+   "minutes": 37,
+   "format": "فيديو",
+   "registry_no": 41,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:ejPGEM3ZZsU",
+   "type": "video",
+   "video_id": "ejPGEM3ZZsU",
+   "url": "https://www.youtube.com/watch?v=ejPGEM3ZZsU",
+   "title": "عندما تتحول المتعة لألم 😵‍💫، كتاب: امة الدوبامين #أخضر",
+   "channel": "أخضر",
+   "minutes": 13,
+   "format": "فيديو",
+   "registry_no": 42,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:cZT9dKrxPJM",
+   "type": "video",
+   "video_id": "cZT9dKrxPJM",
+   "url": "https://www.youtube.com/watch?v=cZT9dKrxPJM",
+   "title": "صيام الدوبامين - إعادة ضبط حياتك",
+   "channel": "عبدالله العلاوي",
+   "minutes": 11,
+   "format": "فيديو",
+   "registry_no": 35,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:n1cktysJq9k",
+   "type": "video",
+   "video_id": "n1cktysJq9k",
+   "url": "https://www.youtube.com/watch?v=n1cktysJq9k",
+   "title": "    الدوبامين:السر الخفي وراء الإدمان والحب و صيام الدوبامين | بودكاست عقلية | د.منعم",
+   "channel": "مُنعم - Moneim",
+   "minutes": 57,
+   "format": "فيديو",
+   "registry_no": 37,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:wNwjd99-AV4",
+   "type": "video",
+   "video_id": "wNwjd99-AV4",
+   "url": "https://www.youtube.com/watch?v=wNwjd99-AV4",
+   "title": "دماغك تحت تأثير الإباحية - كتاب جاري ويلسون",
+   "channel": "أخضر",
+   "minutes": 14,
+   "format": "فيديو",
+   "registry_no": 42,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:1hWbccrddAI",
+   "type": "video",
+   "video_id": "1hWbccrddAI",
+   "url": "https://www.youtube.com/watch?v=1hWbccrddAI",
+   "title": "كيف يحدث تعفن الدماغ؟ وتأثيره على الذاكرة! - مشورة الموسم الثاني مع ياسر الحزيمي | الحلقة الخامسة",
+   "channel": "مشورة",
+   "minutes": 23,
+   "format": "فيديو",
+   "registry_no": 28,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:V0cwx589Js8",
+   "type": "video",
+   "video_id": "V0cwx589Js8",
+   "url": "https://www.youtube.com/watch?v=V0cwx589Js8",
+   "title": "أنقذ نفسك من تعفن الدماغ🤯 - كتاب: السطحيون: ما تفعله شبكة الانترنت بأدمغتنا #أخضر",
+   "channel": "أخضر",
+   "minutes": 14,
+   "format": "فيديو",
+   "registry_no": 42,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:j5vk174ttG8",
+   "type": "video",
+   "video_id": "j5vk174ttG8",
+   "url": "https://www.youtube.com/watch?v=j5vk174ttG8",
+   "title": "عادات تقوي دماغك - ابدأها الآن",
+   "channel": "عبدالله العلاوي",
+   "minutes": 12,
+   "format": "فيديو",
+   "registry_no": 35,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:aN8yDfHVUTQ",
+   "type": "video",
+   "video_id": "aN8yDfHVUTQ",
+   "url": "https://www.youtube.com/watch?v=aN8yDfHVUTQ",
+   "title": "انقذ نفسك من تعفن الدماغ | د.منعم | بودكاست عقلية",
+   "channel": "مُنعم - Moneim",
+   "minutes": 43,
+   "format": "فيديو",
+   "registry_no": 37,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:LpsIXtCN-EM",
+   "type": "video",
+   "video_id": "LpsIXtCN-EM",
+   "url": "https://www.youtube.com/watch?v=LpsIXtCN-EM",
+   "title": "الدحيح  | الذاكرة الماكرة (Anterograde Amnesia)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 7,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:08AF2au-Y0w",
+   "type": "video",
+   "video_id": "08AF2au-Y0w",
+   "url": "https://www.youtube.com/watch?v=08AF2au-Y0w",
+   "title": "الدحيح  | زي ما يكون امبارح (Flashbulb Memory)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 8,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:ZavCg_DcSiU",
+   "type": "video",
+   "video_id": "ZavCg_DcSiU",
+   "url": "https://www.youtube.com/watch?v=ZavCg_DcSiU",
+   "title": "Stanford Webinar - Strong Brain Connections = Better Learning",
+   "channel": "Stanford Online",
+   "minutes": 44,
+   "format": "فيديو",
+   "registry_no": 57,
+   "language": "en",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:KpP97oZV1fs",
+   "type": "video",
+   "video_id": "KpP97oZV1fs",
+   "url": "https://www.youtube.com/watch?v=KpP97oZV1fs",
+   "title": "The Sleep-Deprived Human Brain | Nora Volkow || Radcliffe Institute",
+   "channel": "Harvard University",
+   "minutes": 82,
+   "format": "فيديو",
+   "registry_no": 56,
+   "language": "en",
+   "domain": "general"
+  },
+  {
+   "key": "yt:ayhDwGyCWso",
+   "type": "video",
+   "video_id": "ayhDwGyCWso",
+   "url": "https://www.youtube.com/watch?v=ayhDwGyCWso",
+   "title": "التنفس الصحيح | ياسر الحزيمي",
+   "channel": "ياسر الحزيمي | القناة الرسمية",
+   "minutes": 9,
+   "format": "فيديو",
+   "registry_no": 28,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:Byu1cFWYO84",
+   "type": "video",
+   "video_id": "Byu1cFWYO84",
+   "url": "https://www.youtube.com/watch?v=Byu1cFWYO84",
+   "title": "الافكار السلبية تأتي من التنفس السطحي وعندما نتنفس من البطن لدقائق يرحل التفكير السلبي",
+   "channel": "الدكتورة ريم الزعبي",
+   "minutes": 7,
+   "format": "فيديو",
+   "registry_no": 25,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:cKAdi4-4qTg",
+   "type": "video",
+   "video_id": "cKAdi4-4qTg",
+   "url": "https://www.youtube.com/watch?v=cKAdi4-4qTg",
+   "title": "الإنتروبي دليل على وجود الله",
+   "channel": "الدعوة الإسلامية eld3wah",
+   "minutes": 18,
+   "format": "فيديو",
+   "registry_no": 16,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:z9VlaSRmcWE",
+   "type": "video",
+   "video_id": "z9VlaSRmcWE",
+   "url": "https://www.youtube.com/watch?v=z9VlaSRmcWE",
+   "title": "الدحيح | ليه ما بنتكلمش زي الاجانب؟ (Speech Perception)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 5,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:shkThcSCWqM",
+   "type": "video",
+   "video_id": "shkThcSCWqM",
+   "url": "https://www.youtube.com/watch?v=shkThcSCWqM",
+   "title": "الدحيح  | ابن مجدي عبد الغني  (Epigenetics)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 4,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:xSaSS197mGk",
+   "type": "video",
+   "video_id": "xSaSS197mGk",
+   "url": "https://www.youtube.com/watch?v=xSaSS197mGk",
+   "title": "الدحيح  | اصحاب الكهف (Hibernation)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 7,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:dfQxpz8af9I",
+   "type": "video",
+   "video_id": "dfQxpz8af9I",
+   "url": "https://www.youtube.com/watch?v=dfQxpz8af9I",
+   "title": "الدحيح | السبب؟ (Correlation-Causation Fallacy)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 7,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:6Po1k_yXq9o",
+   "type": "video",
+   "video_id": "6Po1k_yXq9o",
+   "url": "https://www.youtube.com/watch?v=6Po1k_yXq9o",
+   "title": "الدحيح  | القصة المؤثرة (Availability Heuristic)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 10,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:hA2y3DwLYug",
+   "type": "video",
+   "video_id": "hA2y3DwLYug",
+   "url": "https://www.youtube.com/watch?v=hA2y3DwLYug",
+   "title": "الدحيح  |  بوشكاش و الانتخابات (Dunning-Kruger Effect)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 7,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:m678ClZ9La0",
+   "type": "video",
+   "video_id": "m678ClZ9La0",
+   "url": "https://www.youtube.com/watch?v=m678ClZ9La0",
+   "title": "الدحيح  | ده بيأكد كلامي (Ideological Speciation)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 10,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:OmV0UfDcRVY",
+   "type": "video",
+   "video_id": "OmV0UfDcRVY",
+   "url": "https://www.youtube.com/watch?v=OmV0UfDcRVY",
+   "title": "الدحيح  | الفيزياء في شارع الهرم (Skepticism)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 14,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:YgKyFV8n9Js",
+   "type": "video",
+   "video_id": "YgKyFV8n9Js",
+   "url": "https://www.youtube.com/watch?v=YgKyFV8n9Js",
+   "title": "الدحيح  | مصدر موثوق (Peer Review)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 9,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:obhciS90EWA",
+   "type": "video",
+   "video_id": "obhciS90EWA",
+   "url": "https://www.youtube.com/watch?v=obhciS90EWA",
+   "title": "الدحيح  | الكفتجي (Self-fulfilling Prophecy)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 6,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:FQrs9QiwWic",
+   "type": "video",
+   "video_id": "FQrs9QiwWic",
+   "url": "https://www.youtube.com/watch?v=FQrs9QiwWic",
+   "title": "(Social Comparison) الدحيح  | يانا يا مافيش",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 8,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:1V7DVYpnSPs",
+   "type": "video",
+   "video_id": "1V7DVYpnSPs",
+   "url": "https://www.youtube.com/watch?v=1V7DVYpnSPs",
+   "title": "الدحيح  | مش الفلوس يا موكوس (Inflation)",
+   "channel": "Da7ee7 - الدحيح",
+   "minutes": 9,
+   "format": "فيديو",
+   "registry_no": 38,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "yt:73vK6STcuoI",
+   "type": "video",
+   "video_id": "73vK6STcuoI",
+   "url": "https://www.youtube.com/watch?v=73vK6STcuoI",
+   "title": "سمعتوها مني - الحلقة 7 - عن العنف الأسري",
+   "channel": "Khateera خطيرة",
+   "minutes": 6,
+   "format": "فيديو",
+   "registry_no": 46,
+   "language": "ar",
+   "domain": "psychological"
+  },
+  {
+   "key": "yt:TPfQRaUoU1w",
+   "type": "video",
+   "video_id": "TPfQRaUoU1w",
+   "url": "https://www.youtube.com/watch?v=TPfQRaUoU1w",
+   "title": "موقف ستيفن هوكينغ من وجود الله",
+   "channel": "الدعوة الإسلامية eld3wah",
+   "minutes": 41,
+   "format": "فيديو",
+   "registry_no": 16,
+   "language": "ar",
+   "domain": "general"
   }
  ],
  "links": [
@@ -14350,6 +15347,66 @@
    "registry_no": 19,
    "language": "ar",
    "domain": "psychological"
+  },
+  {
+   "key": "url:https://binbaz.org.sa/",
+   "type": "website",
+   "url": "https://binbaz.org.sa/",
+   "title": "موقع الشيخ عبد العزيز بن باز",
+   "channel": "موقع الشيخ عبد العزيز بن باز",
+   "minutes": null,
+   "format": "موقع فتاوى ودروس",
+   "registry_no": 3,
+   "language": "ar",
+   "domain": "islamic"
+  },
+  {
+   "key": "url:https://mawred.io/",
+   "type": "website",
+   "url": "https://mawred.io/",
+   "title": "منصة موارد: دورات وبرامج مبنية على مواد الشيخ أحمد السيد",
+   "channel": "Mawred",
+   "minutes": null,
+   "format": "منصة دورات",
+   "registry_no": 52,
+   "language": "ar",
+   "domain": "islamic"
+  },
+  {
+   "key": "url:https://www.edraak.org/",
+   "type": "website",
+   "url": "https://www.edraak.org/",
+   "title": "منصة إدراك: دورات مجانية بالعربية",
+   "channel": "إدراك",
+   "minutes": null,
+   "format": "منصة دورات",
+   "registry_no": 55,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "url:https://www.coursera.org/",
+   "type": "website",
+   "url": "https://www.coursera.org/",
+   "title": "Coursera: دورات جامعية (التعلم المجاني أو Audit)",
+   "channel": "Coursera",
+   "minutes": null,
+   "format": "منصة دورات",
+   "registry_no": 54,
+   "language": "ar",
+   "domain": "general"
+  },
+  {
+   "key": "url:https://www.udemy.com/",
+   "type": "website",
+   "url": "https://www.udemy.com/",
+   "title": "Udemy: دورات (منها المجاني)",
+   "channel": "Udemy",
+   "minutes": null,
+   "format": "منصة دورات",
+   "registry_no": 53,
+   "language": "ar",
+   "domain": "general"
   },
   {
    "key": "url:https://quran.com/1",
