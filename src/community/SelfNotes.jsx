@@ -29,7 +29,7 @@ L.ar_f = { ...L.ar,
   desc: 'شات مع نفسك: فكرة، لينك، حاجة عايزة تفتكريها. محدش يقدر يشوفها غيرك.',
   private: 'خاص بيكي بس', placeholder: 'اكتبي ملاحظة… (Enter للحفظ، Shift+Enter لسطر جديد)',
   empty: 'لسه مفيش ملاحظات. اكتبي أول واحدة تحت.', search: 'دوّري في ملاحظاتك',
-  deleteConfirm: 'تمسحي الملاحظة دي؟', signIn: 'سجّلي الدخول عشان تحفظي ملاحظاتك.', error: 'حصلت مشكلة، جرّبي تاني.' };
+  deleteConfirm: 'تمسحي الملاحظة دي؟', signIn: 'سجّل الدخول عشان تحفظ ملاحظاتك.', error: 'حصلت مشكلة، جرّبي تاني.' };
 const linkify = s => s.split(/(https?:\/\/[^\s]+)/g).map((p, i) => /^https?:\/\//.test(p)
   ? <a key={i} href={p} target="_blank" rel="noopener noreferrer" dir="ltr">{p}</a> : p);
 const stamp = (iso, lang) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
