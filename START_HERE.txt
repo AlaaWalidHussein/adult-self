@@ -1,0 +1,15 @@
+Adult Self v0.8.6 — Complete Project
+
+IMPORTANT: This archive is already the project root. package.json is beside this file.
+
+1) Extract the ZIP.
+2) Open the extracted folder in VS Code (the folder containing package.json).
+3) Open Terminal and run:
+   npm.cmd install
+   npm.cmd run dev
+
+Production build check:
+   npm.cmd run build
+
+The .env file is included for local Supabase connection. Do not publish it or share it.
+The .env.example file contains placeholders only.
