@@ -19,7 +19,7 @@
 .devotion-prayer.done{background:#eef6f0;border-color:#cfe3d6}
 .devotion-prayer-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:20px}
 .devotion-prayer-top b{font-size:13px}
-.devotion-prayer time{font:600 16px 'Readex Pro',sans-serif;color:#1d3431;direction:ltr;text-align:start}
+.devotion-prayer time{font:600 16px 'Tajawal',sans-serif;color:#1d3431;direction:ltr;text-align:start}
 [dir=rtl] .devotion-prayer time{text-align:right}
 .devotion-badge{font-size:9px;font-weight:700;background:#245a50;color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
 .devotion-badge.soft{background:#e6efe9;color:#3c6b5d}
@@ -72,7 +72,7 @@
 .devotion-adhkar-list{display:grid;gap:10px}
 .devotion-dhikr{border:1px solid #e6ede7;border-radius:12px;padding:12px 14px;background:#fff}
 .devotion-dhikr.full{background:#f3f9f5;border-color:#cfe3d6}
-.devotion-dhikr-text{font-family:'Amiri','Noto Naskh Arabic','Readex Pro',serif;font-size:19px;line-height:2.05;margin:0;white-space:pre-line;text-align:right;color:#1d3431}
+.devotion-dhikr-text{font-family:'Amiri','Noto Naskh Arabic','Tajawal',serif;font-size:19px;line-height:2.05;margin:0;white-space:pre-line;text-align:right;color:#1d3431}
 .devotion-dhikr-meaning{font-size:12px;line-height:1.7;color:#5f7169;margin:8px 0 0}
 .devotion-dhikr-note{font-size:11px;line-height:1.7;color:#8a7a52;background:#fffaf0;border-radius:8px;padding:6px 9px;margin:8px 0 0}
 .devotion-dhikr-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
