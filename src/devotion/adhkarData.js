@@ -7,6 +7,37 @@
 // English lines are approximate meanings, not scripture; they need human review before publishing.
 export const ADHKAR = [
  {
+  "id": "ayat_kursi",
+  "when": "both",
+  "count": 1,
+  "text": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴿٢٥٥﴾",
+  "quran": "البقرة (2): 255",
+  "meaning_en": "Ayat al-Kursi (al-Baqarah 2:255): Allah, there is no god but Him, the Ever-Living, the Sustainer of all; neither drowsiness nor sleep overtakes Him... (meaning, approximate)",
+  "note": {
+   "ar": "في حديث أُبيّ بن كعب رضي الله عنه: «من قالها حين يمسي أُجير منّا حتى يصبح»، صحّحه الألباني. ويذكرها حصن المسلم في أذكار الصباح والمساء. وللتدبّر: تفسير الشيخ الشعراوي للآية.",
+   "en": "In the hadith of Ubayy ibn Ka'b: \"whoever recites it in the evening is protected from us until morning\" (graded sahih by al-Albani). Hisn al-Muslim lists it for morning and evening."
+  },
+  "sources": [
+   {
+    "book": "nasai_kubra",
+    "num": null,
+    "ar": "السنن الكبرى للنسائي، والطبراني؛ صحيح الترغيب والترهيب 662",
+    "en": "al-Nasa'i (al-Kubra) and al-Tabarani; Sahih al-Targhib 662",
+    "url": "https://en.tohed.com/hadith/sahih-al-targhib-wat-tarhib/662/",
+    "grades": [
+     "Al-Albani: Sahih"
+    ]
+   }
+  ],
+  "tafsir": [
+   {
+    "ar": "تفسير الشعراوي للآية 255 من سورة البقرة",
+    "en": "al-Sha'rawi's tafsir of al-Baqarah 2:255 (Arabic)",
+    "url": "https://www.masrawy.com/islameyat/quran-ayt_elyoum/details/2015/6/16/602579/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D9%88%D9%8A-%D9%84%D9%84%D8%A2%D9%8A%D8%A9-255-%D9%85%D9%86-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9"
+   }
+  ]
+ },
+ {
   "id": "ikhlas_muawwidhat",
   "when": "both",
   "count": 3,
@@ -38,7 +69,8 @@ export const ADHKAR = [
      "Al-Albani: Hasan"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "asbahna_mulk",
@@ -60,7 +92,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2723",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "amsayna_mulk",
@@ -79,7 +112,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2723",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "bika_asbahna",
@@ -100,7 +134,8 @@ export const ADHKAR = [
      "Al-Albani: Sahih"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "bika_amsayna",
@@ -121,7 +156,8 @@ export const ADHKAR = [
      "Al-Albani: Sahih"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "sayyid_istighfar",
@@ -140,7 +176,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/bukhari:6306",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "alim_ghayb",
@@ -171,7 +208,8 @@ export const ADHKAR = [
      "Al-Albani: Sahih"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "afiyah",
@@ -202,7 +240,8 @@ export const ADHKAR = [
      "Al-Albani: Sahih"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "bismillah_yadurr",
@@ -233,7 +272,8 @@ export const ADHKAR = [
      "Al-Albani: Hasan Sahih"
     ]
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "subhan_adad",
@@ -255,7 +295,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2726",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "audhu_kalimat",
@@ -277,7 +318,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2709",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "subhan_bihamdih_100",
@@ -296,7 +338,8 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2692",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  },
  {
   "id": "tahlil_100",
@@ -326,6 +369,7 @@ export const ADHKAR = [
     "url": "https://sunnah.com/muslim:2691",
     "grades": []
    }
-  ]
+  ],
+  "tafsir": []
  }
 ];
