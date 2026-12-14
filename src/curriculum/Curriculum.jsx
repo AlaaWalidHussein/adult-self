@@ -1,0 +1,217 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
+import './curriculum.css';
+
+const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
+
+const ROLE = {
+  foundation: ['تأسيس', 'Foundation'],
+  understanding: ['فهم', 'Understanding'],
+  application: ['تطبيق', 'Application'],
+  reflection: ['مراجعة وتأمل', 'Review & reflection'],
+};
+const IMPORTANCE = {
+  core: ['الأساسي في الدرس', 'Core for this lesson'],
+  supplementary: ['للتوسع', 'To go further'],
+  enrichment: ['إثراء اختياري', 'Optional enrichment'],
+};
+const IMPORTANCE_ORDER = ['core', 'supplementary', 'enrichment'];
+
+const DEMO = {
+  pillars: [{ id: 'p1', code: 'P01', title: { ar: 'الأساس الروحي والهوية الإسلامية', en: 'Spiritual Foundation & Islamic Identity' }, display_order: 1 }],
+  modules: [{ id: 'm1', pillar_id: 'p1', code: 'P01-M01', title: { ar: 'فهم العبودية', en: 'Understanding Servitude' }, display_order: 1 }],
+  lessons: [
+    { id: 'l1', module_id: 'm1', code: 'P01-M01-L01', title: { ar: 'لماذا أنا هنا؟', en: 'Why Am I Here?' }, display_order: 1, suggested_week: 1, estimated_effort_minutes: 30 },
+    { id: 'l2', module_id: 'm1', code: 'P01-M01-L02', title: { ar: 'ما معنى العبادة؟', en: 'What Does Worship Mean?' }, display_order: 2, suggested_week: 1, estimated_effort_minutes: 30 },
+  ],
+};
+
+// Loads the published curriculum (RLS returns only published rows to users).
+function useCurriculum(sb, demo) {
+  const [state, setState] = useState({ pillars: [], modules: [], lessons: [], loading: !!sb });
+  useEffect(() => {
+    if (demo || !sb) { setState({ ...DEMO, loading: false }); return; }
+    let live = true;
+    (async () => {
+      const [p, m, l] = await Promise.all([
+        sb.from('pillars').select('id,code,title,description,display_order').eq('status', 'published').order('display_order'),
+        sb.from('modules').select('id,pillar_id,code,title,central_question,display_order,importance,launch_phase').eq('status', 'published').order('display_order'),
+        sb.from('lessons').select('id,module_id,code,title,display_order,suggested_week,estimated_effort_minutes').eq('status', 'published').order('display_order'),
+      ]);
+      if (live) setState({ pillars: p.data || [], modules: m.data || [], lessons: l.data || [], loading: false });
+    })();
+    return () => { live = false; };
+  }, [sb, demo]);
+  return state;
+}
+
+function minutesLabel(n, ar) {
+  if (!n) return '';
+  if (n < 60) return ar ? `${n} د` : `${n} min`;
+  const h = Math.floor(n / 60), m = n % 60;
+  return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
+}
+
+export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
+  const ar = lang === 'ar';
+  const [items, setItems] = useState(null);
+  useEffect(() => {
+    if (demo || !sb) { setItems([]); return; }
+    let live = true;
+    sb.from('lesson_resources')
+      .select('display_order,resource_role,importance,learning_role,suggested_week,lesson_notes,why_selected,resources(id,title,author,direct_url,youtube_video_id,duration_minutes,content_format,resource_type)')
+      .eq('lesson_id', lesson.id)
+      .order('display_order')
+      .then(({ data }) => { if (live) setItems((data || []).filter(x => x.resources)); });
+    return () => { live = false; };
+  }, [sb, demo, lesson.id]);
+
+  const groups = useMemo(() => {
+    const g = {};
+    (items || []).forEach(x => { const k = x.importance || (x.resource_role === 'core' ? 'core' : 'supplementary'); (g[k] = g[k] || []).push(x); });
+    return IMPORTANCE_ORDER.filter(k => g[k]).map(k => [k, g[k]]).concat(Object.keys(g).filter(k => !IMPORTANCE_ORDER.includes(k)).map(k => [k, g[k]]));
+  }, [items]);
+
+  const Back = ar ? ArrowRight : ArrowLeft;
+  return (
+    <div className="lesson-detail">
+      <button className="ghost-btn lesson-back" onClick={onBack}><Back size={16} />{ar ? 'رجوع للدروس' : 'Back to lessons'}</button>
+      <header className="panel lesson-detail-head">
+        <small>{lesson.code}{module ? ` · ${tr(module.title, lang)}` : ''}</small>
+        <h2>{tr(lesson.title, lang)}</h2>
+        <div className="lesson-detail-meta">
+          {lesson.suggested_week && <span><CalendarDays size={14} />{ar ? `الأسبوع المقترح ${lesson.suggested_week}` : `Suggested week ${lesson.suggested_week}`}</span>}
+          {lesson.estimated_effort_minutes ? <span><Clock3 size={14} />{ar ? 'المدة المقترحة: ' : 'Suggested time: '}{minutesLabel(lesson.estimated_effort_minutes, ar)}</span> : null}
+        </div>
+        {module?.central_question && tr(module.central_question, lang) && <p className="lesson-question">{tr(module.central_question, lang)}</p>}
+      </header>
+      {items === null && <div className="loading">{ar ? 'بنجهّز الدرس…' : 'Preparing the lesson…'}</div>}
+      {items && !items.length && <div className="empty-inline">{ar ? 'مفيش مواد منشورة للدرس ده لسه.' : 'No published materials for this lesson yet.'}</div>}
+      {groups.map(([k, list]) => (
+        <section className="lesson-video-group" key={k}>
+          <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}</h3>
+          {list.map(x => {
+            const r = x.resources;
+            const thumb = r.youtube_video_id ? `https://i.ytimg.com/vi/${r.youtube_video_id}/mqdefault.jpg` : null;
+            return (
+              <article className="panel lesson-video" key={r.id}>
+                {thumb && <a className="lesson-video-thumb" href={r.direct_url} target="_blank" rel="noreferrer noopener"><img src={thumb} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} /><PlayCircle size={30} /></a>}
+                <div className="lesson-video-body">
+                  <div className="lesson-video-tags">
+                    {x.learning_role && <span className={'role-chip role-' + x.learning_role}>{ROLE[x.learning_role]?.[ar ? 0 : 1] || x.learning_role}</span>}
+                    {r.duration_minutes ? <span><Clock3 size={13} />{minutesLabel(r.duration_minutes, ar)}</span> : null}
+                    {tr(r.content_format, lang) && <span dir="auto">{tr(r.content_format, lang)}</span>}
+                  </div>
+                  <h4 dir="auto">{tr(r.title, lang)}</h4>
+                  {r.author && <small dir="auto" className="lesson-video-author">{r.author}</small>}
+                  {tr(x.lesson_notes, lang) && <p dir="auto">{tr(x.lesson_notes, lang)}</p>}
+                  {r.direct_url && <a className="secondary-btn lesson-video-link" href={r.direct_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{ar ? 'شاهد على يوتيوب' : 'Watch on YouTube'}</a>}
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      ))}
+      {items && items.length > 0 && <p className="tasks-footnote">{ar ? 'الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.' : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
+    </div>
+  );
+}
+
+function PillarChips({ pillars, value, onChange, lang, t }) {
+  if (pillars.length < 2) return null;
+  return (
+    <div className="task-filters curriculum-pillars">
+      <button className={!value ? 'active' : ''} onClick={() => onChange('')}>{t.all}</button>
+      {pillars.map(p => <button key={p.id} className={value === p.id ? 'active' : ''} onClick={() => onChange(p.id)} title={tr(p.title, lang)}>{p.code}</button>)}
+    </div>
+  );
+}
+
+export function LearningCenter({ sb, lang, t, demo, PageHead, Empty }) {
+  const ar = lang === 'ar';
+  const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
+  const [query, setQuery] = useState('');
+  const [pillar, setPillar] = useState('');
+  const [open, setOpen] = useState(null);
+  const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
+  const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
+  const ordered = useMemo(() => [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)), [lessons]);
+  const list = ordered.filter(l => {
+    const m = modById[l.module_id];
+    if (pillar && m?.pillar_id !== pillar) return false;
+    return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang)).toLowerCase().includes(query.toLowerCase());
+  });
+  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
+  return (
+    <div className="content">
+      <PageHead kicker={ar ? 'تعلم بالفهم والتطبيق' : 'LEARN THROUGH UNDERSTANDING'} title={ar ? 'مركز التعلّم' : 'Learning Center'} desc={ar ? 'ابدئي من الدرس المناسب، وارجعي للمحتوى وقت ما تحتاجي.' : 'Start with the lesson that fits, and revisit content whenever you need.'} />
+      <div className="search-field"><Search size={17} /><input placeholder={t.search} value={query} onChange={e => setQuery(e.target.value)} /></div>
+      <PillarChips pillars={pillars} value={pillar} onChange={setPillar} lang={lang} t={t} />
+      {loading ? <div className="loading">{t.loading}</div> : (
+        <div className="learning-list">
+          {list.map(l => {
+            const m = modById[l.module_id];
+            return (
+              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => setOpen(l)}>
+                <span className="lesson-icon"><BookOpen /></span>
+                <div><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
+                <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
+              </button>
+            );
+          })}
+          {!list.length && <Empty t={t} />}
+        </div>
+      )}
+      <div className="gentle-note">{ar ? 'إكمال الدرس يعتمد على فهم المتطلبات وتقديم دليل على الاستيعاب، مش على الوقت اللي قضيتيه.' : 'Lesson completion is based on understanding and evidence, not time spent.'}</div>
+    </div>
+  );
+}
+
+export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
+  const ar = lang === 'ar';
+  const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
+  const [expanded, setExpanded] = useState('');
+  const [open, setOpen] = useState(null);
+  const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
+  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
+  return (
+    <div className="content">
+      <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? 'مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.' : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
+      {loading && <div className="loading">{t.loading}</div>}
+      {pillars.map(p => {
+        const ms = modules.filter(m => m.pillar_id === p.id);
+        const count = lessons.filter(l => ms.some(m => m.id === l.module_id)).length;
+        return (
+          <section className="roadmap-pillar" key={p.id}>
+            <div className="roadmap-hero panel"><span className="stat-icon green"><Compass /></span><div><b>{tr(p.title, lang)}</b><p><bdi>{p.code}</bdi> · <bdi>{ms.length} {t.modules}</bdi> · <bdi>{count} {t.lessons}</bdi></p></div></div>
+            <div className="roadmap-modules">
+              {ms.map((m, i) => {
+                const ls = lessons.filter(l => l.module_id === m.id);
+                return (
+                  <article className="panel roadmap-module" key={m.id}>
+                    <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
+                      <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
+                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}</p></div>
+                      <ChevronDown className={expanded === m.id ? 'rotated' : ''} />
+                    </button>
+                    {expanded === m.id && (
+                      <div className="module-lessons">
+                        {ls.map(l => (
+                          <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => setOpen(l)}>
+                            <BookOpen size={17} />
+                            <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+      {!loading && !pillars.length && <Empty t={t} />}
+    </div>
+  );
+}
