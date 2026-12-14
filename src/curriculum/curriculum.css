@@ -1,0 +1,40 @@
+/* Curriculum: learning center lesson cards, roadmap pillars, lesson detail with videos */
+.learning-card-btn,.lesson-line-btn{width:100%;font:inherit;text-align:start;cursor:pointer;border:0;background:none}
+.learning-card-btn.panel{background:var(--panel,#fff);border:1px solid var(--line,#e3ebe7)}
+.learning-card-btn:hover,.lesson-line-btn:hover{filter:brightness(.98)}
+.learning-card-btn:focus-visible,.lesson-line-btn:focus-visible{outline:2px solid var(--accent,#5f8f7f);outline-offset:2px}
+.lesson-line-btn{border-top:1px solid var(--line,#eef2ef)}
+.curriculum-pillars{margin:12px 0;flex-wrap:wrap}
+.roadmap-pillar+.roadmap-pillar{margin-top:28px}
+.lesson-detail{display:flex;flex-direction:column;gap:16px}
+.lesson-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}
+.lesson-detail-head{padding:20px}
+.lesson-detail-head small{color:#8ba196;font-size:12px}
+.lesson-detail-head h2{margin:6px 0 10px;color:#21473e}
+.lesson-detail-meta{display:flex;flex-wrap:wrap;gap:14px;color:#6f8a80;font-size:13px}
+.lesson-detail-meta span{display:inline-flex;align-items:center;gap:5px}
+.lesson-question{margin:12px 0 0;color:#4d6b61;line-height:1.7}
+.lesson-video-group h3{margin:6px 0 10px;color:#36564e;font-size:15px}
+.lesson-video{display:flex;gap:16px;padding:14px;margin-bottom:12px;align-items:flex-start}
+.lesson-video-thumb{position:relative;flex:0 0 200px;border-radius:12px;overflow:hidden;display:block;aspect-ratio:16/9;background:#e8efec}
+.lesson-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lesson-video-thumb svg{position:absolute;inset:0;margin:auto;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.lesson-video-body{flex:1;min-width:0}
+.lesson-video-body h4{margin:6px 0 2px;color:#24483f;font-size:15px;line-height:1.5}
+.lesson-video-body p{margin:8px 0 10px;color:#4f665e;line-height:1.75;font-size:13.5px}
+.lesson-video-author{color:#8ba196;font-size:12px}
+.lesson-video-tags{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#7a9389}
+.lesson-video-tags span{display:inline-flex;align-items:center;gap:4px;background:#f1f6f3;border-radius:999px;padding:3px 9px}
+.lesson-video-tags .role-chip{font-weight:600}
+.role-foundation{color:#2f6b57}.role-understanding{color:#3b5f86}.role-application{color:#8a5a1f}.role-reflection{color:#6c4f87}
+.lesson-video-link{width:auto;justify-self:start;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px}
+@media (max-width:640px){.lesson-video{flex-direction:column}.lesson-video-thumb{flex-basis:auto;width:100%}}
+
+.lesson-hadith{display:grid;gap:10px;margin-bottom:14px}
+.lesson-hadith h3{margin:0;font-size:1rem}
+.lesson-hadith-text{margin:0;font-size:1.12rem;line-height:2.1;white-space:pre-wrap}
+.lesson-hadith-grade{margin:0;font-size:.92rem}
+.lesson-hadith-dispute{border-inline-start:4px solid #d9a441;background:rgba(217,164,65,.12);padding:10px 12px;border-radius:10px}
+.lesson-hadith-dispute p{margin:6px 0}
+.lesson-hadith-dispute small{opacity:.75}
+.lesson-hadith-links{display:flex;gap:8px;flex-wrap:wrap}
