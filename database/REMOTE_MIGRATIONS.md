@@ -36,3 +36,4 @@ The following migrations were confirmed in the live Supabase project `bjaktmqlfb
 
 Do not reapply these migrations manually. Use Supabase's migration history as the source of truth for the live database. A future Git-based workflow should first reconcile and export the complete remote migration SQL before enabling automated deploys.
 - 20261214005305 — `profile_account_reschedule_008` (same as `migrations/008_profile_account_reschedule.sql`)
+- `011_daily_challenges.sql` and `012_seed_daily_challenges.sql`: applied to the DEV project only (2026-12-14); dev holds a 48-row published subset of 012 for testing. Not on production yet. On production, 012 seeds all 300 challenges as draft; publish only rows approved in the review spreadsheet.
