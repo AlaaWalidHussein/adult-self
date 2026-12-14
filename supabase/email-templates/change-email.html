@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<body style="margin:0;padding:0;background:#f5f6f2;font-family:Tahoma,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f6f2;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px;text-align:right;direction:rtl;">
+        <tr><td style="font-size:20px;font-weight:bold;color:#2f4a3a;padding-bottom:8px;">Adult Self — مساحة نموّك</td></tr>
+        <tr><td style="font-size:18px;color:#1f2a24;padding:16px 0 8px;">تأكيد الإيميل الجديد</td></tr>
+        <tr><td style="font-size:15px;line-height:1.9;color:#3a4540;">وصلنا طلب تغيير إيميل الحساب من {{ .Email }} إلى {{ .NewEmail }}. الضغط على الزرار هيأكّد التغيير.</td></tr>
+        <tr><td align="center" style="padding:28px 0;">
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#6f9a7b;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:12px;">تأكيد التغيير</a>
+        </td></tr>
+        <tr><td style="font-size:13px;line-height:1.8;color:#6b746f;">لو الطلب ده مش منك، تجاهل الرسالة وغيّر كلمة المرور فورًا.</td></tr>
+        <tr><td style="font-size:12px;line-height:1.8;color:#8a928d;padding-top:20px;border-top:1px solid #eceee9;">
+          لو الزرار مش شغال، انسخ الرابط ده وافتحه في المتصفح:<br>
+          <span style="direction:ltr;unicode-bidi:embed;word-break:break-all;">{{ .ConfirmationURL }}</span>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
