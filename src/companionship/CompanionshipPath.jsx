@@ -108,7 +108,7 @@ function useText(lang, gender) {
     welcomeBack: 'Welcome', welcomeText: 'Your companionship is here, whether a little or a lot.',
     continue: 'Continue where I stopped', minimalStart: 'Start with the minimum wird',
     done: 'Done', undo: 'Undo', report: 'Report an error', reportTitle: 'Report a content error', reportPh: 'What did you notice?', send: 'Send', reportThanks: 'Thank you. The item goes back to review.',
-    badgeQuran: 'Quran', badgeTafsir: 'Tafsir', badgeHadith: 'Hadith', badgePrompt: 'Reflection prompt (platform)', badgePersonal: 'Your reflection (private)', badgeAction: 'Suggested step',
+    badgeQuran: 'Quran', badgeTafsir: 'Tafsir', badgeHadith: 'Hadith', badgePrompt: 'Reflection prompt (platform)', badgePersonal: 'Your reflection (private)', badgeAction: 'Suggested step', reviewedEn: "Compared with al-Shaarawi's tafsir of this verse",
     tafsirSrc: 'al-Tafsir al-Muyassar — King Fahd Quran Complex', showTafsir: 'Meaning (al-Muyassar)', hideTafsir: 'Hide meaning',
     tafsirNote: 'The meaning is attributed to its source and is not the only reading of the verse.',
     reflectPh: 'One line about what this verse means to you…', actionPh: 'Your intention for action today (optional)',
@@ -436,7 +436,7 @@ function TadabburCard({ T, ar, title, done, onDone, onReport, item, rows, surahs
     <button className="cp-toggle" onClick={() => setOpen(o => !o)}><ChevronDown size={14} className={open ? 'rot' : ''} />{open ? T.hideTafsir : T.showTafsir}</button>
     {open && rows && <div className="cp-tafsir"><Badge kind="tafsir">{T.badgeTafsir}</Badge> <small>{T.tafsirSrc}</small>
       {rows.map(r => <p key={r.ayah}><b>﴿{arNum(r.ayah)}﴾</b> {r.tafsir_muyassar}</p>)}<small className="cp-muted">{T.tafsirNote}</small></div>}
-    {item.reflection?.ar && <div className="cp-prompt"><Badge kind="prompt">{T.badgePrompt}</Badge><p>{item.reflection.ar}</p></div>}
+    {item.reflection?.ar && <div className="cp-prompt"><Badge kind="prompt">{T.badgePrompt}</Badge><p>{item.reflection.ar}</p>{item.scholar_review && <small className="cp-muted">{ar ? item.scholar_review : T.reviewedEn}</small>}</div>}
     <div className="cp-personal"><Badge kind="personal">{T.badgePersonal}</Badge>
       <textarea rows={2} maxLength={4000} placeholder={T.reflectPh} value={row.reflection || ''} onChange={e => saveText('reflection', e.target.value)} /></div>
     {item.action?.ar && <div className="cp-action"><Badge kind="action">{T.badgeAction}</Badge><p>{item.action.ar}</p>
