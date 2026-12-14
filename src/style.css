@@ -376,3 +376,16 @@ button.top-avatar{border:0;cursor:pointer}
 /* Sidebar: scroll when the nav is taller than the screen (short laptops), incl. mouse wheel. */
 .sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .sidebar nav{flex:0 0 auto}
+.sidebar-bottom{padding-top:10px}
+.nav-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-order-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#e5ece7);background:transparent;color:var(--muted,#5c6b64);border-radius:8px;padding:3px 8px;font:inherit;font-size:11px;letter-spacing:0;cursor:pointer}
+.nav-order-btn:hover,.nav-order-btn.on{background:var(--nav-active-bg,#eaf2ed);color:var(--nav-active-ink,#22564d);border-color:transparent}
+.nav-order-hint{font-size:11px;line-height:1.6;color:var(--muted,#5c6b64);padding:0 12px 10px}
+.nav-order-hint button{border:0;background:none;padding:0;color:var(--accent,#245a50);text-decoration:underline;font:inherit;cursor:pointer}
+.nav-edit-item{cursor:grab;border:1px dashed var(--line,#dfe7e1)!important;background:var(--soft,#f8faf7)!important;color:var(--ink,#1d3431)!important;user-select:none}
+.nav-edit-item.dragging{opacity:.5}
+.nav-edit-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-edit-item .nav-grip{color:var(--muted,#7d8b85);flex:0 0 auto}
+.nav-edit-item button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line,#e5ece7);background:var(--surface,#fff);color:var(--ink,#1d3431);display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto}
+.nav-edit-item button:disabled{opacity:.35;cursor:default}
+.nav-editing{gap:6px!important}

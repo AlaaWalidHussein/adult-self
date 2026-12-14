@@ -82,7 +82,7 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
 
  // Run a server action and measure the clock offset from the row it returns.
  const rpc=async(fn,args)=>{
-  if(!session){notifyRef.current?.(ar?'سجّلي الدخول لتسجيل جلساتك.':'Sign in to save sessions');return{ok:false}}
+  if(!session){notifyRef.current?.(ar?'سجّل الدخول لتسجيل جلساتك.':'Sign in to save sessions');return{ok:false}}
   const t0=Date.now();
   const{data,error}=await sb.rpc(fn,args);
   const t1=Date.now();
@@ -125,7 +125,7 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
  const finish=useCallback(async(completed=true)=>{
   const r=rowRef.current;if(!r||busy)return{ok:false};setBusy(true);
   try{
-   if(demo){commit(null);notifyRef.current?.(ar?'انتهت الجلسة التجريبية. سجّلي الدخول لحفظ جلساتك.':'Preview session finished. Sign in to save sessions.');return{ok:true}}
+   if(demo){commit(null);notifyRef.current?.(ar?'انتهت الجلسة التجريبية. سجّل الدخول لحفظ جلساتك.':'Preview session finished. Sign in to save sessions.');return{ok:true}}
    const res=await rpc('finish_focus_session',{p_session_id:r.id,p_cancelled:!completed});
    if(!res.ok){await reload();return res}
    commit(null);changedRef.current?.();return res;
