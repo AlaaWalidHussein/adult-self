@@ -1,4 +1,4 @@
--- 034: Reflection prompts of the tadabbur verses compared with al-Shaarawi's tafsir (her chosen reference, 2026-12-14).
+-- 035: Reflection prompts of the tadabbur verses compared with al-Shaarawi's tafsir (her chosen reference, 2026-12-14).
 -- Shaarawi text: meibassam/Quran-Data-JSON tafsir/ar/quranpedia-tafsir-27803 (Quranpedia book 27803).
 -- Details per verse: database/content/quran/shaarawi_review.md
 -- Idempotent: plain UPDATEs, no DROP.
