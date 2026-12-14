@@ -392,3 +392,4 @@ button.top-avatar{border:0;cursor:pointer}
 .nav-edit-item button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line,#e5ece7);background:var(--surface,#fff);color:var(--ink,#1d3431);display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto}
 .nav-edit-item button:disabled{opacity:.35;cursor:default}
 .nav-editing{gap:6px!important}
+.status-pill,.priority,.devotion-points,.challenge-points,.ghost-btn,.task-filters button,.managed-task-meta span{white-space:nowrap}

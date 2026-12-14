@@ -111,3 +111,10 @@
 [data-theme$="dark"] .devotion-dhikr-meaning,[data-theme$="dark"] .devotion-location{color:#a7b8af}
 [data-theme$="dark"] .devotion-dhikr-src a{color:#8fc9b2}
 [data-theme$="dark"] .devotion-settings fieldset{border-color:#30413b}
+/* v0.9.4 adhkar cards: title/count on one line, buttons on their own row (Naskh font is wider) */
+.devotion-adhkar-card{flex-wrap:wrap;align-items:center;row-gap:10px}
+.devotion-adhkar-copy{flex:1 1 0;min-width:0;gap:2px}
+.devotion-adhkar-copy b{font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devotion-adhkar-copy small{font-size:12px;white-space:nowrap}
+.devotion-adhkar-actions{flex:1 0 100%;width:100%;display:flex;gap:8px;justify-content:stretch}
+.devotion-adhkar-actions>*{flex:1 1 0;justify-content:center;white-space:nowrap}
