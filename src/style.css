@@ -353,3 +353,23 @@ button.top-avatar{border:0;cursor:pointer}
 .app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .task-menu-list>.task-menu-danger{color:#f0a49c}
 .app-shell :is(h1,h2,h3),.auth-shell :is(h1,h2,h3){font-weight:500}
 .app-shell .loading{color:var(--muted,#5c6b64)}
+/* v0.9.2 auth messages + confirm-later banner */
+.auth-message{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:500;border:1px solid transparent}
+.auth-message svg{flex:0 0 auto;margin-top:3px}
+.auth-message.tone-ok{background:#e3f3ea;border-color:#9fd0b3;color:#14462f}
+.auth-message.tone-err{background:#fbe9e7;border-color:#efb4ab;color:#7a2318}
+.auth-message.tone-info{background:#eef2f7;border-color:#c3cfdd;color:#1f3552}
+.auth-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .auth-message.tone-ok{background:#163a2a;border-color:#2f7a55;color:#d6f5e3}
+.auth-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .auth-message.tone-err{background:#3d1d1a;border-color:#9a4a40;color:#ffd9d3}
+.auth-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .auth-message.tone-info{background:#1c2940;border-color:#45608a;color:#dde8f7}
+.verify-banner{display:flex;align-items:center;gap:14px;margin:18px 5.2% 0;padding:14px 18px;border-radius:14px;background:#fff7e6;border:1px solid #f0d9a8;color:#4d3a12}
+.verify-banner>svg{flex:0 0 auto;color:#a57414}
+.verify-banner>div:nth-child(2){flex:1;min-width:0}
+.verify-banner b{font-size:14px;display:block}
+.verify-banner p{margin:4px 0 0;font-size:13px;line-height:1.7;color:#5e4a1f;overflow-wrap:anywhere}
+.verify-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.verify-banner .text-link{color:#6b5320;font-size:13px;text-decoration:underline}
+.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner{background:#3a2f17;border-color:#7a6127;color:#fbecc8}
+.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner p,.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner .text-link{color:#f1dfb4}
+.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner>svg{color:#f1c25d}
+@media (max-width:900px){.verify-banner{margin:12px 16px 0;flex-wrap:wrap}.verify-actions{width:100%}}
