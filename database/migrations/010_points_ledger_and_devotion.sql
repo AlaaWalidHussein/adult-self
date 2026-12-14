@@ -1,7 +1,7 @@
--- Adult Self 009: shared points ledger + prayer & adhkar check-ins + devotion settings
+-- Adult Self 010: shared points ledger + prayer & adhkar check-ins + devotion settings
 -- Points are optional motivation only. They never measure faith or worth, and
 -- missing a day removes nothing. No streaks are stored or computed here.
--- Tested on the dev project (adult-self-dev) first. Safe to re-run.
+-- Tested on the dev project (adult-self-dev) first (recorded there as 009_points_ledger_and_devotion). Safe to re-run.
 begin;
 
 -- 1) Shared points ledger (used by devotion widget and daily challenges) -----
