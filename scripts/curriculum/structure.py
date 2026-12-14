@@ -13,7 +13,7 @@ P = [
 # module code -> (slug, en title, en question)
 M = {
  "P02-M01":("ayah-in-my-day","An Ayah in My Day (Tadabbur)","Reflect on an ayah through a trusted tafsir, then take one action"),
- "P02-M02":("nawawi-forty-hadith-and-action","The Forty Nawawi: Hadith & Action","Understand an authentic hadith with its sourcing and turn it into behavior"),
+ "P02-M02":("nawawi-forty-hadith-and-action","The Forty Nawawi: Hadith & Action","Understand a hadith with its sourcing and grading and turn it into behavior"),
  "P02-M03":("beautiful-names-of-allah","The Beautiful Names of Allah","Know Allah through His established Names and their evidence"),
  "P02-M04":("seerah-and-prophets-stories","Seerah & Stories of the Prophets","Established events from their sources, with practical lessons"),
  "P03-M01":("prayer-dhikr-dua","Prayer, Dhikr & Du'a","Understand daily worship and its spirit, without guilt or blame"),
@@ -104,7 +104,7 @@ MS = {
  "P01-M03":("الهوية الإسلامية","كيف أفهم هويتي وأعيشها وسط الأسرة والمجتمع؟","أساسي",1,"SLF"),
  "P01-M04":("القيم والمبادئ","كيف أحوّل قيمي إلى اختيارات وسلوك؟","أساسي",1,"CHR"),
  "P02-M01":("آية في يومي (التدبر)","تدبر آية بمعناها من تفسير معتمد ثم عمل واحد","أساسي",1,"QRN"),
- "P02-M02":("الأربعون النووية: حديث وعمل","فهم حديث صحيح بتخريجه وتحويله لسلوك","أساسي",2,"QRN"),
+ "P02-M02":("الأربعون النووية: حديث وعمل","فهم الحديث بتخريجه ودرجته وتحويله لسلوك","أساسي",2,"QRN"),
  "P02-M03":("أسماء الله الحسنى","معرفة الله بأسمائه الثابتة بأدلتها","أساسي",2,"QRN"),
  "P02-M04":("السيرة وقصص الأنبياء","مواقف ثابتة بمصادرها ودروس عملية","مكمّل",2,"QRN"),
  "P03-M01":("الصلاة والذكر والدعاء","فهم العبادات اليومية وروحها بلا ذنب ولا عتاب","أساسي",1,"SPR"),

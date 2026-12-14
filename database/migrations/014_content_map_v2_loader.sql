@@ -2,9 +2,8 @@
 -- Content map v2 needs non-video references (Quran.com, Sunnah.com, course pages) and the
 -- Forty Nawawi hadith texts. Adds a stable external_key on resources and islamic_evidence and
 -- replaces public._load_content_map with a version that loads videos, links, hadith evidence
--- and lesson links. Hadith evidence is stored as 'needs_review' so no lesson shows it before
--- it is checked on Dorar. Gradings come from Dorar (the named muhaddith's verdict), and
--- the evidence still needs the scholar reviewer's approval before it is marked verified.
+-- and lesson links. Hadith gradings come from Dorar (the named muhaddith's verdict); the plan
+-- sets verification_status (the owner approved showing all 42 with disagreements explained).
 
 begin;
 
@@ -98,13 +97,14 @@ begin
     suggested_week = excluded.suggested_week,
     link_confidence = excluded.link_confidence;
 
-  -- Hadith evidence: text and takhrij as given; grading as found on Dorar (stays needs_review).
+  -- Hadith evidence: text and takhrij as given; grading as found on Dorar; status from the plan.
   insert into public.islamic_evidence (evidence_type, text_ar, hadith_collection, hadith_number, hadith_grading,
                                        source_title, source_url, context_notes, scholarly_disagreement,
                                        verification_status, external_key)
   select 'hadith', x->>'text_ar', x->>'collection', x->>'number', nullif(x->>'grading', ''),
          x->>'source_title', x->>'source_url', coalesce(x->'context_notes', '{}'::jsonb),
-         coalesce(x->'scholarly_disagreement', '{}'::jsonb), 'needs_review', x->>'key'
+         coalesce(x->'scholarly_disagreement', '{}'::jsonb),
+         coalesce(x->>'verification_status', 'needs_review')::public.evidence_verification, x->>'key'
   from jsonb_array_elements(coalesce(p_plan->'evidence', '[]')) x
   on conflict (external_key) do update set
     text_ar = excluded.text_ar,
@@ -112,6 +112,8 @@ begin
     hadith_number = excluded.hadith_number,
     hadith_grading = excluded.hadith_grading,
     scholarly_disagreement = excluded.scholarly_disagreement,
+    verification_status = excluded.verification_status,
+    last_verified_at = case when excluded.verification_status = 'verified' then now() else null end,
     source_title = excluded.source_title,
     source_url = excluded.source_url,
     context_notes = excluded.context_notes;

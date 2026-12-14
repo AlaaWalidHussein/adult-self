@@ -55,9 +55,15 @@ function minutesLabel(n, ar) {
 export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
   const ar = lang === 'ar';
   const [items, setItems] = useState(null);
+  const [hadith, setHadith] = useState([]);
   useEffect(() => {
     if (demo || !sb) { setItems([]); return; }
     let live = true;
+    sb.from('lesson_evidence')
+      .select('display_order,islamic_evidence(id,evidence_type,text_ar,hadith_collection,hadith_number,hadith_grading,source_url,context_notes,scholarly_disagreement)')
+      .eq('lesson_id', lesson.id)
+      .order('display_order')
+      .then(({ data }) => { if (live) setHadith((data || []).map(x => x.islamic_evidence).filter(Boolean)); });
     sb.from('lesson_resources')
       .select('display_order,resource_role,importance,learning_role,suggested_week,lesson_notes,why_selected,resources(id,title,author,direct_url,youtube_video_id,duration_minutes,content_format,resource_type)')
       .eq('lesson_id', lesson.id)
@@ -85,6 +91,22 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
         </div>
         {module?.central_question && tr(module.central_question, lang) && <p className="lesson-question">{tr(module.central_question, lang)}</p>}
       </header>
+      {hadith.map(h => {
+        const dis = tr(h.scholarly_disagreement, 'ar');
+        const dorar = h.context_notes?.dorar_search;
+        return (
+          <section className="panel lesson-hadith" key={h.id}>
+            <h3>{ar ? 'نص الحديث' : 'Hadith text (Arabic)'}</h3>
+            <p className="lesson-hadith-text" dir="rtl" lang="ar">{h.text_ar}</p>
+            {h.hadith_grading && <p className="lesson-hadith-grade" dir="rtl"><b>{ar ? 'الدرجة: ' : 'Grading: '}</b><bdi>{h.hadith_grading}</bdi></p>}
+            {dis && <div className="lesson-hadith-dispute" dir="rtl"><b>{ar ? 'فيه خلاف بين العلماء في درجته' : 'Scholars differ on its grading'}</b><p>{dis}</p><small>{ar ? 'المنصة لا تُرجّح ولا تُفتي؛ نعرض أقوال أهل العلم كما في الدرر السنية.' : 'The platform does not rule on this; scholars\' views are shown as listed on Dorar.'}</small></div>}
+            <div className="lesson-hadith-links">
+              {h.source_url && <a className="ghost-btn" href={h.source_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />Sunnah.com</a>}
+              {dorar && <a className="ghost-btn" href={dorar} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{ar ? 'الدرر السنية' : 'Dorar'}</a>}
+            </div>
+          </section>
+        );
+      })}
       {items === null && <div className="loading">{ar ? 'بنجهّز الدرس…' : 'Preparing the lesson…'}</div>}
       {items && !items.length && <div className="empty-inline">{ar ? 'مفيش مواد منشورة للدرس ده لسه.' : 'No published materials for this lesson yet.'}</div>}
       {groups.map(([k, list]) => (
@@ -105,7 +127,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
                   <h4 dir="auto">{tr(r.title, lang)}</h4>
                   {r.author && <small dir="auto" className="lesson-video-author">{r.author}</small>}
                   {tr(x.lesson_notes, lang) && <p dir="auto">{tr(x.lesson_notes, lang)}</p>}
-                  {r.direct_url && <a className="secondary-btn lesson-video-link" href={r.direct_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{ar ? 'شاهد على يوتيوب' : 'Watch on YouTube'}</a>}
+                  {r.direct_url && <a className="secondary-btn lesson-video-link" href={r.direct_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{r.youtube_video_id ? (ar ? 'شاهد على يوتيوب' : 'Watch on YouTube') : (ar ? 'افتح الرابط' : 'Open link')}</a>}
                 </div>
               </article>
             );

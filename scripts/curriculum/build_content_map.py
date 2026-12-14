@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'curriculum'))
 import structure as S
 import v2_additions as V2
-from dorar_check import DORAR, DISPUTED
+from dorar_check import DORAR, DISPUTED, EXPLAIN
 
 rows = json.load(open(os.path.join(ROOT, 'database/content/content_map.json'), encoding='utf-8'))
 assert len(rows) == 352 and all(r['review_status'] == 'مقبول' for r in rows)
@@ -177,8 +177,9 @@ for h in nawawi:
                          collection='الأربعون النووية', grading=f'{verdict} ({mh}، {book} {num}) حسب الدرر السنية',
                          source_title=f'الأربعون النووية، الحديث {n}',
                          source_url=f'https://sunnah.com/nawawi40:{n}',
-                         scholarly_disagreement=({'ar': dnote} if n in DISPUTED else {}),
-                         context_notes={'ar': 'النص والتخريج كما في متن الأربعين النووية (نسخة fawazahmed0/hadith-api). الدرجة نُقلت من الدرر السنية يوم 2026-12-14 (حكم المحدث المذكور، لا حكم المنصة). لم يُقارن النص حرفا بحرف؛ لا يُعرض قبل اعتماد المراجع الشرعي.',
+                         scholarly_disagreement=({'ar': EXPLAIN[n]} if n in EXPLAIN else {}),
+                         verification_status='verified',
+                         context_notes={'ar': 'النص والتخريج كما في متن الأربعين النووية (نسخة fawazahmed0/hadith-api). الدرجة نُقلت من الدرر السنية يوم 2026-12-14 (حكم المحدث المذكور، لا حكم المنصة). لم يُقارن النص حرفا بحرف. اعتمدت صاحبة المنصة عرض الأحاديث الـ42 مع توضيح الخلاف (2026-12-14).',
                                         'dorar': {'muhaddith': mh, 'book': book, 'number': num, 'verdict': verdict, 'checked': '2026-12-14'},
                                         'dorar_note': dnote,
                                         'needs_scholar_decision': n in DISPUTED,

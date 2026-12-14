@@ -29,3 +29,12 @@
 .role-foundation{color:#2f6b57}.role-understanding{color:#3b5f86}.role-application{color:#8a5a1f}.role-reflection{color:#6c4f87}
 .lesson-video-link{width:auto;justify-self:start;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px}
 @media (max-width:640px){.lesson-video{flex-direction:column}.lesson-video-thumb{flex-basis:auto;width:100%}}
+
+.lesson-hadith{display:grid;gap:10px;margin-bottom:14px}
+.lesson-hadith h3{margin:0;font-size:1rem}
+.lesson-hadith-text{margin:0;font-size:1.12rem;line-height:2.1;white-space:pre-wrap}
+.lesson-hadith-grade{margin:0;font-size:.92rem}
+.lesson-hadith-dispute{border-inline-start:4px solid #d9a441;background:rgba(217,164,65,.12);padding:10px 12px;border-radius:10px}
+.lesson-hadith-dispute p{margin:6px 0}
+.lesson-hadith-dispute small{opacity:.75}
+.lesson-hadith-links{display:flex;gap:8px;flex-wrap:wrap}
