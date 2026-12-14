@@ -1,13 +1,13 @@
 // Multi-user RLS + Realtime tests for 018_community_chat on adult-self-dev.
 import { createClient } from '@supabase/supabase-js';
 const URL = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_PUBLISHABLE_KEY; // dev project only
-const PW = process.env.CM_TEST_PASSWORD; // test users cm-w1..w4, cm-m1, cm-x1 @test.local (w4 = moderator)
+const PW = process.env.CM_TEST_PASSWORD; const PFX = process.env.CM_PREFIX || 'cm'; // test users cm-w1..w4, cm-m1, cm-x1 @test.local (w4 = moderator)
 let pass = 0, fail = 0;
 const ok = (c, name, extra = '') => { if (c) { pass++; console.log('PASS', name); } else { fail++; console.log('FAIL', name, extra); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function login(tag) {
   const c = createClient(URL, KEY, { auth: { persistSession: false } });
-  const { data, error } = await c.auth.signInWithPassword({ email: `cm-${tag}@test.local`, password: PW });
+  const { data, error } = await c.auth.signInWithPassword({ email: `${PFX}-${tag}@test.local`, password: PW });
   if (error) throw new Error(tag + ' ' + error.message);
   c.uid = data.user.id; c.tag = tag;
   await c.rpc('ensure_my_profile');
@@ -71,16 +71,30 @@ const mp = await U.m1.rpc('community_post', { p_room_id: mroom, p_body: 'الس�
 ok(!mp.error, 'm1 posts in men room');
 
 // visibility
-const w3msgs = (await U.w3.from('community_messages').select('id,body,user_id')).data;
-ok(w3msgs.length === 2 && w3msgs.every(m => m.body !== 'السلام عليكم يا شباب'), 'women see only women messages', w3msgs.length);
-const m1msgs = (await U.m1.from('community_messages').select('id')).data;
-ok(m1msgs.length === 1, 'men see only men messages', m1msgs.length);
+const wIds = new Set(wr.map(r => r.id)), mIds = new Set(mr.map(r => r.id));
+const w3msgs = (await U.w3.from('community_messages').select('id,room_id,body,user_id')).data;
+ok(w3msgs.some(m => m.id === msgId) && w3msgs.every(m => wIds.has(m.room_id)), 'women see only women messages', w3msgs.length);
+const m1msgs = (await U.m1.from('community_messages').select('id,room_id')).data;
+ok(m1msgs.some(m => m.id === mp.data) && m1msgs.every(m => mIds.has(m.room_id)), 'men see only men messages', m1msgs.length);
 ok(((await U.x1.from('community_messages').select('id')).data || []).length === 0, 'non-member sees no messages');
-const members = await U.w2.from('community_members').select('user_id,display_name,user_code,space');
-ok(members.data?.length === 4, 'w2 sees the 4 women members', members.data?.length);
+const members = await U.w2.from('community_members').select('user_id,display_name,user_code,space,role');
+ok(members.data?.length >= 4 && members.data.every(m => m.space === 'women' || m.role === 'moderator') && members.data.some(m => m.user_id === U.w1.uid), 'w2 sees women members only', members.data?.length);
+ok(!(await U.m1.from('community_members').select('user_id').eq('user_id', U.w1.uid)).data.length, 'men cannot see women member cards');
 ok(!!(await U.w2.from('community_members').select('muted_until,status')).error, 'member status/mute columns hidden');
 ok(((await U.w2.from('user_profiles').select('*').eq('user_id', U.w1.uid)).data || []).length === 0, 'other profile still private');
 ok(((await U.w2.from('user_journal_entries').select('id').eq('user_id', U.w1.uid)).data || []).length === 0, 'other journal still private');
+
+// moderator is present in both spaces
+const w4rooms = (await U.w4.from('community_rooms').select('id,space')).data;
+ok(w4rooms.length === 22, 'moderator sees rooms of both spaces', w4rooms.length);
+const modPost = await U.w4.rpc('community_post', { p_room_id: mroom, p_body: 'أهلًا بيكم في مساحة الرجال، أنا المشرفة' });
+ok(!modPost.error, 'moderator posts in men room', errMsg(modPost));
+ok((await U.m1.from('community_messages').select('id').eq('id', modPost.data)).data.length === 1, 'men see moderator message');
+const modCard = (await U.m1.from('community_members').select('user_id,role').eq('user_id', U.w4.uid)).data;
+ok(modCard.length === 1 && modCard[0].role === 'moderator', 'men see moderator card with badge');
+ok((await U.w4.from('community_messages').select('id').eq('id', mp.data)).data.length === 1, 'moderator reads men room');
+ok((await U.w3.from('community_messages').select('id').eq('id', modPost.data)).data.length === 0, 'women members still cannot read men room');
+ok((await U.w2.from('community_rooms').select('id')).data.length === 11, 'non-moderator still sees 11 rooms');
 
 // realtime delivery
 await sleep(2500);
@@ -120,9 +134,9 @@ ok(errMsg(await U.w1.rpc('community_report', { p_message_id: p2.data, p_reason: 
 
 // moderator
 const q = await U.w4.rpc('community_mod_queue');
-ok(!q.error && q.data.length === 1 && q.data[0].report_count === 3, 'moderator queue shows reported message', JSON.stringify(q.error || q.data?.length));
+ok(!q.error && q.data.some(x => x.id === msgId && x.report_count === 3), 'moderator queue shows reported message', JSON.stringify(q.error || q.data?.length));
 ok(!(await U.w4.rpc('community_mod_action', { p_message_id: msgId, p_action: 'remove', p_mute_hours: 1 })).error, 'moderator removes + mutes');
-ok((await U.w4.rpc('community_mod_queue')).data.length === 0, 'queue cleared');
+ok(!(await U.w4.rpc('community_mod_queue')).data.some(x => x.id === msgId), 'queue cleared');
 await sleep(3200);
 ok(errMsg(await U.w1.rpc('community_post', { p_room_id: room, p_body: 'test' })).includes('muted'), 'muted user cannot post');
 ok((await U.w1.rpc('community_me')).data.muted_until != null, 'user sees own mute');

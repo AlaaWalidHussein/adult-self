@@ -26,7 +26,7 @@ const L = {
       'العبادة بين العبد وربه: منشاركش أعداد صلوات أو ختمات ولا نقارن نفسنا ببعض. مفيش منافسة في الطاعة.',
       'مفيش فتاوى هنا: الأسئلة الشرعية بنرجعها لأهل العلم والمصادر الموثوقة.',
       'الخصوصية أمانة: متشاركوش أرقام تليفون أو إيميلات أو عناوين أو حسابات تواصل، ومتطلبوهاش من حد.',
-      'كل مساحة لنوع واحد بس (ستات / رجال)، ومفيش رسايل خاصة.',
+      'كل مساحة لنوع واحد بس (ستات / رجال). المشرفة بس موجودة في المساحتين للمتابعة والرد، ورسايلها عليها شارة «المشرفة». ومفيش رسايل خاصة.',
       'لو حاجة ضايقتك: بلّغ عن الرسالة أو احظر الشخص، والإدارة بتراجع البلاغات.',
       'المجتمع مش بديل عن مختص: لو حد في أزمة أو خطر، لازم يتواصل مع مختص أو جهة طوارئ.',
     ],
@@ -65,7 +65,7 @@ const L = {
     modDismiss: 'الرسالة سليمة', modRemove: 'مسح الرسالة', modRestore: 'إظهارها تاني', modMute: 'إيقاف الإرسال 24 ساعة', modBan: 'إيقاف من المجتمع',
     modDone: 'اتنفذ', hiddenAuto: 'مستخبية تلقائيًا (3 بلاغات)', reportsN: n => `${n} بلاغ`,
     banConfirm: 'إيقاف الشخص ده من المجتمع نهائيًا؟',
-    rulesBtn: 'القواعد', live: 'مباشر',
+    rulesBtn: 'القواعد', live: 'مباشر', modBadge: 'المشرفة',
   },
   en: {
     kicker: 'Companions on the journey', title: 'Community',
@@ -81,7 +81,7 @@ const L = {
       'Worship is between you and Allah: do not share prayer or khatma counts and do not compare. Worship is never a competition.',
       'No fatwas here: religious questions go to qualified scholars and trusted sources.',
       'Privacy is a trust: do not share or ask for phone numbers, emails, addresses or social accounts.',
-      'Each space is for one gender only (women / men), and there are no private messages.',
+      'Each space is for one gender only (women / men). Only the moderator is present in both spaces, and her messages carry a "Moderator" badge. There are no private messages.',
       'If something bothers you, report the message or block the person. Reports are reviewed.',
       'The community is not a substitute for a professional: anyone in crisis or danger should contact a professional or emergency services.',
     ],
@@ -120,7 +120,7 @@ const L = {
     modDismiss: 'Message is fine', modRemove: 'Remove message', modRestore: 'Show it again', modMute: 'Mute 24 hours', modBan: 'Suspend from community',
     modDone: 'Done', hiddenAuto: 'Auto-hidden (3 reports)', reportsN: n => `${n} report(s)`,
     banConfirm: 'Suspend this person from the community?',
-    rulesBtn: 'Rules', live: 'Live',
+    rulesBtn: 'Rules', live: 'Live', modBadge: 'Moderator',
   },
 };
 
@@ -191,7 +191,7 @@ export default function CommunityPage({ sb, session, lang, demo, notify, onGo, g
 
   useEffect(() => {
     if (!sb || !me?.joined || me.status !== 'active') return;
-    sb.from('community_rooms').select('id,slug,kind,title,description,display_order').order('display_order').then(({ data }) => {
+    sb.from('community_rooms').select('id,space,slug,kind,title,description,display_order').order('display_order').then(({ data }) => {
       setRooms(data || []);
       setRoomId(id => id || data?.[0]?.id || null);
     });
@@ -205,7 +205,7 @@ export default function CommunityPage({ sb, session, lang, demo, notify, onGo, g
 
   const head = <div className="page-head"><div><div className="section-kicker">{t.kicker}</div><h1>{t.title}</h1><p>{t.desc}</p></div>
     {me?.joined && me.status === 'active' && <div className="cm-head-actions">
-      <span className="cm-space-pill"><Lock size={14} />{t.space[me.space]}</span>
+      <span className="cm-space-pill">{me.is_moderator ? <><ShieldCheck size={14} />{t.modBadge}</> : <><Lock size={14} />{t.space[me.space]}</>}</span>
       <button className="ghost-btn" onClick={() => setShowRules(true)}>{t.rulesBtn}</button>
       <button className="ghost-btn" onClick={() => setShowBlocked(true)}><Ban size={15} />{t.blockedList}</button>
     </div>}</div>;
@@ -233,13 +233,18 @@ export default function CommunityPage({ sb, session, lang, demo, notify, onGo, g
   }
 
   const room = rooms.find(r => r.id === roomId);
+  // A moderator sees both spaces; her own space first.
+  const spaces = [...new Set(rooms.map(r => r.space))].sort((a, b) => (a === me.space ? -1 : b === me.space ? 1 : 0));
   return <div className="content">{head}
     <div className="cm-layout">
       <aside className="panel cm-rooms" aria-label={t.rooms}>
-        <div className="cm-rooms-label">{t.general}</div>
-        {rooms.filter(r => r.kind !== 'pillar').map(r => <RoomBtn key={r.id} r={r} lang={lang} active={r.id === roomId} onClick={() => setRoomId(r.id)} />)}
-        <div className="cm-rooms-label">{t.pillars}</div>
-        {rooms.filter(r => r.kind === 'pillar').map(r => <RoomBtn key={r.id} r={r} lang={lang} active={r.id === roomId} onClick={() => setRoomId(r.id)} />)}
+        {spaces.map(sp => <React.Fragment key={sp}>
+          {spaces.length > 1 && <div className="cm-space-head"><Lock size={13} />{t.space[sp]}</div>}
+          <div className="cm-rooms-label">{t.general}</div>
+          {rooms.filter(r => r.space === sp && r.kind !== 'pillar').map(r => <RoomBtn key={r.id} r={r} lang={lang} active={r.id === roomId} onClick={() => setRoomId(r.id)} />)}
+          <div className="cm-rooms-label">{t.pillars}</div>
+          {rooms.filter(r => r.space === sp && r.kind === 'pillar').map(r => <RoomBtn key={r.id} r={r} lang={lang} active={r.id === roomId} onClick={() => setRoomId(r.id)} />)}
+        </React.Fragment>)}
         {me.is_moderator && <><div className="cm-rooms-label">{t.mod}</div>
           <button className={'cm-room ' + (roomId === 'mod' ? 'active' : '')} onClick={() => setRoomId('mod')}><ShieldCheck size={15} /><span>{t.mod}</span></button></>}
       </aside>
@@ -278,7 +283,7 @@ function ChatRoom({ sb, session, room, me, lang, t, notify, onMeChanged }) {
   const ensureAuthors = useCallback(async ids => {
     const missing = [...new Set(ids)].filter(id => id && !authorsRef.current[id]);
     if (!missing.length) return;
-    const { data } = await sb.from('community_members').select('user_id,display_name,user_code').in('user_id', missing);
+    const { data } = await sb.from('community_members').select('user_id,display_name,user_code,role').in('user_id', missing);
     if (data?.length) setAuthors(a => { const n = { ...a }; data.forEach(m => { n[m.user_id] = m; }); return n; });
   }, [sb]);
 
@@ -385,7 +390,7 @@ function ChatRoom({ sb, session, room, me, lang, t, notify, onMeChanged }) {
 
   return <section className="panel cm-chat">
     <header className="cm-chat-head">
-      <div><h2>{tr(room.title, lang)}</h2>{room.description && <p>{tr(room.description, lang)}</p>}</div>
+      <div><h2>{tr(room.title, lang)}{me.is_moderator && <span className="cm-space-pill cm-room-space">{t.space[room.space]}</span>}</h2>{room.description && <p>{tr(room.description, lang)}</p>}</div>
       <span className={'cm-live ' + (live ? 'on' : '')}>{t.live}</span>
     </header>
     <div className="cm-list" ref={listRef} onScroll={onScroll} aria-live="polite">
@@ -401,7 +406,7 @@ function ChatRoom({ sb, session, room, me, lang, t, notify, onMeChanged }) {
           return <article key={m.id} className={'cm-msg ' + (own ? 'own ' : '') + (grouped ? 'grouped' : '')}>
             {!grouped && <div className="cm-avatar" aria-hidden>{initials(a.display_name)}</div>}
             <div className="cm-bubble-wrap">
-              {!grouped && <div className="cm-meta"><b>{a.display_name || '…'}</b><code dir="ltr">{a.user_code}</code><time>{timeLabel(m.created_at, lang)}</time></div>}
+              {!grouped && <div className="cm-meta"><b>{a.display_name || '…'}</b>{a.role === 'moderator' && <span className="cm-mod-badge"><ShieldCheck size={11} />{t.modBadge}</span>}<code dir="ltr">{a.user_code}</code><time>{timeLabel(m.created_at, lang)}</time></div>}
               <div className={'cm-bubble ' + (m.deleted_at ? 'deleted' : '')}>
                 {parent && !m.deleted_at && <div className="cm-quote"><Reply size={12} />{authors[parent.user_id]?.display_name}: {parent.deleted_at ? t.deleted : parent.body.slice(0, 120)}</div>}
                 {m.deleted_at ? <i>{t.deleted}</i> : <span className="cm-text">{m.body}</span>}

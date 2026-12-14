@@ -4,6 +4,8 @@
 --   * Spaces are separated: women talk with women, men with men. The space is taken from
 --     profile gender ('female' / 'male') when the user joins and is then LOCKED: changing the
 --     profile later does not move the user. Only a moderator can change it.
+--   * Moderators (the site owner) are present in BOTH spaces: they can read and post in every
+--     room, and their messages carry a visible "moderator" badge (role column).
 --   * Rooms per space: general "companions", today's challenge, and one room per pillar.
 --   * No direct messages (phase 2 at the earliest). No leaderboards, no visible reaction
 --     counters. Worship is never shared or compared (community rules, shown before joining).
@@ -38,11 +40,14 @@ create table if not exists public.community_members (
   display_name      text not null check (char_length(display_name) between 1 and 80),
   user_code         text not null,
   rules_accepted_at timestamptz not null default now(),
+  role              text not null default 'member' check (role in ('member','moderator')),
   status            text not null default 'active' check (status in ('active','banned')),
   muted_until       timestamptz,
   joined_at         timestamptz not null default now()
 );
 create index if not exists community_members_space_idx on public.community_members(space);
+alter table public.community_members add column if not exists role text not null default 'member'
+  check (role in ('member','moderator'));
 
 create table if not exists public.community_moderators (
   user_id  uuid primary key references auth.users(id) on delete cascade,
@@ -108,9 +113,12 @@ $$;
 revoke all on function public.community_my_space() from public, anon;
 grant execute on function public.community_my_space() to authenticated;
 
+-- A moderator who has joined the community (active) sees and posts in both spaces.
 create or replace function public.community_is_moderator()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.community_moderators where user_id = auth.uid())
+  select exists (select 1 from public.community_moderators mo
+                 join public.community_members m on m.user_id = mo.user_id and m.status = 'active'
+                 where mo.user_id = auth.uid())
 $$;
 revoke all on function public.community_is_moderator() from public, anon;
 grant execute on function public.community_is_moderator() to authenticated;
@@ -131,21 +139,24 @@ revoke all on public.community_rooms, public.community_members, public.community
 -- Rooms: only the rooms of my own space.
 drop policy if exists community_rooms_read on public.community_rooms;
 create policy community_rooms_read on public.community_rooms for select to authenticated
-  using (is_active and space = (select public.community_my_space()));
+  using (is_active and (space = (select public.community_my_space()) or (select public.community_is_moderator())));
 grant select on public.community_rooms to authenticated;
 
 -- Members: people in my space (public card only, see column grant) and myself.
 drop policy if exists community_members_read on public.community_members;
 create policy community_members_read on public.community_members for select to authenticated
-  using (user_id = (select auth.uid()) or space = (select public.community_my_space()));
-grant select (user_id, display_name, user_code, space) on public.community_members to authenticated;
+  using (user_id = (select auth.uid()) or space = (select public.community_my_space())
+         or (select public.community_is_moderator())
+         or (role = 'moderator' and (select public.community_my_space()) is not null));
+grant select (user_id, display_name, user_code, space, role) on public.community_members to authenticated;
 
 -- Messages: rooms of my space; hidden ones only for their author; never from people I blocked.
 drop policy if exists community_messages_read on public.community_messages;
 create policy community_messages_read on public.community_messages for select to authenticated
   using (
     exists (select 1 from public.community_rooms r
-            where r.id = room_id and r.is_active and r.space = (select public.community_my_space()))
+            where r.id = room_id and r.is_active
+              and (r.space = (select public.community_my_space()) or (select public.community_is_moderator())))
     and (hidden_at is null or user_id = (select auth.uid()))
     and not exists (select 1 from public.community_blocks b
                     where b.blocker_id = (select auth.uid()) and b.blocked_id = user_id)
@@ -221,10 +232,11 @@ begin
   v_space := case p.gender when 'female' then 'women' when 'male' then 'men' end;
   if v_space is null then raise exception 'gender_required' using errcode = '22023'; end if;
   if coalesce(btrim(p.display_name), '') = '' then raise exception 'name_required' using errcode = '22023'; end if;
-  insert into public.community_members (user_id, space, display_name, user_code)
-  values (uid, v_space, left(btrim(p.display_name), 80), p.user_code)
+  insert into public.community_members (user_id, space, display_name, user_code, role)
+  values (uid, v_space, left(btrim(p.display_name), 80), p.user_code,
+          case when exists (select 1 from public.community_moderators where user_id = uid) then 'moderator' else 'member' end)
   on conflict (user_id) do update
-    set rules_accepted_at = now(), display_name = excluded.display_name;  -- space stays locked
+    set rules_accepted_at = now(), display_name = excluded.display_name, role = excluded.role;  -- space stays locked
   return public.community_me();
 end $$;
 revoke all on function public.community_join(boolean) from public, anon;
@@ -239,7 +251,8 @@ begin
   if m.user_id is null then raise exception 'not_member' using errcode = '42501'; end if;
   if m.status <> 'active' then raise exception 'banned' using errcode = '42501'; end if;
   if m.muted_until > now() then raise exception 'muted' using errcode = '42501'; end if;
-  if not exists (select 1 from public.community_rooms where id = p_room_id and is_active and space = m.space) then
+  if not exists (select 1 from public.community_rooms where id = p_room_id and is_active
+                 and (space = m.space or exists (select 1 from public.community_moderators where user_id = uid))) then
     raise exception 'room_not_found' using errcode = '42501';
   end if;
   v_body := btrim(coalesce(p_body, ''));
@@ -286,7 +299,8 @@ create or replace function public._community_visible_message(p_message_id uuid, 
 returns public.community_messages language sql stable security definer set search_path = '' as $$
   select msg.* from public.community_messages msg
   join public.community_rooms r on r.id = msg.room_id
-  join public.community_members me on me.user_id = p_uid and me.status = 'active' and me.space = r.space
+  join public.community_members me on me.user_id = p_uid and me.status = 'active'
+   and (me.space = r.space or exists (select 1 from public.community_moderators mo where mo.user_id = p_uid))
   where msg.id = p_message_id and msg.deleted_at is null and msg.hidden_at is null
 $$;
 revoke all on function public._community_visible_message(uuid, uuid) from public, anon, authenticated;
@@ -338,7 +352,9 @@ declare uid uuid := auth.uid();
 begin
   if uid is null then raise exception 'not authenticated' using errcode = '42501'; end if;
   if p_user_id = uid then raise exception 'self' using errcode = '22023'; end if;
-  if not exists (select 1 from public.community_members a join public.community_members b on a.space = b.space
+  if not exists (select 1 from public.community_members a join public.community_members b
+                   on a.space = b.space or b.role = 'moderator'
+                   or exists (select 1 from public.community_moderators mo where mo.user_id = uid)
                  where a.user_id = uid and b.user_id = p_user_id) then
     raise exception 'not_found' using errcode = '42501';
   end if;
@@ -419,6 +435,24 @@ begin
 end $$;
 revoke all on function public.community_mod_action(uuid, text, integer, boolean) from public, anon;
 grant execute on function public.community_mod_action(uuid, text, integer, boolean) to authenticated;
+
+-- Keep community_members.role in step with community_moderators (add/remove a moderator).
+create or replace function public.community_sync_moderator_role()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'DELETE' then
+    update public.community_members set role = 'member' where user_id = old.user_id;
+    return old;
+  end if;
+  update public.community_members set role = 'moderator' where user_id = new.user_id;
+  return new;
+end $$;
+revoke all on function public.community_sync_moderator_role() from public, anon, authenticated;
+drop trigger if exists community_sync_moderator_role on public.community_moderators;
+create trigger community_sync_moderator_role after insert or delete on public.community_moderators
+  for each row execute function public.community_sync_moderator_role();
+update public.community_members m set role = 'moderator'
+  where exists (select 1 from public.community_moderators mo where mo.user_id = m.user_id) and m.role <> 'moderator';
 
 -- 7) Rooms seed (both spaces get the same rooms) -----------------------------------
 insert into public.community_rooms (space, slug, kind, title, description, display_order)
