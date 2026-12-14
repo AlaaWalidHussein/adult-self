@@ -4,6 +4,7 @@
 // so it stays correct when the tab is in the background, the device sleeps,
 // or the page is reloaded.
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState}from'react';
+import'./focusTimer.css';
 import{Check,Maximize2,Minimize2,Pause,Play,Timer,X,GripVertical}from'lucide-react';
 
 const CACHE_KEY='adult-self-focus-timer';
