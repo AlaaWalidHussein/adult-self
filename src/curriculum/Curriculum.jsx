@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
 import './curriculum.css';
+import SuggestResource from './SuggestResource.jsx';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
 
@@ -134,6 +135,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
           })}
         </section>
       ))}
+      {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
       {items && items.length > 0 && <p className="tasks-footnote">{ar ? 'الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.' : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
     </div>
   );
