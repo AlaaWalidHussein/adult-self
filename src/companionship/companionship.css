@@ -1,0 +1,135 @@
+/* Quran & Sunnah companionship path. Scoped under .cp-* so it does not touch other pages. */
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+
+.cp-page{--cp-ink:#203b33;--cp-muted:#5f776d;--cp-line:#e3ebe5;--cp-card:#fff;--cp-soft:#f5f9f6;--cp-accent:#245a50;--cp-quran:#14342b}
+[data-theme$="dark"] .cp-page{--cp-ink:#e6efea;--cp-muted:#a9bdb4;--cp-line:#34463f;--cp-card:#1b2a26;--cp-soft:#22332e;--cp-accent:#8fd0b8;--cp-quran:#f1f6f3}
+
+.cp-page .page-head p{max-width:640px}
+.cp-guest{background:var(--cp-soft);border:1px dashed var(--cp-line);color:var(--cp-ink);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.cp-empty{color:var(--cp-muted);text-align:center}
+.cp-muted{color:var(--cp-muted)}
+.cp-note{color:var(--cp-ink);background:var(--cp-soft);border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 12px}
+.cp-edit{display:inline-flex;align-items:center;gap:6px}
+
+.cp-intention{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cp-soft);border:1px solid var(--cp-line);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--cp-ink)}
+.cp-intention-main{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0}
+.cp-intention-main svg{color:var(--cp-accent);flex-shrink:0;margin-top:3px}
+.cp-intention p{margin:4px 0 0;font-size:14px;line-height:1.7}
+.cp-intention small{color:var(--cp-muted)}
+.cp-intention-edit{display:flex;flex-direction:column;gap:8px;flex:1}
+.cp-intention-edit div{display:flex;gap:8px}
+
+.cp-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cp-modes button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cp-line);background:var(--cp-card);color:var(--cp-ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.cp-modes button.active{background:var(--cp-accent);border-color:var(--cp-accent);color:#fff}
+[data-theme$="dark"] .cp-modes button.active{color:#10201b}
+
+.cp-return,.cp-grow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;color:var(--cp-ink)}
+.cp-return>svg{color:var(--cp-accent)}
+.cp-return h3{margin:0 0 4px}
+.cp-return p,.cp-grow p{margin:0;color:var(--cp-muted)}
+.cp-return>div:nth-child(2),.cp-grow>div:first-child{flex:1;min-width:200px}
+.cp-return-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cp-return-actions .secondary-btn{width:auto;padding:8px 14px}
+
+.cp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+@media(max-width:720px){.cp-cards{grid-template-columns:minmax(0,1fr)}}
+.cp-card{display:flex;flex-direction:column;gap:10px;color:var(--cp-ink);min-width:0}
+.cp-page .panel{background:var(--cp-card);border-color:var(--cp-line)}
+.cp-card.is-done{border-color:#9cc5b3}
+.cp-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cp-card-head h3{margin:0;font-size:16px;line-height:1.5}
+.cp-card-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cp-done{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--cp-line);background:transparent;color:var(--cp-muted);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.cp-done.on{background:#e4f2ea;color:#245a50;border-color:#9cc5b3}
+[data-theme$="dark"] .cp-done.on{background:#264a3d;color:#d7f0e4;border-color:#3d6656}
+.cp-link{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--cp-muted);font-size:11px;cursor:pointer;padding:2px}
+.cp-link:hover{color:var(--cp-accent);text-decoration:underline}
+@media(max-width:520px){.cp-link span{display:none}}
+
+.cp-badge{display:inline-block;align-self:flex-start;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;letter-spacing:0}
+.cp-badge-quran{background:#e5f1ea;color:#1f5a45}
+.cp-badge-tafsir{background:#e8eef8;color:#2b4a7a}
+.cp-badge-hadith{background:#f6eedf;color:#7a5418}
+.cp-badge-prompt{background:#f1ecf7;color:#5b3f86}
+.cp-badge-personal{background:#f3f4f2;color:#4d5a54}
+.cp-badge-action{background:#e9f5f4;color:#1d6460}
+.cp-badge-fiqh{background:#fbeaea;color:#8a3030}
+[data-theme$="dark"] .cp-badge-quran{background:#21473a;color:#cdeedd}
+[data-theme$="dark"] .cp-badge-tafsir{background:#25364f;color:#d3e0f6}
+[data-theme$="dark"] .cp-badge-hadith{background:#4a3a1d;color:#f5e2bd}
+[data-theme$="dark"] .cp-badge-prompt{background:#3a2e4d;color:#e6dbf6}
+[data-theme$="dark"] .cp-badge-personal{background:#323b37;color:#e2e8e5}
+[data-theme$="dark"] .cp-badge-action{background:#1f4441;color:#cdeeea}
+[data-theme$="dark"] .cp-badge-fiqh{background:#4d2626;color:#f6d6d6}
+
+.cp-ref{font-size:12px;color:var(--cp-muted)}
+.cp-quran{font-family:'Amiri Quran','Amiri','Scheherazade New','Traditional Arabic',serif;font-size:24px;line-height:2.3;color:var(--cp-quran);text-align:justify;direction:rtl}
+.cp-ayah.tappable{cursor:pointer;border-radius:6px;transition:background .15s}
+.cp-ayah.tappable:hover,.cp-ayah.open{background:rgba(36,90,80,.09)}
+[data-theme$="dark"] .cp-ayah.tappable:hover,[data-theme$="dark"] .cp-ayah.open{background:rgba(143,208,184,.14)}
+.cp-ayah-no{color:var(--cp-accent);font-size:.8em;margin:0 2px}
+.cp-surah-title{text-align:center;font-weight:700;margin:10px 0 2px;padding:6px;border:1px solid var(--cp-line);border-radius:8px;background:var(--cp-soft)}
+.cp-page-group{display:flex;flex-direction:column;gap:6px}
+
+.cp-tafsir{background:var(--cp-soft);border-inline-start:3px solid #7b97c4;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.9}
+.cp-tafsir p{margin:6px 0}
+.cp-tafsir small{color:var(--cp-muted)}
+.cp-toggle{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;border:0;background:none;color:var(--cp-accent);font-size:13px;cursor:pointer;padding:0}
+.cp-toggle .rot{transform:rotate(180deg)}
+
+.cp-prompt,.cp-action,.cp-personal{display:flex;flex-direction:column;gap:6px}
+.cp-prompt p,.cp-action p{margin:0;font-size:14px;line-height:1.8}
+.cp-page textarea,.cp-page input[type=number],.cp-page input[type=time],.cp-page input:not([type]),.cp-page select{width:100%;box-sizing:border-box;border:1px solid var(--cp-line);background:var(--cp-card);color:var(--cp-ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+.cp-page textarea{resize:vertical}
+
+.cp-hadith{margin:0;font-size:18px;line-height:2;color:var(--cp-quran);font-family:'Amiri','Traditional Arabic',serif}
+.cp-hadith small{display:block;font-family:inherit;font-size:12px;color:var(--cp-muted)}
+.cp-hadith-full{margin:0;font-size:15px;line-height:2;color:var(--cp-ink)}
+.cp-hadith-full.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cp-takhrij{margin:0;font-size:12px;color:var(--cp-muted);line-height:1.7}
+.cp-takhrij a{color:var(--cp-accent)}
+.cp-fiqh p{margin:0;line-height:1.9}
+
+.cp-row{display:flex;gap:8px;flex-wrap:wrap}
+.cp-row>*{width:auto;flex:1 1 140px;text-decoration:none;margin-top:0}
+.cp-go{width:auto;align-self:flex-start;padding:8px 14px}
+.cp-start{display:flex;gap:8px;flex-wrap:wrap}
+.cp-start>*{flex:1 1 120px;margin-top:0}
+
+.cp-distress{background:#fff4e5;border:1px solid #f1d3a6;color:#6c4a12;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.8}
+[data-theme$="dark"] .cp-distress{background:#3f321d;border-color:#6b5428;color:#f6e3c2}
+
+.cp-setup{display:flex;flex-direction:column;gap:10px;color:var(--cp-ink);max-width:860px}
+.cp-setup h2{margin:0}
+.cp-setup h3{margin:10px 0 0;font-size:15px}
+.cp-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:720px){.cp-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-sizes button,.cp-days button{border:1px solid var(--cp-line);background:var(--cp-card);color:var(--cp-ink);border-radius:10px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cp-sizes button small{color:var(--cp-muted)}
+.cp-sizes button.active,.cp-days button.active{border-color:var(--cp-accent);background:var(--cp-soft);box-shadow:inset 0 0 0 1px var(--cp-accent)}
+.cp-components{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.cp-components label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--cp-line);border-radius:10px;padding:9px 10px;cursor:pointer}
+.cp-components label.on{border-color:var(--cp-accent);background:var(--cp-soft)}
+.cp-components span{display:flex;flex-direction:column;gap:2px}
+.cp-components small{color:var(--cp-muted);font-size:12px}
+.cp-days{display:flex;gap:6px;flex-wrap:wrap}
+.cp-days button{padding:7px 12px;flex-direction:row}
+.cp-inline{display:inline-flex;align-items:center;gap:8px;margin-inline-start:8px}
+.cp-inline input{width:110px}
+.cp-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp-block{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cp-setup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cp-setup-actions button{width:auto;padding:9px 18px}
+
+.cp-review{margin-top:16px;display:flex;flex-direction:column;gap:10px;color:var(--cp-ink)}
+.cp-review h2,.cp-review h3{margin:0}
+.cp-memories{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cp-memories li{background:var(--cp-soft);border-radius:8px;padding:8px 12px}
+.cp-memories p{margin:4px 0 0;line-height:1.8}
+.cp-memories small{color:var(--cp-muted)}
+
+.cp-footer{margin-top:18px;color:var(--cp-muted);font-size:12px;line-height:1.8;text-align:center}
+.cp-basmala{text-align:center}
+[data-theme$="dark"] .cp-page .secondary-btn{background:var(--cp-soft);border-color:var(--cp-line);color:var(--cp-ink)}
+[data-theme$="dark"] .cp-page .ghost-btn{color:var(--cp-ink)}
