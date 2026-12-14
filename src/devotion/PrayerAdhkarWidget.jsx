@@ -26,7 +26,7 @@ const L = {
     permission: 'السماح بالإشعارات', permissionGranted: 'الإشعارات مسموحة', permissionDenied: 'الإشعارات محظورة من المتصفح؛ ستظهر التذكيرات داخل التطبيق فقط.',
     remindersHint: 'التذكيرات تعمل وهذه الصفحة مفتوحة في المتصفح.', save: 'حفظ', cancel: 'إلغاء', locating: 'بنحدد موقعك…',
     locError: 'تعذّر تحديد الموقع. اختاري مدينة يدويًا.', count: 'مرات', tap: 'اضغطي للعدّ', reset: 'إعادة العدّ',
-    source: 'المصدر', quran: 'القرآن الكريم', reviewNote: 'النصوص مطابَقة حرفيًا مع مصادرها، والمعاني الإنجليزية تقريبية. يُراجَع المحتوى علميًا قبل النشر.',
+    source: 'المصدر', tafsir: 'للتدبّر', quran: 'القرآن الكريم', reviewNote: 'النصوص مطابَقة حرفيًا مع مصادرها، والمعاني الإنجليزية تقريبية. يُراجَع المحتوى علميًا قبل النشر.',
     reminderPrayer: n => `اقترب وقت صلاة ${n}`, reminderPrayerNow: n => `حان وقت صلاة ${n}`, reminderAdhkar: n => `وقت ${n}`,
     signIn: 'سجّلي الدخول لحفظ الإنجاز والنقاط على حسابك.', collapse: 'طيّ', expand: 'عرض',
     alAlbani: { Sahih: 'صححه الألباني', Hasan: 'حسّنه الألباني', 'Hasan Sahih': 'قال الألباني: حسن صحيح' },
@@ -43,7 +43,7 @@ const L = {
     permission: 'Allow notifications', permissionGranted: 'Notifications allowed', permissionDenied: 'Notifications are blocked by the browser; reminders will show inside the app only.',
     remindersHint: 'Reminders work while this page is open in the browser.', save: 'Save', cancel: 'Cancel', locating: 'Finding your location…',
     locError: 'Could not get your location. Please choose a city.', count: 'times', tap: 'Tap to count', reset: 'Reset count',
-    source: 'Source', quran: 'The Quran', reviewNote: 'Texts are matched word for word against their sources; English lines are approximate meanings. Content is to be reviewed by a scholar before publishing.',
+    source: 'Source', tafsir: 'Reflection', quran: 'The Quran', reviewNote: 'Texts are matched word for word against their sources; English lines are approximate meanings. Content is to be reviewed by a scholar before publishing.',
     reminderPrayer: n => `${n} is coming up`, reminderPrayerNow: n => `It is time for ${n}`, reminderAdhkar: n => `Time for ${n}`,
     signIn: 'Sign in to save your check-ins and points to your account.', collapse: 'Collapse', expand: 'Expand',
     alAlbani: { Sahih: 'Graded sahih by al-Albani', Hasan: 'Graded hasan by al-Albani', 'Hasan Sahih': 'Graded hasan sahih by al-Albani' },
@@ -341,6 +341,9 @@ function AdhkarModal({ l, ar, when, day, done, onClose, onFinish }) {
                   {a.quran && <span>{l.quran}: {a.quran}</span>}
                   {a.sources.map(s => (
                     <a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener">{ar ? s.ar : s.en}{s.grades.length ? ` (${s.grades.map(g => gradeLabel(g, l)).join('، ')})` : ''}<ExternalLink size={11} /></a>
+                  ))}
+                  {(a.tafsir || []).map(f => (
+                    <a key={f.url} href={f.url} target="_blank" rel="noreferrer noopener">{l.tafsir}: {ar ? f.ar : f.en}<ExternalLink size={11} /></a>
                   ))}
                 </div>
                 <div className="devotion-counter">

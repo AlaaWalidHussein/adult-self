@@ -3,6 +3,7 @@
 Inputs  : database/content/content_map.json   (rows of the approved sheet "خريطة المواد", 352 videos)
           scripts/curriculum/structure.py      (pillars/modules from sheet "الهيكل المقترح" + English titles)
           scripts/curriculum/v2_additions.py + database/content/content_map_v2_additions.json (v2: sources spread)
+          scripts/curriculum/v3_review.py + database/content/content_map_v3_additions.json (v3: second review, merges, brain module)
           database/content/nawawi40_ara.json   (Forty Nawawi text, fawazahmed0/hadith-api, for Dorar review)
 Outputs : database/content/curriculum_plan.json (pillars, modules, lessons, resources, evidence; what gets loaded)
           database/migrations/015_seed_content_map.sql (calls public._load_content_map(plan))
@@ -15,11 +16,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'curriculum'))
 import structure as S
 import v2_additions as V2
+import v3_review as V3
 from dorar_check import DORAR, DISPUTED, EXPLAIN
 
 rows = json.load(open(os.path.join(ROOT, 'database/content/content_map.json'), encoding='utf-8'))
 assert len(rows) == 352 and all(r['review_status'] == 'مقبول' for r in rows)
 v2rows = json.load(open(os.path.join(ROOT, 'database/content/content_map_v2_additions.json'), encoding='utf-8'))
+v3rows = json.load(open(os.path.join(ROOT, 'database/content/content_map_v3_additions.json'), encoding='utf-8'))
+for r in v3rows: r['v3'] = True
 # Registry 11 is the Beautiful Names playlist; its videos were filed under the channel (30) in v1.
 ASMA_PLAYLIST = {'P02-M03'}
 
@@ -61,6 +65,13 @@ for code, (ar, q, imp, phase, dom) in S.MS.items():
                          importance=IMP[imp], launch_phase=phase, challenge_domain=dom,
                          display_order=int(code[-2:]))
 
+for code, slug, ar, en, q, qen, imp, phase, dom in V3.NEW_MODULES:
+    modules[code] = dict(code=code, pillar=code[:3], slug=slug, title={'ar': ar, 'en': en},
+                         central_question={'ar': q, 'en': qen}, importance=imp, launch_phase=phase,
+                         challenge_domain=dom, display_order=int(code[-2:]))
+for code, ph in V3.PHASES.items():
+    modules[code]['launch_phase'] = ph
+
 for r in rows:
     ar, en = lesson_key(r)
     k = (r['module'], ar)
@@ -71,21 +82,25 @@ for r in rows:
     lessons[k]['videos'].append(r)
 
 out_lessons = []
-for mod, code, ar, en, week in V2.NEW_LESSONS:
+for mod, code, ar, en, week in V2.NEW_LESSONS + V3.NEW_LESSONS:
     n = sum(1 for kk in lessons if kk[0] == mod) + 1
     assert code == f"{mod}-L{n:02d}", code
     lessons[(mod, ar)] = dict(code=code, module=mod, display_order=n, slug=None, title={'ar': ar, 'en': en}, videos=[], week=week)
 by_code = {L['code']: L for L in lessons.values()}
 V2_NOTE = 'إضافة النسخة الثانية (توزيع المصادر): اختيرت من العنوان ولم تُشاهد بعد'
-for r in v2rows:
+for r in v2rows + v3rows:
     L = by_code[r['lesson']]
     L.setdefault('extra', []).append(r)
+for code, (ar, en) in V3.RENAMES.items():
+    by_code[code]['title'] = {'ar': ar, 'en': en}
+V3_NOTE = 'إضافة المراجعة الثالثة: اختيرت من العنوان ولم تُشاهد بعد'
+REMOVED = set(V3.REMOVE)
 
 for (mod, ar), L in lessons.items():
     assert L['title']['en'] or mod.startswith('P01'), (mod, ar)
-    vids = L['videos']
+    vids = [v for v in L['videos'] if (L['code'], 'yt:' + v['video_id']) not in REMOVED]
     extra = L.get('extra', [])
-    week = min([int(v['week']) for v in vids] or [L.get('week')])
+    week = min([int(v['week']) for v in (vids or L['videos'])] or [L.get('week')])
     core = [v for v in vids if v['importance'] == 'أساسي'] or vids or [x for x in extra if x['importance'] == 'core']
     lv = []
     j = 0
@@ -101,7 +116,7 @@ for (mod, ar), L in lessons.items():
         key = 'yt:' + x['video_id'] if x['video_id'] else 'url:' + x['url']
         lv.append(dict(key=key, display_order=10 + j, learning_role=x['role'], importance=x['importance'],
                        resource_role=RES_ROLE[x['importance']], suggested_week=week,
-                       summary=x['summary'], why_selected=x['why'], link_confidence=V2_NOTE))
+                       summary=x['summary'], why_selected=x['why'], link_confidence=V3_NOTE if x.get('v3') else V2_NOTE))
     ref = []
     if L['code'] in V2.SURAH:
         num, name = V2.SURAH[L['code']]
@@ -121,7 +136,7 @@ for (mod, ar), L in lessons.items():
     out_lessons.append(dict(code=L['code'], module=mod, display_order=L['display_order'],
                             slug=L['code'].lower(), title=L['title'],
                             suggested_week=week,
-                            estimated_effort_minutes=int(sum(v['minutes'] for v in core)),
+                            estimated_effort_minutes=int(sum(v.get('minutes') or 0 for v in core)) or 20,
                             videos=lv))
 
 videos = OrderedDict()
@@ -138,13 +153,17 @@ for r in rows:
 
 DOM = {'P01': 'islamic', 'P02': 'islamic', 'P03': 'islamic', 'P04': 'psychological', 'P05': 'psychological'}
 links = OrderedDict()
-for r in v2rows:
+for r in v2rows + v3rows:
     if r['video_id']:
         if r['video_id'] not in videos:
             videos[r['video_id']] = dict(key='yt:' + r['video_id'], type='video', video_id=r['video_id'], url=r['url'],
                                          title=r['title'], channel=r['channel'], minutes=r['minutes'], format='فيديو',
-                                         registry_no=r['registry_no'], language='en' if r['registry_no'] == 56 else 'ar',
+                                         registry_no=r['registry_no'], language='en' if r['registry_no'] in (56, 57) else 'ar',
                                          domain=DOM.get(r['lesson'][:3], 'general'))
+    elif r['url'] in V3.LINKS:
+        t, ch, fmt, reg, dom = V3.LINKS[r['url']]
+        links['url:' + r['url']] = dict(key='url:' + r['url'], type='website', url=r['url'], title=t, channel=ch, minutes=None,
+                                        format=fmt, registry_no=reg, language='ar', domain=dom)
     else:
         links['url:' + r['url']] = dict(key='url:' + r['url'], type='course', url=r['url'], title='رحلة التعافي: الخطوات الاثنتا عشرة من الفهم إلى العمل',
                                         channel='د. عماد رشاد عثمان', minutes=None, format='برنامج مجاني بالتسجيل', registry_no=r['registry_no'],

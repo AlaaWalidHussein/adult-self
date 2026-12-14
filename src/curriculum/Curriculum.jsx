@@ -194,13 +194,35 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
   const [expanded, setExpanded] = useState('');
   const [open, setOpen] = useState(null);
+  const [query, setQuery] = useState('');
+  const [resources, setResources] = useState([]);
   const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
+  const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
+  useEffect(() => { if (!sb || demo) return; sb.from('resources').select('id,title,author,resource_type,domain,direct_url').eq('verification_status', 'verified').order('title').then(({ data }) => setResources(data || [])); }, [sb, demo]);
+  const q = query.trim().toLowerCase();
+  const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
+  const resourceHits = q ? resources.filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
   if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
   return (
     <div className="content">
       <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? 'مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.' : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
-      {loading && <div className="loading">{t.loading}</div>}
-      {pillars.map(p => {
+      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? 'ابحثي في الدروس والوحدات والمصادر' : 'Search lessons, modules and resources'} value={query} onChange={e => setQuery(e.target.value)} /></div>
+      {q && (
+        <div className="roadmap-results">
+          <div className="learning-list">
+            {lessonHits.map(l => { const m = modById[l.module_id]; return (
+              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => setOpen(l)}>
+                <span className="lesson-icon"><BookOpen /></span>
+                <div><small>{l.code}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
+                <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
+              </button>); })}
+          </div>
+          {resourceHits.length > 0 && <><h3 className="roadmap-results-head">{ar ? 'مصادر' : 'Resources'}</h3><div className="resource-grid">{resourceHits.map(r => <article className="panel resource-card" key={r.id}><h3>{tr(r.title, lang)}</h3><p>{r.author || r.domain}</p>{r.direct_url && <a href={r.direct_url} target="_blank" rel="noreferrer">{ar ? 'افتح المصدر' : 'Open resource'} ↗</a>}</article>)}</div></>}
+          {!lessonHits.length && !resourceHits.length && <Empty t={t} />}
+        </div>
+      )}
+      {!q && loading && <div className="loading">{t.loading}</div>}
+      {!q && pillars.map(p => {
         const ms = modules.filter(m => m.pillar_id === p.id);
         const count = lessons.filter(l => ms.some(m => m.id === l.module_id)).length;
         return (
@@ -233,7 +255,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
           </section>
         );
       })}
-      {!loading && !pillars.length && <Empty t={t} />}
+      {!q && !loading && !pillars.length && <Empty t={t} />}
     </div>
   );
 }
