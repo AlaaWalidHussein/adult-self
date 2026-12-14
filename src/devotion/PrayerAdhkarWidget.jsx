@@ -97,6 +97,8 @@ export default function PrayerAdhkarWidget({ sb, session, lang, demo, notify }) 
     if (!p.error) setPoints(p.data);
   }, [signedIn, sb, day]);
   useEffect(() => { loadChecks(); }, [loadChecks]);
+  // Other widgets (daily challenge) award points too; refresh today's total when they do.
+  useEffect(() => { window.addEventListener('adult-self:points-changed', loadChecks); return () => window.removeEventListener('adult-self:points-changed', loadChecks); }, [loadChecks]);
 
   const times = useMemo(() => {
     try { return computePrayerTimes(settings, day); } catch { return null; }

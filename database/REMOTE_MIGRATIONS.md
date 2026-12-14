@@ -36,3 +36,4 @@ The following migrations were confirmed in the live Supabase project `bjaktmqlfb
 
 Do not reapply these migrations manually. Use Supabase's migration history as the source of truth for the live database. A future Git-based workflow should first reconcile and export the complete remote migration SQL before enabling automated deploys.
 - 20261214005305 — `profile_account_reschedule_008` (same as `migrations/008_profile_account_reschedule.sql`)
+- `011_daily_challenges.sql` and `012_seed_daily_challenges.sql`: applied to DEV (2026-12-14; dev holds a 48-row published subset of 012) and to PRODUCTION on 2026-12-14 with the owner's approval. On production the ledger shows `011_daily_challenges`, `012_seed_daily_challenges` (domains only; the 300 rows were loaded in 10 batches of the same generated SQL and verified by an md5 over all rows against this file) and `012b_publish_daily_challenges` (owner approved all 300 challenges, so all are published).

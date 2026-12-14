@@ -1,0 +1,55 @@
+/* Daily challenge widget. Scoped under .challenge-* so it does not touch other pages. */
+.challenge-widget{display:flex;flex-direction:column;gap:12px;min-width:0}
+.challenge-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.challenge-head-title{display:flex;align-items:center;gap:10px;min-width:0}
+.challenge-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f3eefb;color:#7a62b5;flex-shrink:0}
+.challenge-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.challenge-domain{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#4f6f64;background:#eef4f0;border-radius:999px;padding:3px 9px}
+.challenge-points{background:#fff6e6;color:#94661b;border:1px solid #f1e0bf;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+
+.challenge-body h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:16px;color:#1d3431}
+.challenge-body p{margin:0;font-size:13px;line-height:1.8;color:#4c625a}
+.challenge-body.completed h3{color:#2d6b5a}
+.challenge-body.skipped{opacity:.7}
+.challenge-done-mark{color:#2d6b5a;flex-shrink:0}
+.challenge-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.challenge-meta span{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#6f8079;background:#f6f8f5;border:1px solid #ecf0ea;border-radius:999px;padding:3px 9px}
+.challenge-meta .challenge-lesson{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5d7f72}
+
+.challenge-gentle{margin:0;font-size:12px;line-height:1.7;color:#8a6f4a;background:#fbf6ec;border-radius:10px;padding:9px 11px}
+.challenge-reflect{display:grid;gap:5px}
+.challenge-reflect label{font-size:12px;font-weight:600;color:#36574d}
+.challenge-reflect small{font-size:12px;color:#7d8f87}
+.challenge-reflect textarea{width:100%;border:1px solid #e2eae4;border-radius:10px;padding:9px 11px;background:#fbfcfa;color:#25443d;font:inherit;font-size:13px;resize:vertical;min-height:58px;outline:none}
+.challenge-reflect textarea:focus{border-color:#8ab4a0}
+
+.challenge-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.challenge-actions .primary-btn,.challenge-actions .ghost-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;min-height:36px;padding:8px 12px}
+.challenge-actions .ghost-btn:disabled{opacity:.55;cursor:default}
+.challenge-skip{font-size:12px;padding:8px 4px;color:#8a9a93}
+.challenge-skip:disabled{opacity:.5}
+.challenge-completed{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#2d6b5a;background:#eef6f0;border-radius:999px;padding:7px 12px}
+.challenge-note{margin:0;font-size:11px;line-height:1.7;color:#93a29b}
+.challenge-msg{display:flex;align-items:center;gap:9px;font-size:12px;color:#7d8f87;padding:10px 0;line-height:1.7}
+.challenge-widget .spin{animation:spin .8s linear infinite}
+.challenge-widget button:focus-visible,.challenge-modal button:focus-visible{outline:2px solid #4c8a76;outline-offset:2px}
+
+.challenge-modal{width:min(680px,100%)}
+.challenge-domain-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.challenge-domain-filter button{flex-shrink:0;border:1px solid #e5ece7;background:#fff;color:#71847b;border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.challenge-domain-filter button.active{background:#e9f2ed;color:#2d6c5e;border-color:#cfe3d6;font-weight:600}
+.challenge-pick-list{display:grid;gap:8px;max-height:55vh;overflow:auto}
+.challenge-pick{display:flex;align-items:flex-start;gap:12px;border:1px solid #e9eee8;border-radius:12px;padding:12px}
+.challenge-pick>div{flex:1;min-width:0}
+.challenge-pick b{display:block;font-size:13px;color:#24463e}
+.challenge-pick small{display:block;font-size:11px;color:#91a098;margin-top:3px}
+.challenge-pick p{margin:6px 0 0;font-size:12px;line-height:1.7;color:#6b7f77}
+.challenge-pick .secondary-btn{width:auto;flex-shrink:0;padding:8px 14px;font-size:12px}
+.challenge-pick.current{background:#f5f9f6;border-color:#cfe3d6}
+
+@media(max-width:760px){
+  .challenge-actions .primary-btn{flex:1 1 100%}
+  .challenge-actions .ghost-btn{flex:1 1 auto;justify-content:center}
+  .challenge-pick{flex-direction:column}
+  .challenge-pick .secondary-btn{width:100%}
+}
