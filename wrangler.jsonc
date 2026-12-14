@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets) config for hosting the built Vite app.
+// Build: `npm run build` -> ./dist. Deploy: `npx wrangler deploy`.
+// VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY must be set as *build* variables
+// in the Cloudflare dashboard (they are baked into the bundle at build time).
+{
+  "name": "adult-self",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
