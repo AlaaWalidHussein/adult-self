@@ -373,3 +373,6 @@ button.top-avatar{border:0;cursor:pointer}
 .app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner p,.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner .text-link{color:#f1dfb4}
 .app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .verify-banner>svg{color:#f1c25d}
 @media (max-width:900px){.verify-banner{margin:12px 16px 0;flex-wrap:wrap}.verify-actions{width:100%}}
+/* Sidebar: scroll when the nav is taller than the screen (short laptops), incl. mouse wheel. */
+.sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sidebar nav{flex:0 0 auto}
