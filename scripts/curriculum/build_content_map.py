@@ -2,8 +2,10 @@
 
 Inputs  : database/content/content_map.json   (rows of the approved sheet "خريطة المواد", 352 videos)
           scripts/curriculum/structure.py      (pillars/modules from sheet "الهيكل المقترح" + English titles)
-Outputs : database/content/curriculum_plan.json (pillars, modules, lessons, lesson videos; what gets loaded)
-          database/migrations/014_seed_content_map.sql (calls public._load_content_map(plan))
+          scripts/curriculum/v2_additions.py + database/content/content_map_v2_additions.json (v2: sources spread)
+          database/content/nawawi40_ara.json   (Forty Nawawi text, fawazahmed0/hadith-api, for Dorar review)
+Outputs : database/content/curriculum_plan.json (pillars, modules, lessons, resources, evidence; what gets loaded)
+          database/migrations/015_seed_content_map.sql (calls public._load_content_map(plan))
 
 Run: python3 -I scripts/curriculum/build_content_map.py  (from the repo root)
 """
@@ -12,9 +14,14 @@ from collections import OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'curriculum'))
 import structure as S
+import v2_additions as V2
+from dorar_check import DORAR, DISPUTED
 
 rows = json.load(open(os.path.join(ROOT, 'database/content/content_map.json'), encoding='utf-8'))
 assert len(rows) == 352 and all(r['review_status'] == 'مقبول' for r in rows)
+v2rows = json.load(open(os.path.join(ROOT, 'database/content/content_map_v2_additions.json'), encoding='utf-8'))
+# Registry 11 is the Beautiful Names playlist; its videos were filed under the channel (30) in v1.
+ASMA_PLAYLIST = {'P02-M03'}
 
 ROLE = {'تأسيس': 'foundation', 'فهم': 'understanding', 'تطبيق': 'application', 'مراجعة وتأمل': 'reflection'}
 IMP = S.IMP
@@ -64,20 +71,56 @@ for r in rows:
     lessons[k]['videos'].append(r)
 
 out_lessons = []
+for mod, code, ar, en, week in V2.NEW_LESSONS:
+    n = sum(1 for kk in lessons if kk[0] == mod) + 1
+    assert code == f"{mod}-L{n:02d}", code
+    lessons[(mod, ar)] = dict(code=code, module=mod, display_order=n, slug=None, title={'ar': ar, 'en': en}, videos=[], week=week)
+by_code = {L['code']: L for L in lessons.values()}
+V2_NOTE = 'إضافة النسخة الثانية (توزيع المصادر): اختيرت من العنوان ولم تُشاهد بعد'
+for r in v2rows:
+    L = by_code[r['lesson']]
+    L.setdefault('extra', []).append(r)
+
 for (mod, ar), L in lessons.items():
     assert L['title']['en'] or mod.startswith('P01'), (mod, ar)
     vids = L['videos']
-    core = [v for v in vids if v['importance'] == 'أساسي'] or vids
+    extra = L.get('extra', [])
+    week = min([int(v['week']) for v in vids] or [L.get('week')])
+    core = [v for v in vids if v['importance'] == 'أساسي'] or vids or [x for x in extra if x['importance'] == 'core']
     lv = []
+    j = 0
     for j, v in enumerate(sorted(vids, key=lambda v: (v['order'], v['n'])), 1):
-        lv.append(dict(video_id=v['video_id'], display_order=10 + j,
+        lv.append(dict(key='yt:' + v['video_id'], display_order=10 + j,
                        learning_role=ROLE[v['role']], importance=IMP[v['importance']],
                        resource_role=RES_ROLE[IMP[v['importance']]], suggested_week=int(v['week']),
                        summary=v['summary'], why_selected=v['why'], link_confidence=v['confidence'],
                        map_row=int(v['n'])))
+    imp_rank = {'core': 0, 'supplementary': 1, 'enrichment': 2}
+    for x in sorted(extra, key=lambda x: imp_rank[x['importance']]):
+        j += 1
+        key = 'yt:' + x['video_id'] if x['video_id'] else 'url:' + x['url']
+        lv.append(dict(key=key, display_order=10 + j, learning_role=x['role'], importance=x['importance'],
+                       resource_role=RES_ROLE[x['importance']], suggested_week=week,
+                       summary=x['summary'], why_selected=x['why'], link_confidence=V2_NOTE))
+    ref = []
+    if L['code'] in V2.SURAH:
+        num, name = V2.SURAH[L['code']]
+        ref.append(dict(key=f'url:https://quran.com/{num}', display_order=90, learning_role='foundation', importance='supplementary',
+                        resource_role='reference', suggested_week=week,
+                        summary=f'نص سورة {name} وتلاواتها وتفاسيرها على Quran.com. المخرج: يقرأ السورة كاملة مع التفسير الميسر.',
+                        why_selected='مصدر نص القرآن المعتمد في السجل (58).', link_confidence=V2_NOTE))
+    hm = re.match(r'P02-M02-L(\d+)$', L['code'])
+    if hm:
+        n = int(hm.group(1))
+        ref.append(dict(key=f'url:https://sunnah.com/nawawi40:{n}', display_order=90, learning_role='foundation', importance='supplementary',
+                        resource_role='reference', suggested_week=week,
+                        summary=f'نص الحديث {n} من الأربعين النووية بالعربية والإنجليزية على Sunnah.com. المخرج: يقرأ نص الحديث قبل الشرح.',
+                        why_selected='مصدر نصوص الحديث في السجل (60).', link_confidence=V2_NOTE))
+    lv += ref
+    allv = vids + extra
     out_lessons.append(dict(code=L['code'], module=mod, display_order=L['display_order'],
                             slug=L['code'].lower(), title=L['title'],
-                            suggested_week=min(int(v['week']) for v in vids),
+                            suggested_week=week,
                             estimated_effort_minutes=int(sum(v['minutes'] for v in core)),
                             videos=lv))
 
@@ -88,22 +131,72 @@ for r in rows:
     pil = r['module'][:3]
     dom = ('islamic' if pil in ('P01', 'P02', 'P03') else 'psychological' if pil == 'P04' or 'تثقيف نفسي' in r['format']
            else 'scientific' if r['module'] == 'P07-M03' else 'general')
-    videos[r['video_id']] = dict(video_id=r['video_id'], url=f"https://www.youtube.com/watch?v={r['video_id']}",
+    reg = 11 if r['module'] in ASMA_PLAYLIST and int(r['registry_no']) == 30 and 'أسماء الله' in r['title'] else int(r['registry_no'])
+    videos[r['video_id']] = dict(key='yt:' + r['video_id'], type='video', video_id=r['video_id'], url=f"https://www.youtube.com/watch?v={r['video_id']}",
                                  title=r['title'], channel=r['channel'], minutes=int(r['minutes']),
-                                 format=r['format'], registry_no=int(r['registry_no']), language=lang, domain=dom)
+                                 format=r['format'], registry_no=reg, language=lang, domain=dom)
+
+DOM = {'P01': 'islamic', 'P02': 'islamic', 'P03': 'islamic', 'P04': 'psychological', 'P05': 'psychological'}
+links = OrderedDict()
+for r in v2rows:
+    if r['video_id']:
+        if r['video_id'] not in videos:
+            videos[r['video_id']] = dict(key='yt:' + r['video_id'], type='video', video_id=r['video_id'], url=r['url'],
+                                         title=r['title'], channel=r['channel'], minutes=r['minutes'], format='فيديو',
+                                         registry_no=r['registry_no'], language='en' if r['registry_no'] == 56 else 'ar',
+                                         domain=DOM.get(r['lesson'][:3], 'general'))
+    else:
+        links['url:' + r['url']] = dict(key='url:' + r['url'], type='course', url=r['url'], title='رحلة التعافي: الخطوات الاثنتا عشرة من الفهم إلى العمل',
+                                        channel='د. عماد رشاد عثمان', minutes=None, format='برنامج مجاني بالتسجيل', registry_no=r['registry_no'],
+                                        language='ar', domain='psychological')
+for code, (num, name) in V2.SURAH.items():
+    links[f'url:https://quran.com/{num}'] = dict(key=f'url:https://quran.com/{num}', type='website', url=f'https://quran.com/{num}',
+                                                  title=f'سورة {name} على Quran.com', channel='Quran.com', minutes=None, format='نص وتلاوة وتفسير',
+                                                  registry_no=58, language='ar', domain='islamic')
+nawawi = json.load(open(os.path.join(ROOT, 'database/content/nawawi40_ara.json'), encoding='utf-8'))['hadiths']
+evidence = []
+for h in nawawi:
+    n = h['hadithnumber']
+    links[f'url:https://sunnah.com/nawawi40:{n}'] = dict(key=f'url:https://sunnah.com/nawawi40:{n}', type='website', url=f'https://sunnah.com/nawawi40:{n}',
+                                                          title=f'الأربعون النووية: الحديث {n} على Sunnah.com', channel='Sunnah.com', minutes=None,
+                                                          format='نص الحديث', registry_no=60, language='ar', domain='islamic')
+    text = h['text'].strip()
+    cut = max(text.rfind('رَوَاهُ'), text.rfind('رواه'))
+    takhrij = text[cut:].strip() if cut > 0 else ''
+    from urllib.parse import quote
+    plain = re.sub('[\u064B-\u0652\u0640]', '', text)
+    matn = re.search(r'["“]([^"”]{12,})', plain)
+    if matn:
+        body = matn.group(1)
+    else:
+        k = plain.find('صلى الله عليه')
+        body = plain[plain.find(':', k) + 1:] if k >= 0 and plain.find(':', k) > 0 else plain
+    probe = ' '.join(re.sub(r'[^\u0621-\u064A ]', ' ', body).split()[:7])
+    mh, book, num, verdict, dnote = DORAR[n]
+    evidence.append(dict(key=f'nawawi40:{n}', lesson=f'P02-M02-L{n:02d}', number=str(n), text_ar=text,
+                         collection='الأربعون النووية', grading=f'{verdict} ({mh}، {book} {num}) حسب الدرر السنية',
+                         source_title=f'الأربعون النووية، الحديث {n}',
+                         source_url=f'https://sunnah.com/nawawi40:{n}',
+                         scholarly_disagreement=({'ar': dnote} if n in DISPUTED else {}),
+                         context_notes={'ar': 'النص والتخريج كما في متن الأربعين النووية (نسخة fawazahmed0/hadith-api). الدرجة نُقلت من الدرر السنية يوم 2026-12-14 (حكم المحدث المذكور، لا حكم المنصة). لم يُقارن النص حرفا بحرف؛ لا يُعرض قبل اعتماد المراجع الشرعي.',
+                                        'dorar': {'muhaddith': mh, 'book': book, 'number': num, 'verdict': verdict, 'checked': '2026-12-14'},
+                                        'dorar_note': dnote,
+                                        'needs_scholar_decision': n in DISPUTED,
+                                        'takhrij_by_nawawi': takhrij,
+                                        'dorar_search': 'https://dorar.net/hadith/search?q=' + quote(probe)}))
 
 plan = dict(source='Approved content map, sheet خريطة المواد (352 rows, all مقبول), 2026-12-14',
             pillars=list(pillars.values()), modules=list(modules.values()),
-            lessons=out_lessons, videos=list(videos.values()))
+            lessons=out_lessons, videos=list(videos.values()), links=list(links.values()), evidence=evidence)
 json.dump(plan, open(os.path.join(ROOT, 'database/content/curriculum_plan.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 
 js = json.dumps(plan, ensure_ascii=False, separators=(',', ':'))
 assert '$plan$' not in js
-sql = ("-- 014_seed_content_map: load the approved video content map into the curriculum.\n"
+sql = ("-- 015_seed_content_map: load the approved video content map into the curriculum.\n"
        "-- Generated by scripts/curriculum/build_content_map.py from database/content/curriculum_plan.json.\n"
        "-- Everything stays 'draft'. Idempotent: safe to run again.\n"
        "select public._load_content_map($plan$" + js + "$plan$::jsonb);\n")
-open(os.path.join(ROOT, 'database/migrations/014_seed_content_map.sql'), 'w', encoding='utf-8').write(sql)
+open(os.path.join(ROOT, 'database/migrations/015_seed_content_map.sql'), 'w', encoding='utf-8').write(sql)
 print('pillars', len(pillars), 'modules', len(modules), 'lessons', len(out_lessons),
-      'lesson-videos', sum(len(l['videos']) for l in out_lessons), 'videos', len(videos), 'sql bytes', len(sql.encode()))
+      'lesson-videos', sum(len(l['videos']) for l in out_lessons), 'videos', len(videos), 'links', len(links), 'evidence', len(evidence), 'sql bytes', len(sql.encode()))
