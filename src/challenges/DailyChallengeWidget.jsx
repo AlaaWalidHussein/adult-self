@@ -12,7 +12,8 @@ const LS_DEVOTION = 'adult-self-devotion-settings'; // shared time zone + "show 
 const POINTS_EVENT = 'adult-self:points-changed';
 
 const L = {
-  ar: {
+  // Arabic UI in the feminine form; ar (general) below swaps the few gendered words.
+  ar_f: {
     kicker: 'تحدي اليوم', done: 'أنجزته', another: 'تحدٍّ آخر', choose: 'اختيار يدوي', skip: 'تخطي اليوم',
     skipped: 'تخطيتِ تحدي اليوم، ولا بأس بذلك. يوم جديد غدًا، أو اختاري تحديًا آخر الآن لو حابة.',
     completed: 'أحسنتِ، تم الإنجاز', min: 'د', points: 'نقاط', lesson: 'مرتبط بدرس',
@@ -38,6 +39,15 @@ const L = {
   },
 };
 
+L.ar = {
+  ...L.ar_f,
+  skipped: 'تخطيت تحدي اليوم، ولا بأس بذلك. يوم جديد غدًا، أو اختر تحديًا آخر الآن إن أردت.',
+  completed: 'أحسنت، تم الإنجاز', reflectPh: 'اكتب ما لاحظته…',
+  signIn: 'سجّل الدخول ليظهر تحدي اليوم ويُحفظ إنجازك.', error: 'تعذّر تحميل التحدي. حاول مرة أخرى.',
+  pickTitle: 'اختر تحدي اليوم',
+  prefsHint: 'لو اخترت مجالات، سيأتي التحدي اليومي منها. اتركها فارغة للتنوع في كل المجالات.',
+};
+
 const DEMO = [
   { code: 'DC-EMO-001', domain_code: 'EMO', domain_title: { ar: 'الراحة والصحة النفسية', en: 'Rest & Emotional Wellbeing' }, difficulty: 1, duration_minutes: 3,
     title: { ar: 'تنفس مربع', en: 'Box breathing' },
@@ -54,13 +64,15 @@ const DEMO = [
     reflection_prompt: { ar: 'ما الفكرة التي تريد تذكرها؟', en: 'Which idea do you want to remember?' } },
 ];
 
-const tx = (o, lang) => (o && (o[lang] || o.ar || o.en)) || '';
+// Arabic text uses the feminine variant (ar_f) when the profile gender is female; otherwise the general form.
+const tx = (o, lang, fem) => (o && ((lang === 'ar' && fem && o.ar_f) || o[lang] || o.ar || o.en)) || '';
 const readDevotion = () => { try { return mergeSettings(JSON.parse(localStorage.getItem(LS_DEVOTION))); } catch { return mergeSettings(null); } };
 const localDay = () => ymdInTz(readDevotion().location?.tz || browserTz(), new Date());
 
-export default function DailyChallengeWidget({ sb, session, lang, demo, notify }) {
+export default function DailyChallengeWidget({ sb, session, lang, demo, notify, gender }) {
   const ar = lang === 'ar';
-  const l = ar ? L.ar : L.en;
+  const fem = gender === 'female';
+  const l = ar ? (fem ? L.ar_f : L.ar) : L.en;
   const signedIn = !!(sb && session && !demo);
   const [day, setDay] = useState(localDay);
   const [state, setState] = useState(null); // RPC payload: { status, challenge, reflection, points_awarded, ... }
@@ -164,8 +176,8 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify }
       {phase === 'ready' && c && (
         <>
           <div className={'challenge-body ' + (status || '')}>
-            <h3>{status === 'completed' && <Check size={16} className="challenge-done-mark" />}{tx(c.title, lang)}</h3>
-            <p>{tx(c.instructions, lang)}</p>
+            <h3>{status === 'completed' && <Check size={16} className="challenge-done-mark" />}{tx(c.title, lang, fem)}</h3>
+            <p>{tx(c.instructions, lang, fem)}</p>
             <div className="challenge-meta">
               <span><Clock3 size={12} />{c.duration_minutes} {l.min}</span>
               <span>{l.diff[c.difficulty] || ''}</span>
@@ -178,7 +190,7 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify }
           {(confirming || status === 'completed') && (
             <div className="challenge-reflect">
               <label htmlFor="challenge-reflection">{l.reflect}</label>
-              <small>{tx(c.reflection_prompt, lang)}</small>
+              <small>{tx(c.reflection_prompt, lang, fem)}</small>
               <textarea id="challenge-reflection" rows={2} maxLength={2000} value={reflection} placeholder={l.reflectPh} onChange={e => setReflection(e.target.value)} />
             </div>
           )}
@@ -207,7 +219,7 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify }
         </>
       )}
 
-      {picker && <ChallengePicker sb={sb} demo={demo} lang={lang} l={l} current={c?.code} onClose={() => setPicker(false)} onPick={code => swap({ p_code: code })} />}
+      {picker && <ChallengePicker sb={sb} demo={demo} lang={lang} fem={fem} l={l} current={c?.code} onClose={() => setPicker(false)} onPick={code => swap({ p_code: code })} />}
       {prefsOpen && <ChallengePrefs sb={sb} lang={lang} l={l} onClose={() => setPrefsOpen(false)} notify={notify} />}
     </section>
   );
@@ -238,7 +250,7 @@ function Modal({ title, onClose, children }) {
   );
 }
 
-function ChallengePicker({ sb, demo, lang, l, current, onClose, onPick }) {
+function ChallengePicker({ sb, demo, lang, fem, l, current, onClose, onPick }) {
   const domains = useDomains(sb, demo);
   const [domain, setDomain] = useState('');
   const [items, setItems] = useState(null);
@@ -259,9 +271,9 @@ function ChallengePicker({ sb, demo, lang, l, current, onClose, onPick }) {
         {items === null ? <div className="challenge-msg"><span className="spinner" /></div> : items.map(it => (
           <div key={it.code} className={'challenge-pick ' + (it.code === current ? 'current' : '')}>
             <div>
-              <b>{tx(it.title, lang)}</b>
+              <b>{tx(it.title, lang, fem)}</b>
               <small>{tx(byCode[it.domain_code]?.title, lang)} · {it.duration_minutes} {l.min} · {l.diff[it.difficulty]}</small>
-              <p>{tx(it.instructions, lang)}</p>
+              <p>{tx(it.instructions, lang, fem)}</p>
             </div>
             <button type="button" className="secondary-btn" disabled={it.code === current} onClick={() => onPick(it.code)}>{l.pick}</button>
           </div>

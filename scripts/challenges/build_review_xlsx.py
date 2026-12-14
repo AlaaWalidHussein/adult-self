@@ -28,6 +28,7 @@ lines=[("مكتبة التحديات اليومية — مسودة للمراج�
 ("• لا أحاديث أو آيات منقولة بنصها داخل التحديات، حتى لا يُنشر نص غير مُخرّج؛ التحديات تطلب الرجوع لمصدر موثوق.",False),
 ("• لا تحديات فيها خطر صحي (صيام، رياضة شديدة) أو إحراج أو ضغط مالي؛ التمارين «حسب قدرتك».",False),
 ("• لا عقوبة على التخطي ولا سلاسل Streaks؛ 5 نقاط للإنجاز تُحتسب مرة واحدة في اليوم.",False),
+("• لكل تحدٍّ صيغتان بالعربي: عامة (تظهر للذكر أو لو النوع غير محدد) ومؤنثة (تظهر لو النوع في الملف الشخصي «أنثى»). الصيغة المؤنثة مولّدة آليًا ثم مراجعة؛ راجعيها كمان.",False),
 ("• التحديات لا تكرر الصلوات المفروضة والأذكار التي يحسبها ويدجت الصلاة، حتى لا تُحتسب نقاط مرتين لنفس العبادة.",False),
 ("",False),("أعمدة ورقة التحديات",True),
 ("الكود: معرّف ثابت DC-<المجال>-<رقم>  •  الهدف  •  الصعوبة 1-3  •  المدة بالدقائق  •  الوسوم  •  سؤال التأمل بعد الإنجاز  •  الركيزة/الوحدة/الدرس.",False)]
@@ -36,10 +37,10 @@ for i,(t,b) in enumerate(lines,1):
 ws.column_dimensions['A'].width=120
 # Challenges
 ws=wb.create_sheet('التحديات'); ws.sheet_view.rightToLeft=True
-cols=[("الكود","code",14),("المجال","domain_ar",20),("Domain","domain_en",22),("العنوان","title_ar",24),("Title","title_en",26),
-("التحدي (عربي)","instructions_ar",50),("Challenge (EN)","instructions_en",50),("الهدف","goal_ar",14),("Goal","goal_en",14),
+cols=[("الكود","code",14),("المجال","domain_ar",20),("Domain","domain_en",22),("العنوان (عام)","title_ar",24),("العنوان (مؤنث)","title_ar_f",24),("Title","title_en",26),
+("التحدي (عربي - عام)","instructions_ar",50),("التحدي (عربي - مؤنث)","instructions_ar_f",50),("Challenge (EN)","instructions_en",50),("الهدف","goal_ar",14),("Goal","goal_en",14),
 ("الصعوبة (1-3)","difficulty",10),("مستوى الصعوبة","difficulty_ar",12),("المدة (دقيقة)","duration_minutes",10),("الوسوم Tags","tags",22),
-("سؤال التأمل","reflection_ar",40),("Reflection question","reflection_en",40),("Pillar","pillar",8),("Module","module",10),
+("سؤال التأمل (عام)","reflection_ar",40),("سؤال التأمل (مؤنث)","reflection_ar_f",40),("Reflection question","reflection_en",40),("Pillar","pillar",8),("Module","module",10),
 ("Lesson","lesson",13),("عنوان الدرس","lesson_title_ar",24),("حالة الربط","link",16),("يحتاج مراجعة شرعية","isl",12),
 ("قرار المراجعة","rev",14),("ملاحظات المراجِع","notes",30)]
 for j,(h,_,w) in enumerate(cols,1):
@@ -60,6 +61,8 @@ ws.freeze_panes='D2'; ws.auto_filter.ref=f"A1:{get_column_letter(len(cols))}{len
 dv=DataValidation(type='list',formula1='"اعتماد,تعديل,حذف"',allow_blank=True); ws.add_data_validation(dv)
 dv.add(f"{get_column_letter(len(cols)-1)}2:{get_column_letter(len(cols)-1)}{len(R)+1}")
 N=len(R)+1
+COL={k:get_column_letter(j) for j,(_,k,_) in enumerate(cols,1)}
+J_,R_,U_,V_=COL['difficulty'],COL['lesson'],COL['isl'],COL['rev']
 # Domains summary
 ws2=wb.create_sheet('المجالات'); ws2.sheet_view.rightToLeft=True
 hd=["كود المجال","المجال","Domain","عدد التحديات","سهل","متوسط","يحتاج جهدًا","مرتبط بدرس","يحتاج مراجعة شرعية","تمت مراجعته"]
@@ -69,9 +72,9 @@ ws2.column_dimensions['B'].width=28; ws2.column_dimensions['C'].width=32
 T="'التحديات'!"
 for i,(code,ar,en) in enumerate(D['domains'],2):
     vals=[code,ar,en,f'=COUNTIF({T}$B$2:$B${N},B{i})',
-      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$J$2:$J${N},1)',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$J$2:$J${N},2)',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$J$2:$J${N},3)',
-      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$R$2:$R${N},"P01*")',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$U$2:$U${N},"نعم")',
-      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}$V$2:$V${N},"<>")']
+      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${J_}$2:${J_}${N},1)',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${J_}$2:${J_}${N},2)',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${J_}$2:${J_}${N},3)',
+      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${R_}$2:${R_}${N},"P01*")',f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${U_}$2:${U_}${N},"نعم")',
+      f'=COUNTIFS({T}$B$2:$B${N},B{i},{T}${V_}$2:${V_}${N},"<>")']
     for j,v in enumerate(vals,1): ws2.cell(i,j,v).font=base
 t=len(D['domains'])+2
 ws2.cell(t,2,'الإجمالي').font=Font(name=F,bold=True)
@@ -85,5 +88,5 @@ ls=sorted({(r['lesson'],r['lesson_title_ar'],r['lesson_title_en']) for r in R if
 seed=(root/'database/migrations/002_seed_p01_curriculum.sql').read_text(encoding='utf-8')
 allL=sorted((m[0],json.loads(m[1])) for m in re.findall(r"\('P01-M0\d','(P01-M0\d-L0\d)','[^']*','(\{[^']*\})'",seed))
 for i,(code,t) in enumerate(allL,2):
-    for j,v in enumerate([code,t['ar'],t['en'],code[:7],f'=COUNTIF({T}$R$2:$R${N},A{i})'],1): ws3.cell(i,j,v).font=base
+    for j,v in enumerate([code,t['ar'],t['en'],code[:7],f'=COUNTIF({T}${R_}$2:${R_}${N},A{i})'],1): ws3.cell(i,j,v).font=base
 wb.save(sys.argv[1] if len(sys.argv)>1 else 'daily_challenges_review.xlsx')

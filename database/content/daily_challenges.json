@@ -139,7 +139,10 @@
    "lesson": "P01-M01-L04",
    "lesson_title_ar": "النية والإخلاص",
    "lesson_title_en": "Niyyah & Ikhlas",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "نية لعمل يومي",
+   "instructions_ar_f": "اختاري عملًا عاديًا ستقومين به اليوم (أكل، عمل، مذاكرة) وجددي نيتك فيه قبل أن تبدئي.",
+   "reflection_ar_f": "هل غيّرت النية إحساسك بالعمل نفسه؟"
   },
   {
    "code": "DC-SPR-002",
@@ -168,7 +171,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعاء باسم شخص",
+   "instructions_ar_f": "ادعي لثلاثة أشخاص بأسمائهم، بينهم شخص بينك وبينه خلاف أو جفاء.",
+   "reflection_ar_f": "كيف شعرت وأنتِ تدعين لمن بينك وبينه خلاف؟"
   },
   {
    "code": "DC-SPR-003",
@@ -197,7 +203,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "لحظة شكر قبل النوم",
+   "instructions_ar_f": "قبل النوم اذكري ثلاث نعم محددة حصلت لك اليوم واحمدي الله عليها.",
+   "reflection_ar_f": "أي نعمة كنتِ ستغفلين عنها لولا هذا التمرين؟"
   },
   {
    "code": "DC-SPR-004",
@@ -226,7 +235,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "استغفار بتأنٍّ",
+   "instructions_ar_f": "خصصي خمس دقائق للاستغفار بهدوء مع استحضار موقف محدد تريدين أن تستغفري منه.",
+   "reflection_ar_f": "ما الذي لاحظته في قلبك بعد هذه الدقائق؟"
   },
   {
    "code": "DC-SPR-005",
@@ -255,7 +267,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "الوصول مبكرًا للصلاة",
+   "instructions_ar_f": "استعدي لصلاة واحدة اليوم قبل وقتها بخمس دقائق: وضوء هادئ ومكان مرتب.",
+   "reflection_ar_f": "كيف أثّر الاستعداد المبكر على حضورك في الصلاة؟"
   },
   {
    "code": "DC-SPR-006",
@@ -284,7 +299,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "صلاة بلا عجلة",
+   "instructions_ar_f": "اختاري صلاة واحدة وأطيلي فيها الطمأنينة في الركوع والسجود أكثر من عادتك.",
+   "reflection_ar_f": "ما الذي ساعدك أو أعاقك عن الطمأنينة؟"
   },
   {
    "code": "DC-SPR-007",
@@ -313,7 +331,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعاء بحاجة حقيقية",
+   "instructions_ar_f": "اكتبي حاجة حقيقية تشغلك الآن، ثم ادعي الله بها بكلماتك أنتِ.",
+   "reflection_ar_f": "كيف كان شعورك وأنتِ تطلبين حاجتك بكلماتك الخاصة؟"
   },
   {
    "code": "DC-SPR-008",
@@ -342,7 +363,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ذكر أثناء المشي",
+   "instructions_ar_f": "أثناء مشي أو تنقل اليوم، اشغلي لسانك بذكر بسيط بدلًا من الهاتف.",
+   "reflection_ar_f": "كيف اختلف هذا المشوار عن غيره؟"
   },
   {
    "code": "DC-SPR-009",
@@ -371,7 +395,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "التأمل في آية كونية",
+   "instructions_ar_f": "اخرجي أو انظري من النافذة دقيقتين وتأملي شيئًا في الخلق (سماء، شجرة، مطر) واذكري الله.",
+   "reflection_ar_f": "ماذا علّمك هذا المشهد عن ربك؟"
   },
   {
    "code": "DC-SPR-010",
@@ -400,7 +427,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "رسالة لنفسي عن الغاية",
+   "instructions_ar_f": "اكتبي ثلاثة أسطر: لماذا أعيش؟ وكيف يظهر ذلك في يومي هذا؟",
+   "reflection_ar_f": "هل وجدت فجوة بين ما تؤمنين به وما تفعلينه اليوم؟"
   },
   {
    "code": "DC-SPR-011",
@@ -429,7 +459,10 @@
    "lesson": "P01-M01-L04",
    "lesson_title_ar": "النية والإخلاص",
    "lesson_title_en": "Niyyah & Ikhlas",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "عمل خفي",
+   "instructions_ar_f": "افعلي عملًا صالحًا صغيرًا اليوم ولا تخبري به أحدًا.",
+   "reflection_ar_f": "هل شعرت برغبة في أن يعرف أحد؟ ماذا يعني ذلك لك؟"
   },
   {
    "code": "DC-SPR-012",
@@ -458,7 +491,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "تجديد التوبة بهدوء",
+   "instructions_ar_f": "حددي عادة واحدة تريدين تركها، واطلبي من الله العون، واكتبي خطوة صغيرة عملية لها.",
+   "reflection_ar_f": "ما الخطوة الأصغر التي يمكنك فعلًا البدء بها؟"
   },
   {
    "code": "DC-SPR-013",
@@ -487,7 +523,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دقيقة صمت مع الله",
+   "instructions_ar_f": "بعد صلاة اليوم، ابقي في مكانك دقيقة كاملة دون هاتف، فقط ذكر ودعاء.",
+   "reflection_ar_f": "ما الذي كان يلحّ عليك لتقومي سريعًا؟"
   },
   {
    "code": "DC-SPR-014",
@@ -516,7 +555,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "توكل قبل أمر مقلق",
+   "instructions_ar_f": "قبل مهمة تقلقك اليوم، خذي بالأسباب ثم قولي دعاءً تتوكلين فيه على الله واكتبي كيف مضت.",
+   "reflection_ar_f": "كيف اجتمع عندك الأخذ بالأسباب والتوكل؟"
   },
   {
    "code": "DC-SPR-015",
@@ -545,7 +587,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "محاسبة لطيفة",
+   "instructions_ar_f": "في نهاية اليوم اسألي نفسك: ما الذي أحسنت فيه؟ وما الذي أريد تحسينه غدًا؟ بلا جلد للذات.",
+   "reflection_ar_f": "كيف تحاسبين نفسك برحمة دون قسوة؟"
   },
   {
    "code": "DC-SPR-016",
@@ -574,7 +619,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "حمد بعد الطعام",
+   "instructions_ar_f": "احمدي الله بعد كل وجبة اليوم واذكري أحدًا ساهم في وصولها إليك.",
+   "reflection_ar_f": "هل لاحظت كم يدًا ساهمت في طعامك؟"
   },
   {
    "code": "DC-SPR-017",
@@ -603,7 +651,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "عبادة في العمل",
+   "instructions_ar_f": "اختاري مهمة عمل أو دراسة، وأتقنيها بنية العبادة وأدّيها بأمانة كاملة.",
+   "reflection_ar_f": "ما الفرق بين أداء المهمة كواجب وأدائها كعبادة؟"
   },
   {
    "code": "DC-SPR-018",
@@ -632,7 +683,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "قائمة النعم الخفية",
+   "instructions_ar_f": "اكتبي خمس نعم لا ترينها عادة (نَفَس، أمان، ذاكرة...).",
+   "reflection_ar_f": "أي نعمة منها أثّرت فيك أكثر؟"
   },
   {
    "code": "DC-SPR-019",
@@ -661,7 +715,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "رضا بموقف لم تختاريه",
+   "instructions_ar_f": "فكّري في أمر حدث دون اختيارك هذا الأسبوع، واكتبي ما يمكن أن تتعلميه منه.",
+   "reflection_ar_f": "ما الذي يبقى في يدك رغم ما لم تختاريه؟"
   },
   {
    "code": "DC-SPR-020",
@@ -690,7 +747,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعاء للأمة",
+   "instructions_ar_f": "خصصي دعاءً اليوم لأهل البلاء والمظلومين في أي مكان.",
+   "reflection_ar_f": "كيف يوسّع الدعاء للآخرين دائرة اهتمامك؟"
   },
   {
    "code": "DC-SPR-021",
@@ -719,7 +779,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "هاتف بعيد عن الصلاة",
+   "instructions_ar_f": "اتركي هاتفك في غرفة أخرى أثناء صلاتين اليوم.",
+   "reflection_ar_f": "هل لاحظت فرقًا في التركيز؟"
   },
   {
    "code": "DC-SPR-022",
@@ -748,7 +811,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "تسمية الضعف أمام الله",
+   "instructions_ar_f": "في دعائك اليوم، اعترفي لله بضعف محدد تشعرين به واطلبي العون فيه.",
+   "reflection_ar_f": "كيف شعرت بعد هذا الاعتراف الصادق؟"
   },
   {
    "code": "DC-SPR-023",
@@ -777,7 +843,10 @@
    "lesson": "P01-M01-L04",
    "lesson_title_ar": "النية والإخلاص",
    "lesson_title_en": "Niyyah & Ikhlas",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ورقة نية الأسبوع",
+   "instructions_ar_f": "اكتبي نية واحدة كبيرة لهذا الأسبوع وضعيها في مكان ترينه.",
+   "reflection_ar_f": "كيف ستتذكرين هذه النية في منتصف الأسبوع؟"
   },
   {
    "code": "DC-SPR-024",
@@ -806,7 +875,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ذكر الاستيقاظ",
+   "instructions_ar_f": "اجعلي أول ما تقولينه عند الاستيقاظ ذكرًا لله قبل النظر في الهاتف.",
+   "reflection_ar_f": "كيف أثّرت أول دقيقة على بقية صباحك؟"
   },
   {
    "code": "DC-SPR-025",
@@ -835,7 +907,10 @@
    "lesson": "P01-M01-L06",
    "lesson_title_ar": "ربط المفاهيم معًا",
    "lesson_title_en": "Bringing It All Together",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سؤال الحال مع الله",
+   "instructions_ar_f": "اكتبي بصدق: كيف علاقتي بالله هذه الفترة؟ وما الذي أشتاق إليه فيها؟",
+   "reflection_ar_f": "ما خطوة واحدة تقرّبك مما تشتاقين إليه؟"
   },
   {
    "code": "DC-QRN-001",
@@ -864,7 +939,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "آية وتدبر",
+   "instructions_ar_f": "اقرئي آية واحدة من القرآن ثلاث مرات ببطء، ثم اكتبي كلمة استوقفتك فيها.",
+   "reflection_ar_f": "لماذا استوقفتك هذه الكلمة تحديدًا؟"
   },
   {
    "code": "DC-QRN-002",
@@ -893,7 +971,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "صفحة مع تفسير",
+   "instructions_ar_f": "اقرئي صفحة من القرآن ثم اقرئي تفسيرها من تفسير مختصر موثوق.",
+   "reflection_ar_f": "ما المعنى الذي لم تكوني تعرفينه قبل التفسير؟"
   },
   {
    "code": "DC-QRN-003",
@@ -922,7 +1003,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "الاستماع لتلاوة",
+   "instructions_ar_f": "استمعي لعشر دقائق من تلاوة متقنة وأنتِ متابعة في المصحف.",
+   "reflection_ar_f": "أي موضع في التلاوة أثّر فيك؟"
   },
   {
    "code": "DC-QRN-004",
@@ -951,7 +1035,10 @@
    "lesson": "P01-M04-L06",
    "lesson_title_ar": "العيش وفق قيمي",
    "lesson_title_en": "Living by My Values",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "آية للعمل",
+   "instructions_ar_f": "اختاري آية فيها توجيه عملي واكتبي كيف ستطبقينها اليوم، ثم طبّقيها.",
+   "reflection_ar_f": "ماذا تغيّر حين حوّلت الآية إلى فعل؟"
   },
   {
    "code": "DC-QRN-005",
@@ -980,7 +1067,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "مراجعة محفوظ",
+   "instructions_ar_f": "راجعي سورة تحفظينها وصلّي بها صلاة اليوم.",
+   "reflection_ar_f": "هل اكتشفت مواضع نسيتها؟ كيف ستثبتينها؟"
   },
   {
    "code": "DC-QRN-006",
@@ -1009,7 +1099,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "حفظ آية جديدة",
+   "instructions_ar_f": "احفظي آية قصيرة جديدة مع معناها الإجمالي.",
+   "reflection_ar_f": "كيف يساعدك فهم المعنى على الحفظ؟"
   },
   {
    "code": "DC-QRN-007",
@@ -1038,7 +1131,10 @@
    "lesson": "P01-M04-L02",
    "lesson_title_ar": "مصادر القيم: الوحي والعقل والخبرة",
    "lesson_title_en": "Sources of Values: Revelation, Reason & Experience",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سؤال للقرآن",
+   "instructions_ar_f": "اكتبي سؤالًا يشغلك في حياتك، ثم ابحثي عن آيات تتناول موضوعه مع تفسير موثوق.",
+   "reflection_ar_f": "ما الذي وجدته وكيف يغيّر نظرتك للسؤال؟"
   },
   {
    "code": "DC-QRN-008",
@@ -1067,7 +1163,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سنة في العادات",
+   "instructions_ar_f": "تعلّمي سنة ثابتة واحدة من سنن الأكل أو النوم من مصدر موثوق وطبّقيها اليوم.",
+   "reflection_ar_f": "كيف شعرت وأنتِ تقتدين بالنبي ﷺ في أمر يومي؟"
   },
   {
    "code": "DC-QRN-009",
@@ -1096,7 +1195,10 @@
    "lesson": "P01-M04-L02",
    "lesson_title_ar": "مصادر القيم: الوحي والعقل والخبرة",
    "lesson_title_en": "Sources of Values: Revelation, Reason & Experience",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "حديث واحد بتخريجه",
+   "instructions_ar_f": "اقرئي حديثًا واحدًا من مصدر موثوق مع معرفة من أخرجه ودرجته، واكتبي فائدة منه.",
+   "reflection_ar_f": "لماذا يهمك التحقق من صحة الحديث قبل نشره؟"
   },
   {
    "code": "DC-QRN-010",
@@ -1125,7 +1227,10 @@
    "lesson": "P01-M03-L02",
    "lesson_title_ar": "أسس الهوية الإسلامية",
    "lesson_title_en": "Foundations of Islamic Identity",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "موقف من السيرة",
+   "instructions_ar_f": "اقرئي موقفًا واحدًا من سيرة النبي ﷺ من كتاب سيرة موثوق واكتبي درسًا عمليًا منه.",
+   "reflection_ar_f": "كيف يمكنك تطبيق هذا الدرس هذا الأسبوع؟"
   },
   {
    "code": "DC-QRN-011",
@@ -1154,7 +1259,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "خُلق نبوي اليوم",
+   "instructions_ar_f": "اختاري خلقًا من أخلاق النبي ﷺ (الرفق، الابتسامة، الصبر) وتعمّدي ممارسته اليوم.",
+   "reflection_ar_f": "أين كان تطبيق هذا الخلق أصعب؟"
   },
   {
    "code": "DC-QRN-012",
@@ -1183,7 +1291,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "كلمة قرآنية",
+   "instructions_ar_f": "اختاري كلمة قرآنية واحدة وابحثي عن معناها في معجم أو تفسير موثوق.",
+   "reflection_ar_f": "كيف أثرى المعنى فهمك للآية؟"
   },
   {
    "code": "DC-QRN-013",
@@ -1212,7 +1323,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "تلاوة بصوت مسموع",
+   "instructions_ar_f": "اقرئي القرآن بصوت مسموع خمس دقائق مع الاهتمام بمخارج الحروف.",
+   "reflection_ar_f": "ما الحرف أو الحكم الذي تحتاجين لتحسينه؟"
   },
   {
    "code": "DC-QRN-014",
@@ -1241,7 +1355,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سورة قبل النوم",
+   "instructions_ar_f": "اقرئي قبل نومك سورة قصيرة تحبينها بتأنٍّ.",
+   "reflection_ar_f": "كيف كان أثرها على هدوئك قبل النوم؟"
   },
   {
    "code": "DC-QRN-015",
@@ -1270,7 +1387,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "مشاركة فائدة",
+   "instructions_ar_f": "شاركي فائدة واحدة تعلمتها من آية أو حديث صحيح مع شخص قريب، مع ذكر المصدر.",
+   "reflection_ar_f": "كيف تفاعل معها الشخص؟"
   },
   {
    "code": "DC-QRN-016",
@@ -1299,7 +1419,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعاء من القرآن",
+   "instructions_ar_f": "احفظي دعاءً من أدعية القرآن وادعي به اليوم مع فهم معناه.",
+   "reflection_ar_f": "لماذا اخترت هذا الدعاء؟"
   },
   {
    "code": "DC-QRN-017",
@@ -1328,7 +1451,10 @@
    "lesson": "P01-M02-L02",
    "lesson_title_ar": "فهم النفس الإنسانية",
    "lesson_title_en": "Understanding the Human Self",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "قصة نبي",
+   "instructions_ar_f": "اقرئي جزءًا من قصة نبي في القرآن مع تفسيرها، واكتبي ما يشبه حياتك فيها.",
+   "reflection_ar_f": "ما الموقف الذي تشبهت فيه بحالك اليوم؟"
   },
   {
    "code": "DC-QRN-018",
@@ -1357,7 +1483,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "آيات الرحمة",
+   "instructions_ar_f": "اجمعي ثلاث آيات تتحدث عن رحمة الله واقرئيها حين تشعرين بالتقصير.",
+   "reflection_ar_f": "كيف تغيّر هذه الآيات حديثك مع نفسك؟"
   },
   {
    "code": "DC-QRN-019",
@@ -1386,7 +1515,10 @@
    "lesson": "P01-M01-L02",
    "lesson_title_ar": "ما معنى العبادة؟",
    "lesson_title_en": "What Does Worship Mean?",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "اسم من أسماء الله",
+   "instructions_ar_f": "اختاري اسمًا من أسماء الله الحسنى واقرئي عن معناه من مصدر موثوق، واكتبي أثره في يومك.",
+   "reflection_ar_f": "كيف يغيّر هذا الاسم نظرتك لموقف تعيشينه؟"
   },
   {
    "code": "DC-QRN-020",
@@ -1415,7 +1547,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ورد صغير ثابت",
+   "instructions_ar_f": "حددي وردًا قرآنيًا صغيرًا جدًا (ولو آيات) يمكنك الالتزام به يوميًا، واقرئيه اليوم.",
+   "reflection_ar_f": "ما الحجم الذي يناسب طاقتك الحقيقية الآن؟"
   },
   {
    "code": "DC-QRN-021",
@@ -1444,7 +1579,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سنة مهجورة",
+   "instructions_ar_f": "تعلّمي سنة ثابتة قليلة التطبيق حولك من مصدر موثوق وطبّقيها مرة اليوم.",
+   "reflection_ar_f": "ما الذي جعل هذه السنة قليلة التطبيق برأيك؟"
   },
   {
    "code": "DC-QRN-022",
@@ -1473,7 +1611,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "تدبر في المواصلات",
+   "instructions_ar_f": "استمعي لتلاوة سورة قصيرة مع ترجمة أو تفسير صوتي أثناء تنقلك.",
+   "reflection_ar_f": "أي معنى بقي معك بعد الوصول؟"
   },
   {
    "code": "DC-QRN-023",
@@ -1502,7 +1643,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "الأربعون: حديث",
+   "instructions_ar_f": "اقرئي حديثًا من الأربعين النووية مع شرح موثوق واكتبي فائدتين.",
+   "reflection_ar_f": "أي فائدة تحتاجينها في حياتك الآن؟"
   },
   {
    "code": "DC-QRN-024",
@@ -1531,7 +1675,10 @@
    "lesson": "P01-M01-L06",
    "lesson_title_ar": "ربط المفاهيم معًا",
    "lesson_title_en": "Bringing It All Together",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "آية في مكانك",
+   "instructions_ar_f": "اكتبي آية تحتاجينها هذه الفترة وضعيها على مكتبك أو شاشة هاتفك.",
+   "reflection_ar_f": "متى رأيتها اليوم وماذا ذكّرتك؟"
   },
   {
    "code": "DC-QRN-025",
@@ -1560,7 +1707,10 @@
    "lesson": "P01-M04-L02",
    "lesson_title_ar": "مصادر القيم: الوحي والعقل والخبرة",
    "lesson_title_en": "Sources of Values: Revelation, Reason & Experience",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سؤال لعالم",
+   "instructions_ar_f": "اكتبي سؤالًا شرعيًا يشغلك واسأليه لعالم أو جهة فتوى موثوقة بدل الاعتماد على وسائل التواصل.",
+   "reflection_ar_f": "لماذا يحتاج السؤال الشرعي إلى أهل الاختصاص؟"
   },
   {
    "code": "DC-CHR-001",
@@ -1589,7 +1739,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صدق في التفاصيل",
+   "instructions_ar_f": "انتبهي اليوم لأي مبالغة أو تجميل صغير في كلامك وصحّحيه فورًا.",
+   "reflection_ar_f": "متى كان قول الحقيقة الدقيقة صعبًا؟"
   },
   {
    "code": "DC-CHR-002",
@@ -1618,7 +1771,10 @@
    "lesson": "P01-M04-L06",
    "lesson_title_ar": "العيش وفق قيمي",
    "lesson_title_en": "Living by My Values",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وفاء بوعد صغير",
+   "instructions_ar_f": "أوفي اليوم بوعد صغير أجّلته (رسالة، اتصال، إعادة شيء).",
+   "reflection_ar_f": "كيف شعرت بعد إغلاق هذا الوعد؟"
   },
   {
    "code": "DC-CHR-003",
@@ -1647,7 +1803,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كلمة طيبة مقصودة",
+   "instructions_ar_f": "قولي كلمة تقدير صادقة ومحددة لثلاثة أشخاص اليوم.",
+   "reflection_ar_f": "كيف استقبلوا التقدير؟ وكيف شعرت أنتِ؟"
   },
   {
    "code": "DC-CHR-004",
@@ -1676,7 +1835,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "يوم بلا غيبة",
+   "instructions_ar_f": "تجنبي الحديث عن أي غائب بما يكره، وإن بدأ حديث كهذا فغيّريه بلطف.",
+   "reflection_ar_f": "ما الذي يدفعك أو يدفع من حولك للغيبة عادة؟"
   },
   {
    "code": "DC-CHR-005",
@@ -1705,7 +1867,10 @@
    "lesson": "P01-M04-L06",
    "lesson_title_ar": "العيش وفق قيمي",
    "lesson_title_en": "Living by My Values",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "اعتذار مستحق",
+   "instructions_ar_f": "اعتذري لشخص أخطأت في حقه ولو بشكل بسيط، دون تبرير طويل.",
+   "reflection_ar_f": "ما الذي جعل الاعتذار صعبًا أو سهلًا؟"
   },
   {
    "code": "DC-CHR-006",
@@ -1734,7 +1899,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صبر على موقف مزعج",
+   "instructions_ar_f": "عندما يضايقك أمر اليوم، خذي ثلاثة أنفاس قبل الرد.",
+   "reflection_ar_f": "هل غيّرت الأنفاس الثلاثة ردك؟"
   },
   {
    "code": "DC-CHR-007",
@@ -1763,7 +1931,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إتقان مهمة صغيرة",
+   "instructions_ar_f": "اختاري مهمة تفعلينها عادة بسرعة وأتقنيها اليوم حتى آخر تفصيلة.",
+   "reflection_ar_f": "ما الذي أضافه الإتقان لك وللآخرين؟"
   },
   {
    "code": "DC-CHR-008",
@@ -1792,7 +1963,10 @@
    "lesson": "P01-M04-L01",
    "lesson_title_ar": "فهم القيم والمبادئ",
    "lesson_title_en": "Understanding Values & Principles",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قيمي الثلاث",
+   "instructions_ar_f": "اكتبي ثلاث قيم تعتبرينها الأهم في حياتك وموقفًا اليوم عبّرت فيه عن واحدة منها.",
+   "reflection_ar_f": "أي قيمة غابت عن يومك وتحتاجين مساحة أكبر؟"
   },
   {
    "code": "DC-CHR-009",
@@ -1821,7 +1995,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "رفض بلطف",
+   "instructions_ar_f": "قولي «لا» بلطف ووضوح لطلب لا تستطيعينه بدل الموافقة على مضض.",
+   "reflection_ar_f": "كيف وازنت بين الصدق مع نفسك واللطف مع الآخر؟"
   },
   {
    "code": "DC-CHR-010",
@@ -1850,7 +2027,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "أمانة في الوقت",
+   "instructions_ar_f": "احضري موعدك القادم في وقته تمامًا أو قبله بدقائق.",
+   "reflection_ar_f": "ماذا يقول احترام الوقت عن احترامك للآخرين؟"
   },
   {
    "code": "DC-CHR-011",
@@ -1879,7 +2059,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تواضع في نقاش",
+   "instructions_ar_f": "في نقاش اليوم، استمعي للآخر حتى النهاية واذكري نقطة صحيحة في رأيه.",
+   "reflection_ar_f": "هل تغيّر شيء في رأيك بعد الاستماع الكامل؟"
   },
   {
    "code": "DC-CHR-012",
@@ -1908,7 +2091,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "عفو عن موقف",
+   "instructions_ar_f": "اختاري موقفًا صغيرًا ما زال يضايقك وقرّري أن تعفي عنه لله.",
+   "reflection_ar_f": "ما الذي خففه عنك العفو؟"
   },
   {
    "code": "DC-CHR-013",
@@ -1937,7 +2123,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ستر لا فضح",
+   "instructions_ar_f": "إن رأيت خطأ أحد اليوم فانصحيه سرًا أو اسكتي، ولا تنشريه.",
+   "reflection_ar_f": "كيف تحبين أن يُعامَل خطؤك؟"
   },
   {
    "code": "DC-CHR-014",
@@ -1966,7 +2155,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "شجاعة في الحق",
+   "instructions_ar_f": "قولي رأيًا صادقًا ومهذبًا في موقف كنتِ ستسكتين فيه مجاملة.",
+   "reflection_ar_f": "ما الذي كنتِ تخشينه، وما الذي حدث فعلًا؟"
   },
   {
    "code": "DC-CHR-015",
@@ -1995,7 +2187,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قرار بالقيم",
+   "instructions_ar_f": "أمام قرار صغير اليوم، اسألي: أي اختيار أقرب لقيمي؟ ثم اختاريه.",
+   "reflection_ar_f": "هل كان الاختيار الأقرب للقيم هو الأسهل؟"
   },
   {
    "code": "DC-CHR-016",
@@ -2024,7 +2219,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "عدل في الحكم",
+   "instructions_ar_f": "قبل أن تحكمي على تصرف أحد اليوم، اذكري لنفسك ثلاثة أعذار محتملة.",
+   "reflection_ar_f": "كيف تغيّر شعورك تجاهه بعد الأعذار؟"
   },
   {
    "code": "DC-CHR-017",
@@ -2053,7 +2251,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "شكر لمن يخدمك",
+   "instructions_ar_f": "اشكري بوضوح شخصًا يقدم لك خدمة يومية دون أن ينتبه له أحد.",
+   "reflection_ar_f": "لماذا نغفل عن شكر هؤلاء؟"
   },
   {
    "code": "DC-CHR-018",
@@ -2082,7 +2283,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ضبط اللسان ساعة",
+   "instructions_ar_f": "لمدة ساعة اليوم، فكّري قبل كل جملة: هل هي صادقة ونافعة ولطيفة؟",
+   "reflection_ar_f": "كم جملة غيّرتها أو حذفتها؟"
   },
   {
    "code": "DC-CHR-019",
@@ -2111,7 +2315,10 @@
    "lesson": "P01-M03-L05",
    "lesson_title_ar": "الأصالة والانتماء والاتساق",
    "lesson_title_en": "Authenticity, Belonging & Consistency",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "حياء رقمي",
+   "instructions_ar_f": "راجعي آخر منشوراتك أو قصصك واحذفي ما لا يعبر عن قيمك.",
+   "reflection_ar_f": "ما المعيار الذي استخدمته في الحذف؟"
   },
   {
    "code": "DC-CHR-020",
@@ -2140,7 +2347,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كرم بالوقت",
+   "instructions_ar_f": "أعطي شخصًا يحتاجك عشرين دقيقة كاملة من انتباهك دون استعجال.",
+   "reflection_ar_f": "ماذا لاحظت حين كان انتباهك كاملًا؟"
   },
   {
    "code": "DC-CHR-021",
@@ -2169,7 +2379,10 @@
    "lesson": "P01-M03-L05",
    "lesson_title_ar": "الأصالة والانتماء والاتساق",
    "lesson_title_en": "Authenticity, Belonging & Consistency",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "اتساق بين القول والفعل",
+   "instructions_ar_f": "اختاري نصيحة تقولينها للآخرين كثيرًا وطبّقيها على نفسك اليوم.",
+   "reflection_ar_f": "ما الذي اكتشفته عن نفسك؟"
   },
   {
    "code": "DC-CHR-022",
@@ -2198,7 +2411,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "حفظ سر",
+   "instructions_ar_f": "راجعي إن كان أحد ائتمنك على سر، وجددي نيتك في حفظه.",
+   "reflection_ar_f": "كيف تبنين الثقة مع من حولك؟"
   },
   {
    "code": "DC-CHR-023",
@@ -2227,7 +2443,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "انتبهي للاحتقار",
+   "instructions_ar_f": "لاحظي أي لحظة استصغرت فيها أحدًا اليوم بكلمة أو نظرة، وصحّحيها في نفسك.",
+   "reflection_ar_f": "ما الذي يغذي الشعور بالتفوق؟"
   },
   {
    "code": "DC-CHR-024",
@@ -2256,7 +2475,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "رحمة بالحيوان",
+   "instructions_ar_f": "قدّمي ماءً أو طعامًا لحيوان أو طير، أو تعاملي برفق مع حيوان ترينه.",
+   "reflection_ar_f": "كيف تمتد الرحمة لكل الكائنات؟"
   },
   {
    "code": "DC-CHR-025",
@@ -2285,7 +2507,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ميزان الأولويات",
+   "instructions_ar_f": "اكتبي أهم ثلاث أولويات لك هذا الأسبوع ورتّبيها حسب قيمك لا حسب الضغط.",
+   "reflection_ar_f": "هل تغيّر الترتيب عن المعتاد؟"
   },
   {
    "code": "DC-SLF-001",
@@ -2314,7 +2539,10 @@
    "lesson": "P01-M02-L02",
    "lesson_title_ar": "فهم النفس الإنسانية",
    "lesson_title_en": "Understanding the Human Self",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تسمية الشعور",
+   "instructions_ar_f": "ثلاث مرات اليوم، توقفي واسألي: ماذا أشعر الآن؟ وسمّي الشعور بكلمة دقيقة.",
+   "reflection_ar_f": "هل كان من الصعب إيجاد الكلمة الدقيقة؟"
   },
   {
    "code": "DC-SLF-002",
@@ -2343,7 +2571,10 @@
    "lesson": "P01-M02-L02",
    "lesson_title_ar": "فهم النفس الإنسانية",
    "lesson_title_en": "Understanding the Human Self",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مذكرات المحفزات",
+   "instructions_ar_f": "اكتبي موقفًا أثار انفعالك اليوم: ماذا حدث؟ ماذا فكرت؟ ماذا فعلت؟",
+   "reflection_ar_f": "هل تلاحظين نمطًا يتكرر؟"
   },
   {
    "code": "DC-SLF-003",
@@ -2372,7 +2603,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "نقاط قوتي",
+   "instructions_ar_f": "اكتبي ثلاث نقاط قوة فيك مع موقف حقيقي يثبت كلًا منها.",
+   "reflection_ar_f": "كيف تستخدمين هذه النقاط أكثر؟"
   },
   {
    "code": "DC-SLF-004",
@@ -2401,7 +2635,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حديث النفس",
+   "instructions_ar_f": "لاحظي جملة قاسية قلتها لنفسك اليوم، وأعيدي صياغتها كما تقولينها لصديق تحبينه.",
+   "reflection_ar_f": "ما الفرق في الأثر بين الصيغتين؟"
   },
   {
    "code": "DC-SLF-005",
@@ -2430,7 +2667,10 @@
    "lesson": "P01-M02-L05",
    "lesson_title_ar": "الطبيعة والمزاج والاختلافات الفردية",
    "lesson_title_en": "Nature, Temperament & Individual Differences",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خريطة الطاقة",
+   "instructions_ar_f": "سجّلي مستوى طاقتك من 1 إلى 5 كل ثلاث ساعات اليوم.",
+   "reflection_ar_f": "متى كانت طاقتك في أعلاها؟ وكيف تستفيدين من ذلك؟"
   },
   {
    "code": "DC-SLF-006",
@@ -2459,7 +2699,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ما أحتاجه الآن",
+   "instructions_ar_f": "اسألي نفسك: ما احتياجي الحقيقي الآن (راحة، حديث، طعام، إنجاز)؟ ولبّيه بطريقة صحية.",
+   "reflection_ar_f": "هل كنتِ تحاولين تلبية الاحتياج بطريقة أخرى غير مناسبة؟"
   },
   {
    "code": "DC-SLF-007",
@@ -2488,7 +2731,10 @@
    "lesson": "P01-M02-L05",
    "lesson_title_ar": "الطبيعة والمزاج والاختلافات الفردية",
    "lesson_title_en": "Nature, Temperament & Individual Differences",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "طبعي وطباعهم",
+   "instructions_ar_f": "اكتبي صفة في طبعك تختلف عن شخص قريب، وكيف يمكن أن تتكاملا بدل أن تتصادما.",
+   "reflection_ar_f": "كيف يغيّر فهم الاختلاف نظرتك له؟"
   },
   {
    "code": "DC-SLF-008",
@@ -2517,7 +2763,10 @@
    "lesson": "P01-M03-L03",
    "lesson_title_ar": "تكوين الهوية",
    "lesson_title_en": "Identity Formation",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قصة حياتي في سطور",
+   "instructions_ar_f": "اكتبي خمس محطات شكّلت شخصيتك.",
+   "reflection_ar_f": "أي محطة ما زالت تؤثر فيك أكثر؟"
   },
   {
    "code": "DC-SLF-009",
@@ -2546,7 +2795,10 @@
    "lesson": "P01-M03-L01",
    "lesson_title_ar": "ما الهوية؟",
    "lesson_title_en": "What Is Identity?",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سؤال من أنا؟",
+   "instructions_ar_f": "أكملي الجملة «أنا...» عشر مرات دون تفكير طويل.",
+   "reflection_ar_f": "أي الإجابات أقرب لهويتك العميقة؟"
   },
   {
    "code": "DC-SLF-010",
@@ -2575,7 +2827,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تأثير الآخرين",
+   "instructions_ar_f": "اكتبي ثلاث أفكار عن نفسك تعلمتها من الأسرة أو المجتمع، وقيّمي: هل أتفق معها؟",
+   "reflection_ar_f": "أي فكرة تريدين أن تراجعيها؟"
   },
   {
    "code": "DC-SLF-011",
@@ -2604,7 +2859,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حدودي",
+   "instructions_ar_f": "اكتبي حدًا واحدًا لطاقتك أو وقتك تحتاجين أن تحترميه هذا الأسبوع.",
+   "reflection_ar_f": "ماذا يحدث عادة عندما تتجاوزين هذا الحد؟"
   },
   {
    "code": "DC-SLF-012",
@@ -2633,7 +2891,10 @@
    "lesson": "P01-M02-L05",
    "lesson_title_ar": "الطبيعة والمزاج والاختلافات الفردية",
    "lesson_title_en": "Nature, Temperament & Individual Differences",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ما الذي أستمتع به؟",
+   "instructions_ar_f": "اكتبي خمسة أشياء بسيطة تستمتعين بها فعلًا، واختاري واحدًا لتفعليه اليوم.",
+   "reflection_ar_f": "متى آخر مرة فعلت ذلك؟ ولماذا ابتعدت عنه؟"
   },
   {
    "code": "DC-SLF-013",
@@ -2662,7 +2923,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "انتباه للجسد",
+   "instructions_ar_f": "توقفي دقيقتين ولاحظي أين تحملين التوتر في جسدك (كتف، فك، بطن)، وأرخيه.",
+   "reflection_ar_f": "ماذا يخبرك جسدك عن يومك؟"
   },
   {
    "code": "DC-SLF-014",
@@ -2691,7 +2955,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أنا في أفضل حالاتي",
+   "instructions_ar_f": "صِفي يومًا كنتِ فيه في أفضل حالاتك: ماذا كان مختلفًا؟",
+   "reflection_ar_f": "أي عنصر من ذلك اليوم يمكنك تكراره؟"
   },
   {
    "code": "DC-SLF-015",
@@ -2720,7 +2987,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قائمة المخاوف",
+   "instructions_ar_f": "اكتبي كل ما يقلقك، ثم ضعي علامة على ما في يدك وما ليس في يدك.",
+   "reflection_ar_f": "ما خطوة واحدة صغيرة فيما في يدك؟"
   },
   {
    "code": "DC-SLF-016",
@@ -2749,7 +3019,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ملاحظة النمط",
+   "instructions_ar_f": "فكّري في سلوك تكررينه رغم عدم رضاك عنه، واكتبي ما يسبقه عادة.",
+   "reflection_ar_f": "ما البديل الذي يمكن أن يحل محله؟"
   },
   {
    "code": "DC-SLF-017",
@@ -2778,7 +3051,10 @@
    "lesson": "P01-M02-L05",
    "lesson_title_ar": "الطبيعة والمزاج والاختلافات الفردية",
    "lesson_title_en": "Nature, Temperament & Individual Differences",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كيف أتعلم؟",
+   "instructions_ar_f": "تذكّري شيئًا تعلمته بسهولة، واكتبي لماذا كان سهلًا.",
+   "reflection_ar_f": "كيف تطبّقين ذلك على ما تتعلمينه الآن؟"
   },
   {
    "code": "DC-SLF-018",
@@ -2807,7 +3083,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "رسالة للذات الصغرى",
+   "instructions_ar_f": "اكتبي رسالة قصيرة لنفسك وأنتِ أصغر بعشر سنوات.",
+   "reflection_ar_f": "ما الذي تعلمته منذ ذلك الحين؟"
   },
   {
    "code": "DC-SLF-019",
@@ -2836,7 +3115,10 @@
    "lesson": "P01-M01-L06",
    "lesson_title_ar": "ربط المفاهيم معًا",
    "lesson_title_en": "Bringing It All Together",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "رسالة للذات القادمة",
+   "instructions_ar_f": "اكتبي لنفسك بعد خمس سنوات: ماذا تتمنين أن تكوني قد بنيت؟",
+   "reflection_ar_f": "ما الخطوة التي تبدئين بها هذا الشهر؟"
   },
   {
    "code": "DC-SLF-020",
@@ -2865,7 +3147,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقبّلي الخطأ",
+   "instructions_ar_f": "اكتبي خطأً وقعت فيه مؤخرًا، وما تعلمته، وكيف تصلحينه إن أمكن، دون لوم مفرط.",
+   "reflection_ar_f": "كيف يختلف تحمّل المسؤولية عن جلد الذات؟"
   },
   {
    "code": "DC-SLF-021",
@@ -2894,7 +3179,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مقارنة أقل",
+   "instructions_ar_f": "لاحظي كل مرة تقارنين فيها نفسك بغيرك اليوم، وحوّليها إلى مقارنة بنفسك أمس.",
+   "reflection_ar_f": "كم مرة قارنت؟ وما المجال الأكثر؟"
   },
   {
    "code": "DC-SLF-022",
@@ -2923,7 +3211,10 @@
    "lesson": "P01-M03-L05",
    "lesson_title_ar": "الأصالة والانتماء والاتساق",
    "lesson_title_en": "Authenticity, Belonging & Consistency",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الأدوار التي أعيشها",
+   "instructions_ar_f": "اكتبي أدوارك في الحياة (ابن/ابنة، صديق، طالب...) وقيّمي رضاك عن كل منها من 1 إلى 5.",
+   "reflection_ar_f": "أي دور يحتاج اهتمامًا أكثر؟"
   },
   {
    "code": "DC-SLF-023",
@@ -2952,7 +3243,10 @@
    "lesson": "P01-M01-L04",
    "lesson_title_ar": "النية والإخلاص",
    "lesson_title_en": "Niyyah & Ikhlas",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كلمة واحدة لليوم",
+   "instructions_ar_f": "اختاري صباحًا كلمة تريدين أن يكون يومك عليها (هدوء، إتقان، رحمة) وراجعيها مساءً.",
+   "reflection_ar_f": "هل عشت كلمتك اليوم؟"
   },
   {
    "code": "DC-SLF-024",
@@ -2981,7 +3275,10 @@
    "lesson": "P01-M02-L06",
    "lesson_title_ar": "النمو والتغير وتزكية النفس",
    "lesson_title_en": "Human Growth, Change & Tazkiyah",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ملاحظة الإنجاز",
+   "instructions_ar_f": "اكتبي ثلاثة أشياء أصبحت تجيدينها أكثر مما كنتِ قبل سنة.",
+   "reflection_ar_f": "من ساعدك على هذا التقدم؟"
   },
   {
    "code": "DC-SLF-025",
@@ -3010,7 +3307,10 @@
    "lesson": "P01-M03-L05",
    "lesson_title_ar": "الأصالة والانتماء والاتساق",
    "lesson_title_en": "Authenticity, Belonging & Consistency",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "لحظة شعور بالانتماء",
+   "instructions_ar_f": "تذكّري موقفًا شعرت فيه بالانتماء الحقيقي، واكتبي ما الذي صنعه.",
+   "reflection_ar_f": "كيف تصنعين لحظات مشابهة؟"
   },
   {
    "code": "DC-EMO-001",
@@ -3039,7 +3339,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنفس مربع",
+   "instructions_ar_f": "تنفسي بطريقة المربع: شهيق 4، حبس 4، زفير 4، حبس 4، لمدة ثلاث دقائق.",
+   "reflection_ar_f": "كيف تغيّر إحساسك بعد التمرين؟"
   },
   {
    "code": "DC-EMO-002",
@@ -3068,7 +3371,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "فاصل بلا شاشة",
+   "instructions_ar_f": "خذي استراحة عشر دقائق دون أي شاشة: ماء، نافذة، حركة خفيفة.",
+   "reflection_ar_f": "ماذا لاحظت في ذهنك أثناء الاستراحة؟"
   },
   {
    "code": "DC-EMO-003",
@@ -3097,7 +3403,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كتابة التفريغ",
+   "instructions_ar_f": "اكتبي كل ما في رأسك لمدة سبع دقائق دون ترتيب أو تصحيح.",
+   "reflection_ar_f": "ما الفكرة الأكثر تكرارًا في ما كتبت؟"
   },
   {
    "code": "DC-EMO-004",
@@ -3126,7 +3435,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنظيف المتابعات",
+   "instructions_ar_f": "ألغي متابعة أو اكتمي خمسة حسابات تترك فيك قلقًا أو مقارنة أو ضيقًا.",
+   "reflection_ar_f": "كيف تريدين أن تشعري بعد تصفح هاتفك؟"
   },
   {
    "code": "DC-EMO-005",
@@ -3155,7 +3467,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حدود للأخبار",
+   "instructions_ar_f": "اكتفي اليوم بمرة واحدة محددة لمتابعة الأخبار أو المحتوى المقلق.",
+   "reflection_ar_f": "هل تغير مستوى قلقك؟"
   },
   {
    "code": "DC-EMO-006",
@@ -3184,7 +3499,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ثلاث لحظات جميلة",
+   "instructions_ar_f": "سجّلي ثلاث لحظات جميلة صغيرة مرت بك اليوم.",
+   "reflection_ar_f": "هل كان من السهل ملاحظتها؟"
   },
   {
    "code": "DC-EMO-007",
@@ -3213,7 +3531,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إنهاء العمل",
+   "instructions_ar_f": "حددي وقتًا لإنهاء عملك أو مذاكرتك اليوم، وأغلقي كل شيء عنده بطقس صغير.",
+   "reflection_ar_f": "كيف كانت أمسيتك بعد الإغلاق الواضح؟"
   },
   {
    "code": "DC-EMO-008",
@@ -3242,7 +3563,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "طلب المساعدة",
+   "instructions_ar_f": "اطلبي مساعدة في أمر صغير كنتِ ستتحملينه وحدك.",
+   "reflection_ar_f": "ما الذي يجعل طلب المساعدة صعبًا عليك؟"
   },
   {
    "code": "DC-EMO-009",
@@ -3271,7 +3595,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ملاحظة بلا حكم",
+   "instructions_ar_f": "اجلسي خمس دقائق ولاحظي أفكارك تمر دون أن تحكمي عليها أو تتبعيها.",
+   "reflection_ar_f": "ما نوع الأفكار التي تكررت؟"
   },
   {
    "code": "DC-EMO-010",
@@ -3300,7 +3627,10 @@
    "lesson": "P01-M01-L01",
    "lesson_title_ar": "لماذا أنا هنا؟",
    "lesson_title_en": "Why Am I Here?",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "لحظة في الطبيعة",
+   "instructions_ar_f": "اقضي خمس عشرة دقيقة في مكان فيه خضرة أو سماء مفتوحة.",
+   "reflection_ar_f": "كيف أثّر المكان على مزاجك؟"
   },
   {
    "code": "DC-EMO-011",
@@ -3329,7 +3659,10 @@
    "lesson": "P01-M02-L05",
    "lesson_title_ar": "الطبيعة والمزاج والاختلافات الفردية",
    "lesson_title_en": "Nature, Temperament & Individual Differences",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أنشطة تعيد الشحن",
+   "instructions_ar_f": "اكتبي خمسة أنشطة تعيد شحن طاقتك فعلًا وخمسة تستنزفها.",
+   "reflection_ar_f": "كيف توزّعينها في أسبوعك القادم؟"
   },
   {
    "code": "DC-EMO-012",
@@ -3358,7 +3691,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إغلاق الإشعارات",
+   "instructions_ar_f": "أوقفي إشعارات تطبيقين يشتتانك لمدة يوم كامل.",
+   "reflection_ar_f": "ماذا لاحظت في تركيزك؟"
   },
   {
    "code": "DC-EMO-013",
@@ -3387,7 +3723,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وقت للا شيء",
+   "instructions_ar_f": "اجلسي عشر دقائق دون أن تفعلي شيئًا مخططًا، وتقبّلي الملل إن جاء.",
+   "reflection_ar_f": "ما الذي ظهر حين توقفت عن الانشغال؟"
   },
   {
    "code": "DC-EMO-014",
@@ -3416,7 +3755,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صديق يرفع الروح",
+   "instructions_ar_f": "تواصلي مع شخص تشعرين معه بالراحة ولو برسالة قصيرة.",
+   "reflection_ar_f": "كيف أثّر التواصل على يومك؟"
   },
   {
    "code": "DC-EMO-015",
@@ -3445,7 +3787,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ضحكة مقصودة",
+   "instructions_ar_f": "شاهدي أو اقرئي شيئًا مضحكًا ونظيفًا، أو شاركي موقفًا طريفًا مع أحد.",
+   "reflection_ar_f": "متى آخر مرة ضحكت من قلبك؟"
   },
   {
    "code": "DC-EMO-016",
@@ -3474,7 +3819,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تخفيف قائمة اليوم",
+   "instructions_ar_f": "احذفي أو أجّلي مهمة واحدة غير ضرورية من قائمتك اليوم بلا شعور بالذنب.",
+   "reflection_ar_f": "كيف شعرت بعد التخفيف؟"
   },
   {
    "code": "DC-EMO-017",
@@ -3503,7 +3851,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دقيقة امتنان للجسد",
+   "instructions_ar_f": "اشكري الله على عضو أو قدرة في جسدك تستخدمينها كل يوم دون انتباه.",
+   "reflection_ar_f": "كيف تعتنين بهذه النعمة؟"
   },
   {
    "code": "DC-EMO-018",
@@ -3532,7 +3883,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ترتيب ركن هادئ",
+   "instructions_ar_f": "رتّبي ركنًا صغيرًا في بيتك ليكون مكانًا للهدوء أو الصلاة أو القراءة.",
+   "reflection_ar_f": "متى ستستخدمين هذا الركن؟"
   },
   {
    "code": "DC-EMO-019",
@@ -3561,7 +3915,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "التعامل مع القلق المسائي",
+   "instructions_ar_f": "خصصي عشر دقائق مبكرة مساءً لكتابة مخاوفك، حتى لا تؤجليها لوقت النوم.",
+   "reflection_ar_f": "هل نمت بشكل أهدأ؟"
   },
   {
    "code": "DC-EMO-020",
@@ -3590,7 +3947,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "لطف مع نفسي",
+   "instructions_ar_f": "افعلي اليوم شيئًا لطيفًا لنفسك كما تفعلينه لمن تحبين، دون تبرير.",
+   "reflection_ar_f": "لماذا تحتاج النفس إلى الرفق؟"
   },
   {
    "code": "DC-EMO-021",
@@ -3619,7 +3979,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تأجيل القرار المنفعل",
+   "instructions_ar_f": "إن غضبت أو انزعجت اليوم، أجّلي أي رد أو قرار مهم ساعة على الأقل.",
+   "reflection_ar_f": "كيف كان القرار بعد الساعة؟"
   },
   {
    "code": "DC-EMO-022",
@@ -3648,7 +4011,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مشاعر في رسم",
+   "instructions_ar_f": "عبّري عن مزاجك اليوم برسم بسيط أو ألوان، دون اهتمام بالجمال.",
+   "reflection_ar_f": "ماذا أظهر الرسم مما لم تقوليه بالكلمات؟"
   },
   {
    "code": "DC-EMO-023",
@@ -3677,7 +4043,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صباح بلا هاتف",
+   "instructions_ar_f": "لا تفتحي هاتفك في أول ثلاثين دقيقة بعد الاستيقاظ.",
+   "reflection_ar_f": "كيف بدا صباحك مختلفًا؟"
   },
   {
    "code": "DC-EMO-024",
@@ -3706,7 +4075,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إيقاف الاجترار",
+   "instructions_ar_f": "حين تجدين نفسك تعيدين موقفًا في رأسك، قومي وغيّري مكانك أو نشاطك فورًا.",
+   "reflection_ar_f": "كم مرة احتجت ذلك اليوم؟"
   },
   {
    "code": "DC-EMO-025",
@@ -3735,7 +4107,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "طلب دعم متخصص",
+   "instructions_ar_f": "إن كان حزنك أو قلقك ثقيلًا منذ مدة، ابحثي عن مختص نفسي موثوق واكتبي خطوة للتواصل معه.",
+   "reflection_ar_f": "ما الذي يمنعك من طلب الدعم، وما الذي يشجعك؟"
   },
   {
    "code": "DC-BOD-001",
@@ -3763,7 +4138,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كوب ماء إضافي",
+   "instructions_ar_f": "اشربي كوبين ماء إضافيين اليوم، واحد صباحًا وآخر عصرًا.",
+   "reflection_ar_f": "هل لاحظت فرقًا في طاقتك أو تركيزك؟"
   },
   {
    "code": "DC-BOD-002",
@@ -3792,7 +4170,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مشي عشر دقائق",
+   "instructions_ar_f": "امشي عشر دقائق بخطوات متوسطة، داخل البيت أو خارجه.",
+   "reflection_ar_f": "كيف كان مزاجك بعد المشي؟"
   },
   {
    "code": "DC-BOD-003",
@@ -3821,7 +4202,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تمدد في الصباح",
+   "instructions_ar_f": "قومي بخمس دقائق تمدد لطيف للرقبة والظهر والساقين بعد الاستيقاظ، في حدود راحتك.",
+   "reflection_ar_f": "أي جزء من جسدك كان يحتاج التمدد أكثر؟"
   },
   {
    "code": "DC-BOD-004",
@@ -3850,7 +4234,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وجبة بانتباه",
+   "instructions_ar_f": "تناولي وجبة واحدة دون شاشة، ببطء، مع ملاحظة الطعم والشبع.",
+   "reflection_ar_f": "متى شعرت بالشبع؟"
   },
   {
    "code": "DC-BOD-005",
@@ -3878,7 +4265,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خضار إضافية",
+   "instructions_ar_f": "أضيفي حصة خضار أو فاكهة إلى وجبة اليوم.",
+   "reflection_ar_f": "ما الطريقة الأسهل لجعل ذلك عادة؟"
   },
   {
    "code": "DC-BOD-006",
@@ -3907,7 +4297,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صعود الدرج",
+   "instructions_ar_f": "استخدمي الدرج بدل المصعد مرة اليوم إن كان مناسبًا لصحتك.",
+   "reflection_ar_f": "ما فرص الحركة الصغيرة في يومك؟"
   },
   {
    "code": "DC-BOD-007",
@@ -3936,7 +4329,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وقفة كل ساعة",
+   "instructions_ar_f": "إن كنتِ تجلسين طويلًا، قفي وتحركي دقيقتين كل ساعة.",
+   "reflection_ar_f": "كم مرة تذكرت؟ وما الذي ساعدك؟"
   },
   {
    "code": "DC-BOD-008",
@@ -3965,7 +4361,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقليل السكر",
+   "instructions_ar_f": "استبدلي مشروبًا محلّى اليوم بماء أو مشروب بلا سكر.",
+   "reflection_ar_f": "هل كان الاستبدال صعبًا؟"
   },
   {
    "code": "DC-BOD-009",
@@ -3993,7 +4392,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "نوم مبكر نصف ساعة",
+   "instructions_ar_f": "نامي الليلة قبل موعدك المعتاد بنصف ساعة.",
+   "reflection_ar_f": "كيف شعرت عند الاستيقاظ؟"
   },
   {
    "code": "DC-BOD-010",
@@ -4022,7 +4424,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "شمس الصباح",
+   "instructions_ar_f": "اخرجي أو اجلسي قرب نافذة في ضوء الصباح عشر دقائق.",
+   "reflection_ar_f": "كيف أثّر الضوء على نشاطك؟"
   },
   {
    "code": "DC-BOD-011",
@@ -4051,7 +4456,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تمرين وزن الجسم",
+   "instructions_ar_f": "قومي بمجموعة خفيفة من تمارين وزن الجسم (قرفصاء، ضغط على الحائط) حسب قدرتك.",
+   "reflection_ar_f": "ما التمرين الذي تريدين أن تتحسني فيه؟"
   },
   {
    "code": "DC-BOD-012",
@@ -4080,7 +4488,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "جلسة مستقيمة",
+   "instructions_ar_f": "اضبطي جلستك ومكتبك: الشاشة في مستوى العين، الظهر مسنود، القدمان على الأرض.",
+   "reflection_ar_f": "هل لاحظت أين كانت جلستك تؤذيك؟"
   },
   {
    "code": "DC-BOD-013",
@@ -4109,7 +4520,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "راحة للعين",
+   "instructions_ar_f": "كل عشرين دقيقة أمام الشاشة، انظري لشيء بعيد عشرين ثانية.",
+   "reflection_ar_f": "هل خف إجهاد عينيك؟"
   },
   {
    "code": "DC-BOD-014",
@@ -4138,7 +4552,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "طعام بيتي",
+   "instructions_ar_f": "حضّري وجبة بسيطة في البيت بدل الطلب من الخارج.",
+   "reflection_ar_f": "ما الوجبة البسيطة التي يمكنك إتقانها؟"
   },
   {
    "code": "DC-BOD-015",
@@ -4167,7 +4584,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مشي بعد الأكل",
+   "instructions_ar_f": "امشي خمس إلى عشر دقائق بعد إحدى الوجبات.",
+   "reflection_ar_f": "كيف شعرت بعد الوجبة مقارنة بالمعتاد؟"
   },
   {
    "code": "DC-BOD-016",
@@ -4196,7 +4616,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "الاعتناء بالأسنان",
+   "instructions_ar_f": "اعتني بأسنانك اليوم عناية كاملة: فرشاة متأنية، خيط، أو سواك.",
+   "reflection_ar_f": "ما العادة الصحية الصغيرة التي تهملينها؟"
   },
   {
    "code": "DC-BOD-017",
@@ -4225,7 +4648,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حركة مع من تحبين",
+   "instructions_ar_f": "امشي أو العبي نشاطًا حركيًا مع أحد أفراد أسرتك أو صديق.",
+   "reflection_ar_f": "كيف كانت الحركة مع الصحبة؟"
   },
   {
    "code": "DC-BOD-018",
@@ -4254,7 +4680,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حجز موعد فحص",
+   "instructions_ar_f": "إن كان عندك فحص طبي أو أسنان مؤجل، احجزي موعده اليوم.",
+   "reflection_ar_f": "ما الذي جعلك تؤجلينه؟"
   },
   {
    "code": "DC-BOD-019",
@@ -4283,7 +4712,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إفطار متوازن",
+   "instructions_ar_f": "تناولي إفطارًا فيه بروتين وألياف بدل الاكتفاء بالسكريات.",
+   "reflection_ar_f": "كيف كان شبعك وطاقتك حتى الظهر؟"
   },
   {
    "code": "DC-BOD-020",
@@ -4312,7 +4744,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خمس دقائق رقص أو قفز",
+   "instructions_ar_f": "تحركي بحرية خمس دقائق (قفز خفيف، لعب مع طفل) حسب قدرتك.",
+   "reflection_ar_f": "هل نسيت متعة الحركة؟"
   },
   {
    "code": "DC-BOD-021",
@@ -4341,7 +4776,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ترك الشاشة في السرير",
+   "instructions_ar_f": "لا تستخدمي الهاتف وأنتِ في السرير الليلة.",
+   "reflection_ar_f": "هل نمت أسرع؟"
   },
   {
    "code": "DC-BOD-022",
@@ -4370,7 +4808,10 @@
    "lesson": "P01-M02-L02",
    "lesson_title_ar": "فهم النفس الإنسانية",
    "lesson_title_en": "Understanding the Human Self",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مراقبة الإشارات",
+   "instructions_ar_f": "قبل الأكل اسألي: هل أنا جائعة فعلًا أم متوترة أو ملولة؟",
+   "reflection_ar_f": "ماذا اكتشفت عن عاداتك في الأكل؟"
   },
   {
    "code": "DC-BOD-023",
@@ -4399,7 +4840,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "قيلولة قصيرة",
+   "instructions_ar_f": "خذي قيلولة قصيرة من 15 إلى 20 دقيقة إن كان يومك مرهقًا.",
+   "reflection_ar_f": "كيف كان نشاطك بعد القيلولة؟"
   },
   {
    "code": "DC-BOD-024",
@@ -4428,7 +4872,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تخطيط وجبات الغد",
+   "instructions_ar_f": "اكتبي ما ستأكلينه غدًا بشكل تقريبي وجهّزي ما يلزم.",
+   "reflection_ar_f": "هل يقل اختيارك العشوائي حين تخططين؟"
   },
   {
    "code": "DC-BOD-025",
@@ -4457,7 +4904,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الاستماع للألم",
+   "instructions_ar_f": "إن كان عندك ألم متكرر تتجاهلينه، سجّلي متى يظهر واستشيري مختصًا إن استمر.",
+   "reflection_ar_f": "لماذا نتجاهل إشارات الجسد؟"
   },
   {
    "code": "DC-FAM-001",
@@ -4486,7 +4936,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "اتصال بأحد الوالدين",
+   "instructions_ar_f": "اتصلي بأحد والديك أو من يقوم مقامهما واسأليه عن يومه باهتمام حقيقي.",
+   "reflection_ar_f": "ما الذي عرفته عنه اليوم ولم تكوني تعرفينه؟"
   },
   {
    "code": "DC-FAM-002",
@@ -4515,7 +4968,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "صلة رحم مقطوعة",
+   "instructions_ar_f": "تواصلي مع قريب لم تكلميه منذ مدة طويلة برسالة أو اتصال.",
+   "reflection_ar_f": "ما الذي جعل التواصل يتأخر؟"
   },
   {
    "code": "DC-FAM-003",
@@ -4544,7 +5000,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "استماع كامل",
+   "instructions_ar_f": "في حديث اليوم مع شخص قريب، استمعي دون مقاطعة أو نصيحة، ثم لخّصي ما قاله.",
+   "reflection_ar_f": "كيف تفاعل حين شعر بأنك فهمته؟"
   },
   {
    "code": "DC-FAM-004",
@@ -4573,7 +5032,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خدمة صامتة في البيت",
+   "instructions_ar_f": "أنجزي مهمة منزلية يقوم بها غيرك عادة دون أن يُطلب منك.",
+   "reflection_ar_f": "هل لاحظ أحد؟ وهل كان ذلك مهمًا لكِ؟"
   },
   {
    "code": "DC-FAM-005",
@@ -4602,7 +5064,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وجبة مشتركة",
+   "instructions_ar_f": "تناولي وجبة مع أسرتك أو أصدقائك دون هواتف على المائدة.",
+   "reflection_ar_f": "ما أجمل حديث دار على المائدة؟"
   },
   {
    "code": "DC-FAM-006",
@@ -4631,7 +5096,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سؤال عميق",
+   "instructions_ar_f": "اسألي شخصًا قريبًا سؤالًا أعمق من المعتاد: ما الذي يشغلك هذه الأيام؟",
+   "reflection_ar_f": "ما الذي فاجأك في إجابته؟"
   },
   {
    "code": "DC-FAM-007",
@@ -4660,7 +5128,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "رسالة امتنان",
+   "instructions_ar_f": "اكتبي رسالة شكر مفصلة لشخص أثّر في حياتك وأرسليها.",
+   "reflection_ar_f": "كيف كان رده؟ وكيف شعرت؟"
   },
   {
    "code": "DC-FAM-008",
@@ -4689,7 +5160,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "زيارة مريض",
+   "instructions_ar_f": "زوري مريضًا أو كبير سن أو اتصلي به إن تعذرت الزيارة.",
+   "reflection_ar_f": "ماذا أضافت الزيارة لك وله؟"
   },
   {
    "code": "DC-FAM-009",
@@ -4718,7 +5192,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الهدية الصغيرة",
+   "instructions_ar_f": "قدّمي هدية بسيطة لشخص قريب دون مناسبة.",
+   "reflection_ar_f": "كيف تعبر المحبة عن نفسها في التفاصيل الصغيرة؟"
   },
   {
    "code": "DC-FAM-010",
@@ -4747,7 +5224,10 @@
    "lesson": "P01-M02-L04",
    "lesson_title_ar": "احتياجات الإنسان وحدوده وضعفه",
    "lesson_title_en": "Human Needs, Limits & Vulnerability",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "لغة الاحتياج",
+   "instructions_ar_f": "عبّري لشخص قريب عن احتياج لك بهدوء ووضوح بدل التلميح أو العتاب.",
+   "reflection_ar_f": "كيف كان رد فعله مقارنة بالعتاب؟"
   },
   {
    "code": "DC-FAM-011",
@@ -4776,7 +5256,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وقت مع طفل",
+   "instructions_ar_f": "اقضي عشرين دقيقة في لعب أو حديث مع طفل، بانتباه كامل.",
+   "reflection_ar_f": "ماذا تعلمت من الطفل اليوم؟"
   },
   {
    "code": "DC-FAM-012",
@@ -4805,7 +5288,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صلح بسيط",
+   "instructions_ar_f": "خطوة نحو تصفية خلاف صغير: رسالة ودية أو سلام.",
+   "reflection_ar_f": "ما الذي احتجته لتبدئي أنتِ؟"
   },
   {
    "code": "DC-FAM-013",
@@ -4834,7 +5320,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ذكريات العائلة",
+   "instructions_ar_f": "اسألي كبيرًا في العائلة عن ذكرى من شبابه واكتبيها.",
+   "reflection_ar_f": "ماذا تعلمت عن جذورك؟"
   },
   {
    "code": "DC-FAM-014",
@@ -4863,7 +5352,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تهنئة صادقة",
+   "instructions_ar_f": "هنّئي شخصًا بإنجاز أو خبر سعيد بكلمات خاصة لا عامة.",
+   "reflection_ar_f": "هل تفرحين لغيرك بسهولة؟"
   },
   {
    "code": "DC-FAM-015",
@@ -4892,7 +5384,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تخفيف عن قريب",
+   "instructions_ar_f": "اسألي أحد أفراد أسرتك: ما الذي يمكن أن أخفّفه عنك اليوم؟ ونفّذيه.",
+   "reflection_ar_f": "ماذا طلب؟ وهل توقعت طلبه؟"
   },
   {
    "code": "DC-FAM-016",
@@ -4921,7 +5416,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حدود محترمة",
+   "instructions_ar_f": "عبّري عن حد شخصي لشخص قريب بأدب ودون عدوانية.",
+   "reflection_ar_f": "كيف وازنت بين البر أو الود وبين احترام نفسك؟"
   },
   {
    "code": "DC-FAM-017",
@@ -4950,7 +5448,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مدح أمام الآخرين",
+   "instructions_ar_f": "امدحي أحدًا من أسرتك أو زملائك أمام الآخرين بصدق.",
+   "reflection_ar_f": "كيف أثّر ذلك فيه؟"
   },
   {
    "code": "DC-FAM-018",
@@ -4978,7 +5479,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الصديق المنسي",
+   "instructions_ar_f": "راسلي صديقًا قديمًا وأخبريه بشيء تتذكرينه عنه.",
+   "reflection_ar_f": "ما الذي تفتقدينه في هذه الصداقة؟"
   },
   {
    "code": "DC-FAM-019",
@@ -5007,7 +5511,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حوار بلا هجوم",
+   "instructions_ar_f": "في أي خلاف اليوم، استخدمي «أنا أشعر...» بدل «أنت دائمًا...».",
+   "reflection_ar_f": "هل تغيّر مسار النقاش؟"
   },
   {
    "code": "DC-FAM-020",
@@ -5036,7 +5543,10 @@
    "lesson": "P01-M03-L04",
    "lesson_title_ar": "الأسرة والثقافة والتأثير الاجتماعي",
    "lesson_title_en": "Family, Culture & Social Influence",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعاء للوالدين",
+   "instructions_ar_f": "خصصي دعاءً لوالديك اليوم، أحياءً كانوا أو أمواتًا.",
+   "reflection_ar_f": "ماذا تتمنين لهما من الخير؟"
   },
   {
    "code": "DC-FAM-021",
@@ -5065,7 +5575,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تعرّفي على جار",
+   "instructions_ar_f": "ألقي السلام على جار لا تعرفينه جيدًا وتعرّفي عليه.",
+   "reflection_ar_f": "ماذا عرفت عن جيرانك؟"
   },
   {
    "code": "DC-FAM-022",
@@ -5094,7 +5607,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ذكرى مشتركة",
+   "instructions_ar_f": "شاركي صورة أو ذكرى جميلة مع شخص كان جزءًا منها.",
+   "reflection_ar_f": "ما الشعور الذي أعادته الذكرى؟"
   },
   {
    "code": "DC-FAM-023",
@@ -5123,7 +5639,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الامتناع عن النقد",
+   "instructions_ar_f": "تجنبي انتقاد أي فرد من أسرتك اليوم، واكتفي بالتشجيع.",
+   "reflection_ar_f": "هل لاحظت كم تنتقدين عادة؟"
   },
   {
    "code": "DC-FAM-024",
@@ -5152,7 +5671,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سؤال عن الحال",
+   "instructions_ar_f": "اسألي عن شخص تعرفين أنه يمر بظرف صعب.",
+   "reflection_ar_f": "ما الذي يحتاجه الناس عادة في الأوقات الصعبة؟"
   },
   {
    "code": "DC-FAM-025",
@@ -5181,7 +5703,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خطة لقاء",
+   "instructions_ar_f": "حددي موعدًا للقاء صديق أو قريب خلال الأسبوعين القادمين.",
+   "reflection_ar_f": "لماذا تتأجل اللقاءات عادة؟"
   },
   {
    "code": "DC-SRV-001",
@@ -5210,7 +5735,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "صدقة صغيرة",
+   "instructions_ar_f": "تصدّقي بأي مبلغ صغير يناسبك، ولو قليلًا.",
+   "reflection_ar_f": "كيف شعرت بعد العطاء؟"
   },
   {
    "code": "DC-SRV-002",
@@ -5239,7 +5767,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ابتسامة للغرباء",
+   "instructions_ar_f": "ابتسمي وسلّمي على ثلاثة أشخاص لا تعرفينهم اليوم.",
+   "reflection_ar_f": "كيف كان رد فعلهم؟"
   },
   {
    "code": "DC-SRV-003",
@@ -5268,7 +5799,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إماطة الأذى",
+   "instructions_ar_f": "أزيلي شيئًا مؤذيًا من طريق أو مكان عام (حجر، زجاج، قمامة).",
+   "reflection_ar_f": "كم مرة نمر على الأذى ولا نزيله؟"
   },
   {
    "code": "DC-SRV-004",
@@ -5297,7 +5831,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "علّمي مهارة",
+   "instructions_ar_f": "علّمي شخصًا مهارة صغيرة تتقنينها.",
+   "reflection_ar_f": "ماذا تعلمت أنتِ أثناء التعليم؟"
   },
   {
    "code": "DC-SRV-005",
@@ -5326,7 +5863,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تبرعي بما لا تحتاجينه",
+   "instructions_ar_f": "اجمعي ثلاث قطع ملابس أو أغراض بحالة جيدة لا تستخدمينها وجهّزيها للتبرع.",
+   "reflection_ar_f": "لماذا نحتفظ بما لا نحتاجه؟"
   },
   {
    "code": "DC-SRV-006",
@@ -5355,7 +5895,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مساعدة زميل",
+   "instructions_ar_f": "ساعدي زميلًا في دراسة أو عمل في مهمة يواجه فيها صعوبة.",
+   "reflection_ar_f": "هل تغيرت علاقتكما بعد المساعدة؟"
   },
   {
    "code": "DC-SRV-007",
@@ -5384,7 +5927,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إطعام",
+   "instructions_ar_f": "قدّمي طعامًا أو شرابًا لشخص محتاج أو عامل.",
+   "reflection_ar_f": "ماذا لاحظت في وجه من أطعمته؟"
   },
   {
    "code": "DC-SRV-008",
@@ -5413,7 +5959,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إعادة شيء لمكانه",
+   "instructions_ar_f": "في مكان عام (مسجد، مكتبة، مكتب)، رتّبي شيئًا وأعيديه لمكانه.",
+   "reflection_ar_f": "كيف يعكس الحفاظ على المكان العام شخصيتك؟"
   },
   {
    "code": "DC-SRV-009",
@@ -5442,7 +5991,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقييم مفيد",
+   "instructions_ar_f": "اكتبي تقييمًا صادقًا ومفيدًا لمحل أو خدمة صغيرة أفادتك.",
+   "reflection_ar_f": "كيف يساعد الكلام الصادق الآخرين؟"
   },
   {
    "code": "DC-SRV-010",
@@ -5471,7 +6023,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تطوعي لساعة",
+   "instructions_ar_f": "ابحثي عن فرصة تطوع قريبة واحجزي ساعة واحدة هذا الشهر.",
+   "reflection_ar_f": "ما المجال الذي تحبين أن تخدمي فيه؟"
   },
   {
    "code": "DC-SRV-011",
@@ -5500,7 +6055,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "دعم مشروع صغير",
+   "instructions_ar_f": "اشتري احتياجًا من بائع صغير أو مشروع محلي بدل سلسلة كبيرة.",
+   "reflection_ar_f": "كيف تؤثر اختياراتك اليومية على الآخرين؟"
   },
   {
    "code": "DC-SRV-012",
@@ -5529,7 +6087,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "نصيحة بلطف",
+   "instructions_ar_f": "إن رأيت من يحتاج نصيحة، قدّميها سرًا وبلطف وباختصار.",
+   "reflection_ar_f": "كيف تقدمين النصيحة دون أن تجرحي؟"
   },
   {
    "code": "DC-SRV-013",
@@ -5558,7 +6119,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مشاركة معلومة نافعة",
+   "instructions_ar_f": "شاركي معلومة نافعة موثوقة (صحية، تعليمية) مع من يحتاجها، بعد التحقق منها.",
+   "reflection_ar_f": "كيف تتحققين من المعلومة قبل نشرها؟"
   },
   {
    "code": "DC-SRV-014",
@@ -5586,7 +6150,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تشجيع مبتدئ",
+   "instructions_ar_f": "شجّعي شخصًا يبدأ شيئًا جديدًا بكلمة محددة.",
+   "reflection_ar_f": "من شجعك حين بدأت؟"
   },
   {
    "code": "DC-SRV-015",
@@ -5615,7 +6182,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الاهتمام بالبيئة",
+   "instructions_ar_f": "قلّلي استخدام البلاستيك أحادي الاستخدام اليوم بالكامل.",
+   "reflection_ar_f": "كيف ترتبط العناية بالأرض بمسؤوليتك؟"
   },
   {
    "code": "DC-SRV-016",
@@ -5644,7 +6214,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "زراعة نبتة",
+   "instructions_ar_f": "ازرعي نبتة أو اعتني بنبتة موجودة.",
+   "reflection_ar_f": "ما الذي يعلمك إياه النمو البطيء؟"
   },
   {
    "code": "DC-SRV-017",
@@ -5673,7 +6246,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مساعدة كبير سن",
+   "instructions_ar_f": "ساعدي كبير سن في أمر عملي (حمل أغراض، استخدام هاتف، مشوار).",
+   "reflection_ar_f": "ماذا تعلمت من صبره أو خبرته؟"
   },
   {
    "code": "DC-SRV-018",
@@ -5702,7 +6278,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إطراء العمل الجيد",
+   "instructions_ar_f": "أخبري مسؤولًا عن عمل جيد قام به موظف أو عامل.",
+   "reflection_ar_f": "لماذا يهم الاعتراف بجهد الآخرين؟"
   },
   {
    "code": "DC-SRV-019",
@@ -5731,7 +6310,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الاستماع لمحتاج",
+   "instructions_ar_f": "امنحي وقتك لشخص يحتاج أن يتكلم، دون حلول جاهزة.",
+   "reflection_ar_f": "هل كان الاستماع وحده كافيًا؟"
   },
   {
    "code": "DC-SRV-020",
@@ -5760,7 +6342,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مبادرة في المجتمع",
+   "instructions_ar_f": "اكتبي فكرة مبادرة صغيرة تخدم حيّك أو مسجدك أو مدرستك وشاركيها مع شخص.",
+   "reflection_ar_f": "ما الخطوة الأولى الواقعية لها؟"
   },
   {
    "code": "DC-SRV-021",
@@ -5789,7 +6374,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كتاب يتنقل",
+   "instructions_ar_f": "أهدي كتابًا نافعًا قرأته لشخص قد يستفيد منه.",
+   "reflection_ar_f": "لماذا اخترت هذا الشخص؟"
   },
   {
    "code": "DC-SRV-022",
@@ -5818,7 +6406,10 @@
    "lesson": "P01-M01-L04",
    "lesson_title_ar": "النية والإخلاص",
    "lesson_title_en": "Niyyah & Ikhlas",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "دعم دون مقابل",
+   "instructions_ar_f": "ساعدي شخصًا لن يستطيع رد الجميل.",
+   "reflection_ar_f": "كيف شعرت حين لم تنتظري مقابلًا؟"
   },
   {
    "code": "DC-SRV-023",
@@ -5847,7 +6438,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "الحفاظ على الموارد",
+   "instructions_ar_f": "وفّري الماء والكهرباء اليوم: أطفئي ما لا تحتاجينه واختصري في الوضوء دون إسراف.",
+   "reflection_ar_f": "أين وجدت إسرافًا لم تنتبهي له؟"
   },
   {
    "code": "DC-SRV-024",
@@ -5876,7 +6470,10 @@
    "lesson": "P01-M02-L03",
    "lesson_title_ar": "الكرامة الإنسانية والقيمة",
    "lesson_title_en": "Human Dignity & Worth",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كلمة للعاملين",
+   "instructions_ar_f": "تحدّثي بلطف واحترام مع عامل نظافة أو أمن أو توصيل، واسألي عن حاله.",
+   "reflection_ar_f": "ماذا عرفت عنه؟"
   },
   {
    "code": "DC-SRV-025",
@@ -5905,7 +6502,10 @@
    "lesson": "P01-M03-L06",
    "lesson_title_ar": "عيش هويتك الإسلامية",
    "lesson_title_en": "Living Your Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مسؤولية صغيرة في مجموعة",
+   "instructions_ar_f": "تطوعي لمهمة صغيرة في مجموعة تنتمين إليها (أسرة، دراسة، مسجد).",
+   "reflection_ar_f": "ماذا يضيف لك أن تبادري؟"
   },
   {
    "code": "DC-LRN-001",
@@ -5934,7 +6534,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قراءة عشر صفحات",
+   "instructions_ar_f": "اقرئي عشر صفحات من كتاب نافع.",
+   "reflection_ar_f": "ما الفكرة التي تريدين أن تتذكريها؟"
   },
   {
    "code": "DC-LRN-002",
@@ -5963,7 +6566,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تلخيص ما قرأت",
+   "instructions_ar_f": "لخّصي آخر شيء قرأته أو شاهدته في خمس جمل.",
+   "reflection_ar_f": "هل كان التلخيص أصعب مما توقعت؟"
   },
   {
    "code": "DC-LRN-003",
@@ -5992,7 +6598,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كلمة جديدة",
+   "instructions_ar_f": "تعلّمي كلمة جديدة في لغة تتعلمينها واستخدميها في جملتين.",
+   "reflection_ar_f": "أين يمكنك استخدامها هذا الأسبوع؟"
   },
   {
    "code": "DC-LRN-004",
@@ -6021,7 +6630,10 @@
    "lesson": "P01-M04-L02",
    "lesson_title_ar": "مصادر القيم: الوحي والعقل والخبرة",
    "lesson_title_en": "Sources of Values: Revelation, Reason & Experience",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سؤال فضول",
+   "instructions_ar_f": "اكتبي سؤالًا تتساءلين عنه منذ مدة وابحثي عن إجابته من مصدر موثوق.",
+   "reflection_ar_f": "كيف عرفت أن المصدر موثوق؟"
   },
   {
    "code": "DC-LRN-005",
@@ -6050,7 +6662,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "محاضرة قصيرة",
+   "instructions_ar_f": "شاهدي أو استمعي لمحاضرة تعليمية قصيرة ودوّني ثلاث نقاط.",
+   "reflection_ar_f": "أي نقطة ستطبقينها؟"
   },
   {
    "code": "DC-LRN-006",
@@ -6079,7 +6694,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "علّمي ما تعلمت",
+   "instructions_ar_f": "اشرحي شيئًا تعلمته مؤخرًا لشخص آخر بكلماتك.",
+   "reflection_ar_f": "أين تعثرت في الشرح؟"
   },
   {
    "code": "DC-LRN-007",
@@ -6108,7 +6726,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مراجعة متباعدة",
+   "instructions_ar_f": "راجعي ملاحظات تعلمتها قبل أسبوع لمدة عشر دقائق.",
+   "reflection_ar_f": "كم تذكرت دون النظر؟"
   },
   {
    "code": "DC-LRN-008",
@@ -6137,7 +6758,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مهارة في عشرين دقيقة",
+   "instructions_ar_f": "تدرّبي عشرين دقيقة مركزة على مهارة تريدين تطويرها.",
+   "reflection_ar_f": "ما الجزء الأصعب في التدريب؟"
   },
   {
    "code": "DC-LRN-009",
@@ -6166,7 +6790,10 @@
    "lesson": "P01-M04-L02",
    "lesson_title_ar": "مصادر القيم: الوحي والعقل والخبرة",
    "lesson_title_en": "Sources of Values: Revelation, Reason & Experience",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تحققي من خبر",
+   "instructions_ar_f": "اختاري خبرًا أو معلومة انتشرت حولك وتحققي من صحتها من مصادر متعددة.",
+   "reflection_ar_f": "ماذا وجدت؟ وكيف ستتعاملين مع المعلومات القادمة؟"
   },
   {
    "code": "DC-LRN-010",
@@ -6195,7 +6822,10 @@
    "lesson": "P01-M04-L05",
    "lesson_title_ar": "تعارض القيم: كيف نتخذ قرارات صعبة؟",
    "lesson_title_en": "Values in Conflict: How to Make Difficult Choices",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "رأي مختلف",
+   "instructions_ar_f": "اقرئي مقالًا رصينًا يعرض رأيًا مختلفًا عن رأيك في موضوع ما.",
+   "reflection_ar_f": "ما النقطة الأقوى في الرأي الآخر؟"
   },
   {
    "code": "DC-LRN-011",
@@ -6224,7 +6854,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خريطة ذهنية",
+   "instructions_ar_f": "ارسمي خريطة ذهنية لموضوع تدرسينه الآن.",
+   "reflection_ar_f": "هل ظهرت روابط لم تلاحظيها؟"
   },
   {
    "code": "DC-LRN-012",
@@ -6253,7 +6886,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "بودكاست نافع",
+   "instructions_ar_f": "استمعي لحلقة بودكاست تعليمية أثناء التنقل أو العمل المنزلي.",
+   "reflection_ar_f": "ما الفكرة التي ستشاركينها مع أحد؟"
   },
   {
    "code": "DC-LRN-013",
@@ -6282,7 +6918,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قائمة ما أريد تعلمه",
+   "instructions_ar_f": "اكتبي خمس مهارات أو مواضيع تريدين تعلمها، ورتّبيها حسب أهميتها لحياتك.",
+   "reflection_ar_f": "أيها يبدأ هذا الشهر؟"
   },
   {
    "code": "DC-LRN-014",
@@ -6311,7 +6950,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سؤال لخبير",
+   "instructions_ar_f": "اسألي شخصًا ذا خبرة سؤالًا في مجاله تريدين أن تتعلميه.",
+   "reflection_ar_f": "ماذا تعلمت من طريقة تفكيره؟"
   },
   {
    "code": "DC-LRN-015",
@@ -6340,7 +6982,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مراجعة خطأ في مذاكرة",
+   "instructions_ar_f": "راجعي خطأً وقعت فيه في امتحان أو تمرين وافهمي سببه.",
+   "reflection_ar_f": "ما الذي ستفعلينه مختلفًا؟"
   },
   {
    "code": "DC-LRN-016",
@@ -6369,7 +7014,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ورقة واحدة",
+   "instructions_ar_f": "اختصري فصلًا أو درسًا في ورقة واحدة.",
+   "reflection_ar_f": "ما الذي حذفته ولماذا؟"
   },
   {
    "code": "DC-LRN-017",
@@ -6398,7 +7046,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كتاب جديد",
+   "instructions_ar_f": "اختاري كتابًا تريدين قراءته بعد بحث بسيط عن قيمته وابدئي صفحته الأولى.",
+   "reflection_ar_f": "لماذا اخترت هذا الكتاب الآن؟"
   },
   {
    "code": "DC-LRN-018",
@@ -6427,7 +7078,10 @@
    "lesson": "P01-M03-L02",
    "lesson_title_ar": "أسس الهوية الإسلامية",
    "lesson_title_en": "Foundations of Islamic Identity",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تعلّمي عن ثقافة",
+   "instructions_ar_f": "اقرئي عن عادة أو تاريخ شعب مسلم في بلد مختلف عن بلدك.",
+   "reflection_ar_f": "ما الذي يجمعك بهم؟"
   },
   {
    "code": "DC-LRN-019",
@@ -6456,7 +7110,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أداة جديدة",
+   "instructions_ar_f": "تعلّمي اختصارًا أو ميزة جديدة في برنامج تستخدمينه يوميًا.",
+   "reflection_ar_f": "كم ستوفر لك هذه الميزة؟"
   },
   {
    "code": "DC-LRN-020",
@@ -6485,7 +7142,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ملاحظات المساء",
+   "instructions_ar_f": "اكتبي مساءً: ما الشيء الجديد الذي تعلمته اليوم؟",
+   "reflection_ar_f": "من أين تعلمته؟"
   },
   {
    "code": "DC-LRN-021",
@@ -6513,7 +7173,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قراءة بطيئة",
+   "instructions_ar_f": "اقرئي فقرة مهمة ببطء مرتين وضعي خطًا تحت ما يستحق.",
+   "reflection_ar_f": "ماذا رأيت في القراءة الثانية؟"
   },
   {
    "code": "DC-LRN-022",
@@ -6542,7 +7205,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تجربة صغيرة",
+   "instructions_ar_f": "جرّبي طريقة جديدة لأداء شيء معتاد، وسجّلي النتيجة.",
+   "reflection_ar_f": "هل كانت الطريقة الجديدة أفضل؟"
   },
   {
    "code": "DC-LRN-023",
@@ -6571,7 +7237,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حفظ نص قصير",
+   "instructions_ar_f": "احفظي بيتًا من الشعر أو حكمة قصيرة نافعة.",
+   "reflection_ar_f": "لماذا اخترت هذا النص؟"
   },
   {
    "code": "DC-LRN-024",
@@ -6600,7 +7269,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقليل المحتوى السريع",
+   "instructions_ar_f": "استبدلي نصف ساعة من المقاطع القصيرة بمحتوى أعمق اليوم.",
+   "reflection_ar_f": "كيف شعرت بعد المحتوى العميق؟"
   },
   {
    "code": "DC-LRN-025",
@@ -6629,7 +7301,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خطة تعلم أسبوعية",
+   "instructions_ar_f": "حددي هدف تعلم واحدًا لهذا الأسبوع ووقتين ثابتين له.",
+   "reflection_ar_f": "ما العائق المتوقع وكيف تتجاوزينه؟"
   },
   {
    "code": "DC-PRD-001",
@@ -6658,7 +7333,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أهم ثلاث مهام",
+   "instructions_ar_f": "اكتبي صباحًا أهم ثلاث مهام لليوم وابدئي بأولها.",
+   "reflection_ar_f": "هل أنهيت الأهم قبل العاجل؟"
   },
   {
    "code": "DC-PRD-002",
@@ -6687,7 +7365,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "جلسة تركيز",
+   "instructions_ar_f": "اعملي 25 دقيقة على مهمة واحدة بلا أي مقاطعة.",
+   "reflection_ar_f": "ما الذي حاول مقاطعتك؟"
   },
   {
    "code": "DC-PRD-003",
@@ -6715,7 +7396,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "المهمة المؤجلة",
+   "instructions_ar_f": "ابدئي المهمة التي تؤجلينها منذ أيام، ولو بخمس دقائق فقط.",
+   "reflection_ar_f": "ما الذي كان يخيفك فيها؟"
   },
   {
    "code": "DC-PRD-004",
@@ -6744,7 +7428,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قاعدة الدقيقتين",
+   "instructions_ar_f": "أنجزي فورًا كل مهمة تستغرق أقل من دقيقتين اليوم.",
+   "reflection_ar_f": "كم مهمة صغيرة أنجزت؟"
   },
   {
    "code": "DC-PRD-005",
@@ -6773,7 +7460,10 @@
    "lesson": "P01-M01-L05",
    "lesson_title_ar": "إرادة الإنسان ومسؤوليته",
    "lesson_title_en": "Human Will & Responsibility",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مراجعة الأسبوع",
+   "instructions_ar_f": "راجعي أسبوعك: ما الذي تم؟ ما الذي لم يتم؟ ولماذا؟ دون جلد للذات.",
+   "reflection_ar_f": "ما الدرس الأهم للأسبوع القادم؟"
   },
   {
    "code": "DC-PRD-006",
@@ -6802,7 +7492,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "ربط المهام بالصلوات",
+   "instructions_ar_f": "قسّمي يومك إلى فترات بين الصلوات وحددي مهمة لكل فترة.",
+   "reflection_ar_f": "كيف ساعدتك الصلوات على تنظيم وقتك؟"
   },
   {
    "code": "DC-PRD-007",
@@ -6831,7 +7524,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنظيف سطح المكتب",
+   "instructions_ar_f": "رتّبي مكتبك أو مكان عملك ليبقى عليه ما تحتاجينه فقط.",
+   "reflection_ar_f": "هل أثر الترتيب على تركيزك؟"
   },
   {
    "code": "DC-PRD-008",
@@ -6860,7 +7556,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صندوق البريد",
+   "instructions_ar_f": "خصصي عشرين دقيقة لترتيب رسائلك وإشعاراتك المتراكمة.",
+   "reflection_ar_f": "ما الرسالة التي كنتِ تتجنبينها؟"
   },
   {
    "code": "DC-PRD-009",
@@ -6889,7 +7588,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقدير الوقت",
+   "instructions_ar_f": "قدّري وقت ثلاث مهام قبل البدء، ثم قارني بالوقت الحقيقي.",
+   "reflection_ar_f": "هل تميلين للتقليل أم المبالغة في التقدير؟"
   },
   {
    "code": "DC-PRD-010",
@@ -6918,7 +7620,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تجميع المهام المتشابهة",
+   "instructions_ar_f": "اجمعي المهام المتشابهة (اتصالات، رسائل، مشاوير) وأنجزيها في وقت واحد.",
+   "reflection_ar_f": "كم وفّرت من الوقت؟"
   },
   {
    "code": "DC-PRD-011",
@@ -6947,7 +7652,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تحديد وقت الهاتف",
+   "instructions_ar_f": "ضعي حدًا زمنيًا لتطبيق يستهلك وقتك والتزمي به اليوم.",
+   "reflection_ar_f": "ماذا فعلت بالوقت الذي وفرته؟"
   },
   {
    "code": "DC-PRD-012",
@@ -6975,7 +7683,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إنهاء ما بدأت",
+   "instructions_ar_f": "اختاري مهمة نصف منجزة وأكمليها حتى النهاية.",
+   "reflection_ar_f": "ما شعورك عند الإغلاق الكامل؟"
   },
   {
    "code": "DC-PRD-013",
@@ -7004,7 +7715,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تخطيط الغد",
+   "instructions_ar_f": "قبل النوم اكتبي خطة بسيطة ليوم غد.",
+   "reflection_ar_f": "هل كان صباحك أوضح؟"
   },
   {
    "code": "DC-PRD-014",
@@ -7033,7 +7747,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أكبر مهمة أولًا",
+   "instructions_ar_f": "ابدئي يومك بأصعب مهمة قبل الرسائل والتواصل.",
+   "reflection_ar_f": "كيف كان باقي يومك بعدها؟"
   },
   {
    "code": "DC-PRD-015",
@@ -7062,7 +7779,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تفويض مهمة",
+   "instructions_ar_f": "فوّضي أو اطلبي المساعدة في مهمة يمكن لغيرك أن يقوم بها.",
+   "reflection_ar_f": "ما الذي يمنعك عادة من التفويض؟"
   },
   {
    "code": "DC-PRD-016",
@@ -7091,7 +7811,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقسيم مشروع كبير",
+   "instructions_ar_f": "قسّمي مشروعًا كبيرًا إلى خطوات صغيرة لا تتجاوز كل منها ساعة.",
+   "reflection_ar_f": "هل صار المشروع أقل رهبة؟"
   },
   {
    "code": "DC-PRD-017",
@@ -7120,7 +7843,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وقت التشتت",
+   "instructions_ar_f": "سجّلي كل مرة تتشتتين فيها خلال ساعة عمل واحدة.",
+   "reflection_ar_f": "ما أكثر مصدر للتشتت؟"
   },
   {
    "code": "DC-PRD-018",
@@ -7148,7 +7874,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "لا لمهام متعددة",
+   "instructions_ar_f": "اعملي على مهمة واحدة في كل مرة طوال فترة الصباح.",
+   "reflection_ar_f": "هل كانت جودة العمل أفضل؟"
   },
   {
    "code": "DC-PRD-019",
@@ -7177,7 +7906,10 @@
    "lesson": "P01-M04-L06",
    "lesson_title_ar": "العيش وفق قيمي",
    "lesson_title_en": "Living by My Values",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "هدف شهري",
+   "instructions_ar_f": "اكتبي هدفًا واحدًا واضحًا قابلًا للقياس لهذا الشهر.",
+   "reflection_ar_f": "كيف يرتبط هذا الهدف بقيمك؟"
   },
   {
    "code": "DC-PRD-020",
@@ -7206,7 +7938,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قائمة لا أفعل",
+   "instructions_ar_f": "اكتبي ثلاثة أشياء ستتوقفين عن فعلها لأنها تضيع وقتك.",
+   "reflection_ar_f": "أيها أصعب في التوقف؟"
   },
   {
    "code": "DC-PRD-021",
@@ -7235,7 +7970,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ترتيب الملفات",
+   "instructions_ar_f": "رتّبي مجلدًا رقميًا واحدًا فوضويًا.",
+   "reflection_ar_f": "كيف ستحافظين عليه مرتبًا؟"
   },
   {
    "code": "DC-PRD-022",
@@ -7264,7 +8002,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "استراحة حقيقية",
+   "instructions_ar_f": "بين جلستي عمل، خذي استراحة حقيقية بعيدًا عن الشاشة.",
+   "reflection_ar_f": "هل عدت أنشط؟"
   },
   {
    "code": "DC-PRD-023",
@@ -7293,7 +8034,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "بداية هادئة",
+   "instructions_ar_f": "ابدئي يومك بروتين ثابت قصير قبل أي عمل (صلاة، ماء، تخطيط).",
+   "reflection_ar_f": "ما العنصر الأهم في روتينك؟"
   },
   {
    "code": "DC-PRD-024",
@@ -7322,7 +8066,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الحد من الاجتماعات",
+   "instructions_ar_f": "اقترحي جدول أعمال واضحًا أو مدة أقصر لاجتماع أو مكالمة قادمة.",
+   "reflection_ar_f": "كيف كان أثر ذلك؟"
   },
   {
    "code": "DC-PRD-025",
@@ -7351,7 +8098,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الاحتفال بإنجاز",
+   "instructions_ar_f": "احتفلي بإنجاز صغير حققته هذا الأسبوع بطريقة بسيطة وحلال.",
+   "reflection_ar_f": "لماذا نتجاهل إنجازاتنا الصغيرة؟"
   },
   {
    "code": "DC-FIN-001",
@@ -7380,7 +8130,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تسجيل المصروفات",
+   "instructions_ar_f": "سجّلي كل ما تصرفينه اليوم مهما كان صغيرًا.",
+   "reflection_ar_f": "هل فاجأك شيء في مصروفاتك؟"
   },
   {
    "code": "DC-FIN-002",
@@ -7409,7 +8162,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "يوم بلا شراء",
+   "instructions_ar_f": "لا تشتري اليوم إلا الضروري جدًا.",
+   "reflection_ar_f": "ما الذي كنتِ ستشترينه عادة؟"
   },
   {
    "code": "DC-FIN-003",
@@ -7438,7 +8194,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "الحاجة أم الرغبة",
+   "instructions_ar_f": "قبل أي شراء اليوم اسألي: هل هذا احتياج أم رغبة؟ وانتظري 24 ساعة للرغبات.",
+   "reflection_ar_f": "كم رغبة اختفت بعد الانتظار؟"
   },
   {
    "code": "DC-FIN-004",
@@ -7467,7 +8226,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ميزانية بسيطة",
+   "instructions_ar_f": "اكتبي دخلك الشهري وأهم خمسة بنود مصروفات.",
+   "reflection_ar_f": "أي بند تريدين ضبطه؟"
   },
   {
    "code": "DC-FIN-005",
@@ -7495,7 +8257,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ادخار صغير",
+   "instructions_ar_f": "حوّلي مبلغًا صغيرًا ثابتًا إلى ادخار أو ضعيه جانبًا اليوم.",
+   "reflection_ar_f": "ما الهدف الذي تدّخرين له؟"
   },
   {
    "code": "DC-FIN-006",
@@ -7524,7 +8289,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إلغاء اشتراك",
+   "instructions_ar_f": "راجعي اشتراكاتك وألغي واحدًا لا تستخدمينه.",
+   "reflection_ar_f": "كم كان يكلفك سنويًا؟"
   },
   {
    "code": "DC-FIN-007",
@@ -7553,7 +8321,10 @@
    "lesson": "P01-M01-L03",
    "lesson_title_ar": "العبادة والحياة اليومية",
    "lesson_title_en": "Worship & Everyday Life",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "فهم الزكاة",
+   "instructions_ar_f": "اقرئي من مصدر موثوق عن شروط الزكاة وهل تنطبق على مالك، واسألي أهل العلم عند الحاجة.",
+   "reflection_ar_f": "ما الذي وضح لك وما الذي يحتاج سؤالًا؟"
   },
   {
    "code": "DC-FIN-008",
@@ -7582,7 +8353,10 @@
    "lesson": "P01-M04-L03",
    "lesson_title_ar": "القيم الإسلامية: القيم الأساسية ومعانيها",
    "lesson_title_en": "Islamic Values: Core Values & Their Meanings",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "سداد دين",
+   "instructions_ar_f": "سددي دينًا صغيرًا أو ضعي خطة لسداد دين قائم.",
+   "reflection_ar_f": "كيف يخف حملك حين تسددين؟"
   },
   {
    "code": "DC-FIN-009",
@@ -7611,7 +8385,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كتابة الديون",
+   "instructions_ar_f": "اكتبي ما لك وما عليك من ديون ولو صغيرة.",
+   "reflection_ar_f": "هل كنتِ ناسية شيئًا منها؟"
   },
   {
    "code": "DC-FIN-010",
@@ -7640,7 +8417,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مقارنة أسعار",
+   "instructions_ar_f": "قبل شراء شيء متوسط القيمة، قارني السعر في ثلاثة أماكن.",
+   "reflection_ar_f": "كم كان الفرق؟"
   },
   {
    "code": "DC-FIN-011",
@@ -7669,7 +8449,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "قناعة",
+   "instructions_ar_f": "اكتبي خمسة أشياء تملكينها وتكفيك وتحمدين الله عليها.",
+   "reflection_ar_f": "كيف تؤثر القناعة على رغبتك في الشراء؟"
   },
   {
    "code": "DC-FIN-012",
@@ -7698,7 +8481,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "صندوق طوارئ",
+   "instructions_ar_f": "حددي مبلغًا تحتاجينه للطوارئ وابدئي خطة للوصول إليه.",
+   "reflection_ar_f": "ما الطوارئ الأكثر احتمالًا في حياتك؟"
   },
   {
    "code": "DC-FIN-013",
@@ -7726,7 +8512,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تعلّمي مفهوم مالي",
+   "instructions_ar_f": "تعلّمي مفهومًا ماليًا واحدًا (التضخم، الادخار، الدين) من مصدر موثوق.",
+   "reflection_ar_f": "كيف يؤثر هذا المفهوم على قراراتك؟"
   },
   {
    "code": "DC-FIN-014",
@@ -7755,7 +8544,10 @@
    "lesson": "P01-M04-L04",
    "lesson_title_ar": "المبادئ والأولويات والحدود الأخلاقية",
    "lesson_title_en": "Principles, Priorities & Moral Boundaries",
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "معاملة حلال",
+   "instructions_ar_f": "راجعي معاملة مالية تقومين بها (تقسيط، بطاقة، استثمار) واسألي عن حكمها الشرعي من جهة موثوقة.",
+   "reflection_ar_f": "ما الذي ستفعلينه بناءً على الجواب؟"
   },
   {
    "code": "DC-FIN-015",
@@ -7784,7 +8576,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مصروف الأسبوع",
+   "instructions_ar_f": "حددي مبلغًا للمصروف اليومي هذا الأسبوع والتزمي به.",
+   "reflection_ar_f": "ما اليوم الأصعب؟"
   },
   {
    "code": "DC-FIN-016",
@@ -7813,7 +8608,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وجبات بدل الطلب",
+   "instructions_ar_f": "قدّري ما صرفته على طلب الطعام هذا الشهر وخططي لتقليله.",
+   "reflection_ar_f": "ماذا يمكنك فعله بالمبلغ الموفر؟"
   },
   {
    "code": "DC-FIN-017",
@@ -7842,7 +8640,10 @@
    "lesson": "P01-M04-L06",
    "lesson_title_ar": "العيش وفق قيمي",
    "lesson_title_en": "Living by My Values",
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "هدف مالي",
+   "instructions_ar_f": "اكتبي هدفًا ماليًا واحدًا لهذا العام ومبلغًا شهريًا يوصلك إليه.",
+   "reflection_ar_f": "كيف يخدم هذا الهدف قيمك؟"
   },
   {
    "code": "DC-FIN-018",
@@ -7871,7 +8672,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إصلاح بدل الشراء",
+   "instructions_ar_f": "أصلحي شيئًا معطلًا بدل استبداله، أو ابحثي عن طريقة لإصلاحه.",
+   "reflection_ar_f": "ماذا تعلمت من الإصلاح؟"
   },
   {
    "code": "DC-FIN-019",
@@ -7900,7 +8704,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "حديث مالي هادئ",
+   "instructions_ar_f": "تحدثي بهدوء مع شريك أو أسرة عن خطة مصروفات مشتركة.",
+   "reflection_ar_f": "ما الذي اتفقتم عليه؟"
   },
   {
    "code": "DC-FIN-020",
@@ -7929,7 +8736,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "فاتورة مؤجلة",
+   "instructions_ar_f": "ادفعي أو نظّمي فاتورة مؤجلة اليوم.",
+   "reflection_ar_f": "كيف تتجنبين التأجيل القادم؟"
   },
   {
    "code": "DC-FIN-021",
@@ -7958,7 +8768,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": true
+   "needs_islamic_review": true,
+   "title_ar_f": "كتابة الوصية",
+   "instructions_ar_f": "تعرّفي على أحكام الوصية من مصدر موثوق ودوّني ما تحتاجين لترتيبه.",
+   "reflection_ar_f": "لماذا نتجنب التفكير في هذا الأمر؟"
   },
   {
    "code": "DC-FIN-022",
@@ -7987,7 +8800,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "التسوق بقائمة",
+   "instructions_ar_f": "اذهبي للتسوق بقائمة والتزمي بها.",
+   "reflection_ar_f": "هل اشتريت شيئًا خارج القائمة؟ لماذا؟"
   },
   {
    "code": "DC-FIN-023",
@@ -8016,7 +8832,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تقييم مصدر دخل",
+   "instructions_ar_f": "فكّري في مهارة يمكن أن تزيد دخلك بالحلال، واكتبي خطوة لتطويرها.",
+   "reflection_ar_f": "ما الذي يمنعك من البدء؟"
   },
   {
    "code": "DC-FIN-024",
@@ -8045,7 +8864,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مراجعة الشهر",
+   "instructions_ar_f": "راجعي مصروفات الشهر الماضي وحددي بندًا تتحسنين فيه.",
+   "reflection_ar_f": "ما النمط الذي لاحظته؟"
   },
   {
    "code": "DC-FIN-025",
@@ -8074,7 +8896,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تعليم طفل عن المال",
+   "instructions_ar_f": "علّمي طفلًا مفهومًا بسيطًا عن الادخار أو الصدقة.",
+   "reflection_ar_f": "كيف تفاعل مع الفكرة؟"
   },
   {
    "code": "DC-LIF-001",
@@ -8103,7 +8928,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "ترتيب درج واحد",
+   "instructions_ar_f": "رتّبي درجًا أو رفًا واحدًا فقط.",
+   "reflection_ar_f": "كيف تشعرين بالمساحة المرتبة؟"
   },
   {
    "code": "DC-LIF-002",
@@ -8132,7 +8960,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "سرير مرتب",
+   "instructions_ar_f": "رتّبي سريرك فور الاستيقاظ.",
+   "reflection_ar_f": "هل أثّرت هذه الخطوة على يومك؟"
   },
   {
    "code": "DC-LIF-003",
@@ -8161,7 +8992,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "وجبة جديدة",
+   "instructions_ar_f": "اطبخي وصفة بسيطة لم تجربيها من قبل.",
+   "reflection_ar_f": "ما الذي ستغيرينه في المرة القادمة؟"
   },
   {
    "code": "DC-LIF-004",
@@ -8190,7 +9024,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "غسيل وكي",
+   "instructions_ar_f": "أنجزي غسيل ملابسك وطيّها وترتيبها في نفس اليوم.",
+   "reflection_ar_f": "ما الذي يجعل هذه المهمة تتأجل؟"
   },
   {
    "code": "DC-LIF-005",
@@ -8219,7 +9056,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إصلاح صغير",
+   "instructions_ar_f": "أصلحي شيئًا صغيرًا في البيت (زر، مسمار، لمبة).",
+   "reflection_ar_f": "ما المهارة التي تريدين تعلمها بعدها؟"
   },
   {
    "code": "DC-LIF-006",
@@ -8248,7 +9088,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "إسعافات أولية",
+   "instructions_ar_f": "تعلّمي مهارة إسعافات أولية واحدة من مصدر موثوق (جرح، حرق، اختناق).",
+   "reflection_ar_f": "هل تعرفين أين حقيبة الإسعافات في بيتك؟"
   },
   {
    "code": "DC-LIF-007",
@@ -8277,7 +9120,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أرقام الطوارئ",
+   "instructions_ar_f": "اكتبي أرقام الطوارئ المهمة في مكان واضح وعلى هاتفك.",
+   "reflection_ar_f": "من في أسرتك يحتاج هذه الأرقام أيضًا؟"
   },
   {
    "code": "DC-LIF-008",
@@ -8306,7 +9152,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "أوراق مهمة",
+   "instructions_ar_f": "اجمعي أوراقك المهمة (هوية، شهادات، عقود) في مكان واحد آمن.",
+   "reflection_ar_f": "ما الورقة التي بحثت عنها طويلًا؟"
   },
   {
    "code": "DC-LIF-009",
@@ -8335,7 +9184,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "نسخة احتياطية",
+   "instructions_ar_f": "اعملي نسخة احتياطية لصورك وملفاتك المهمة.",
+   "reflection_ar_f": "ماذا كنتِ ستخسرين لو ضاع هاتفك؟"
   },
   {
    "code": "DC-LIF-010",
@@ -8364,7 +9216,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "كلمات مرور أقوى",
+   "instructions_ar_f": "غيّري كلمة مرور ضعيفة وفعّلي التحقق الثنائي في حساب مهم.",
+   "reflection_ar_f": "هل تستخدمين نفس الكلمة في أماكن كثيرة؟"
   },
   {
    "code": "DC-LIF-011",
@@ -8393,7 +9248,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنظيف الثلاجة",
+   "instructions_ar_f": "رتّبي الثلاجة وتخلصي مما انتهت صلاحيته.",
+   "reflection_ar_f": "كيف تقللين الهدر في الطعام؟"
   },
   {
    "code": "DC-LIF-012",
@@ -8422,7 +9280,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مهارة تواصل مهني",
+   "instructions_ar_f": "اكتبي رسالة بريد مهنية واضحة كنتِ تؤجلينها.",
+   "reflection_ar_f": "ما الذي يجعل الرسالة المهنية واضحة؟"
   },
   {
    "code": "DC-LIF-013",
@@ -8451,7 +9312,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تحديث السيرة الذاتية",
+   "instructions_ar_f": "أضيفي آخر خبراتك ومهاراتك إلى سيرتك الذاتية.",
+   "reflection_ar_f": "ما الإنجاز الذي نسيت ذكره؟"
   },
   {
    "code": "DC-LIF-014",
@@ -8480,7 +9344,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مشوار مؤجل",
+   "instructions_ar_f": "أنجزي مشوارًا إداريًا أو حكوميًا تؤجلينه.",
+   "reflection_ar_f": "كيف تشعرين بعد إغلاقه؟"
   },
   {
    "code": "DC-LIF-015",
@@ -8509,7 +9376,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "روتين الصباح",
+   "instructions_ar_f": "اكتبي روتين صباح من خمس خطوات وجرّبيه غدًا.",
+   "reflection_ar_f": "أي خطوة كانت الأسهل؟"
   },
   {
    "code": "DC-LIF-016",
@@ -8538,7 +9408,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مكان لكل شيء",
+   "instructions_ar_f": "خصصي مكانًا ثابتًا لأشياء تضيع كثيرًا (مفاتيح، شاحن، محفظة) والتزمي به.",
+   "reflection_ar_f": "كم دقيقة يضيع منك البحث عادة؟"
   },
   {
    "code": "DC-LIF-017",
@@ -8567,7 +9440,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "خريطة الأسبوع المنزلية",
+   "instructions_ar_f": "وزّعي مهام البيت على أيام الأسبوع، وشاركي الأسرة إن أمكن.",
+   "reflection_ar_f": "هل التوزيع عادل؟"
   },
   {
    "code": "DC-LIF-018",
@@ -8596,7 +9472,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "السلامة في البيت",
+   "instructions_ar_f": "افحصي أمانًا بسيطًا في البيت: الغاز، الكهرباء، طفاية الحريق.",
+   "reflection_ar_f": "ما الخطر الذي لم تنتبهي له؟"
   },
   {
    "code": "DC-LIF-019",
@@ -8625,7 +9504,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تجهيز ملابس الغد",
+   "instructions_ar_f": "جهّزي ملابس الغد وأغراضه مساءً.",
+   "reflection_ar_f": "كيف كان صباحك مختلفًا؟"
   },
   {
    "code": "DC-LIF-020",
@@ -8654,7 +9536,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مهارة طبخ أساسية",
+   "instructions_ar_f": "تعلّمي مهارة طبخ أساسية (أرز، بيض، شوربة) حتى تتقنيها.",
+   "reflection_ar_f": "ما المهارة التالية؟"
   },
   {
    "code": "DC-LIF-021",
@@ -8683,7 +9568,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنظيم الهاتف",
+   "instructions_ar_f": "احذفي التطبيقات غير المستخدمة ورتّبي الشاشة الرئيسية.",
+   "reflection_ar_f": "أي التطبيقات تريدين أن تكون أبعد عن يدك؟"
   },
   {
    "code": "DC-LIF-022",
@@ -8712,7 +9600,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "مواعيد مهمة",
+   "instructions_ar_f": "سجّلي في تقويمك مواعيد مهمة قادمة (تجديدات، مواعيد طبية، مناسبات).",
+   "reflection_ar_f": "ما الموعد الذي كاد يفوتك؟"
   },
   {
    "code": "DC-LIF-023",
@@ -8741,7 +9632,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "التعامل مع ورقة رسمية",
+   "instructions_ar_f": "اقرئي ورقة رسمية أو عقدًا بتمعن واكتبي أسئلتك عنها.",
+   "reflection_ar_f": "ما البند الذي لم تفهميه؟"
   },
   {
    "code": "DC-LIF-024",
@@ -8770,7 +9664,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "تنظيف ركن مهمل",
+   "instructions_ar_f": "نظّفي ركنًا مهملًا في البيت.",
+   "reflection_ar_f": "كيف ترتبط النظافة بالراحة النفسية؟"
   },
   {
    "code": "DC-LIF-025",
@@ -8799,7 +9696,10 @@
    "lesson": null,
    "lesson_title_ar": null,
    "lesson_title_en": null,
-   "needs_islamic_review": false
+   "needs_islamic_review": false,
+   "title_ar_f": "قائمة البقالة",
+   "instructions_ar_f": "اكتبي قائمة بقالة الأسبوع بناءً على ما تحتاجينه فعلًا.",
+   "reflection_ar_f": "هل وجدت أشياء مكررة في البيت؟"
   }
  ]
 }
