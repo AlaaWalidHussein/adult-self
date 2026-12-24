@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
 import './curriculum.css';
+import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
@@ -53,10 +54,13 @@ function minutesLabel(n, ar) {
   return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
 }
 
-export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
+export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack }) {
   const ar = lang === 'ar';
   const [items, setItems] = useState(null);
   const [hadith, setHadith] = useState([]);
+  const focusRef = useRef(null);
+  // Opened from a search card (focusId): go to that exact item inside the lesson.
+  useScrollMemory('roadmap/' + lesson.id, items !== null, focusRef);
   useEffect(() => {
     if (demo || !sb) { setItems([]); return; }
     let live = true;
@@ -82,9 +86,9 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
   const Back = ar ? ArrowRight : ArrowLeft;
   return (
     <div className="lesson-detail">
-      <button className="ghost-btn lesson-back" onClick={onBack}><Back size={16} />{ar ? 'رجوع للدروس' : 'Back to lessons'}</button>
+      <button className="ghost-btn lesson-back" onClick={onBack}><Back size={16} />{backLabel || (ar ? 'رجوع للدروس' : 'Back to lessons')}</button>
       <header className="panel lesson-detail-head">
-        <small>{lesson.code}{module ? ` · ${tr(module.title, lang)}` : ''}</small>
+        <small>{lesson.code}{pillar ? ` · ${tr(pillar.title, lang)}` : ''}{module ? ` · ${tr(module.title, lang)}` : ''}</small>
         <h2>{tr(lesson.title, lang)}</h2>
         <div className="lesson-detail-meta">
           {lesson.suggested_week && <span><CalendarDays size={14} />{ar ? `الأسبوع المقترح ${lesson.suggested_week}` : `Suggested week ${lesson.suggested_week}`}</span>}
@@ -117,7 +121,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
             const r = x.resources;
             const thumb = r.youtube_video_id ? `https://i.ytimg.com/vi/${r.youtube_video_id}/mqdefault.jpg` : null;
             return (
-              <article className="panel lesson-video" key={r.id}>
+              <article className={'panel lesson-video' + (r.id === focusId ? ' is-focus' : '')} ref={r.id === focusId ? focusRef : undefined} key={r.id}>
                 {thumb && <a className="lesson-video-thumb" href={r.direct_url} target="_blank" rel="noreferrer noopener"><img src={thumb} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} /><PlayCircle size={30} /></a>}
                 <div className="lesson-video-body">
                   <div className="lesson-video-tags">
@@ -194,33 +198,58 @@ export function LearningCenter({ sb, lang, t, demo, PageHead, Empty }) {
 export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
-  const [expanded, setExpanded] = useState('');
-  const [open, setOpen] = useState(null);
-  const [query, setQuery] = useState('');
-  const [resources, setResources] = useState([]);
+  const [expanded, setExpanded] = useState(() => readPlace('roadmap.module', ''));
+  const [openId, setOpenId] = useState(() => readPlace('roadmap.lesson', ''));
+  const [focusId, setFocusId] = useState('');
+  const [query, setQuery] = useState(() => readPlace('roadmap.query', ''));
+  const [resources, setResources] = useState(null);
   const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
   const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
-  useEffect(() => { if (!sb || demo) return; sb.from('resources').select('id,title,author,resource_type,domain,direct_url').eq('verification_status', 'verified').order('title').then(({ data }) => setResources(data || [])); }, [sb, demo]);
+  useEffect(() => { if (!sb || demo) return; sb.from('resources').select('id,title,author,resource_type,domain,direct_url,lesson_resources(lesson_id)').eq('verification_status', 'verified').order('title').then(({ data }) => setResources(data || [])); }, [sb, demo]);
+  useEffect(() => { writePlace('roadmap.module', expanded); }, [expanded]);
+  useEffect(() => { writePlace('roadmap.lesson', openId); }, [openId]);
+  useEffect(() => { writePlace('roadmap.query', query); }, [query]);
+  const lessonById = useMemo(() => Object.fromEntries(lessons.map(l => [l.id, l])), [lessons]);
+  const open = lessonById[openId];
   const q = query.trim().toLowerCase();
+  const waiting = loading || (q && !demo && !!sb && resources === null);
+  useScrollMemory(open ? null : q ? 'roadmap/search' : 'roadmap', !waiting);
+  const search = v => { if (!q) forgetScroll('roadmap/search'); setQuery(v); };
+  // Also unfolds the lesson's module, so the map shows where the lesson lives.
+  const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
   const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
-  const resourceHits = q ? resources.filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
+  const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
+  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} /></div>;
+  if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
       <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? 'مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.' : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
-      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? 'ابحثي في الدروس والوحدات والمصادر' : 'Search lessons, modules and resources'} value={query} onChange={e => setQuery(e.target.value)} /></div>
+      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? 'ابحثي في الدروس والوحدات والمصادر' : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
       {q && (
         <div className="roadmap-results">
           <div className="learning-list">
             {lessonHits.map(l => { const m = modById[l.module_id]; return (
-              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => setOpen(l)}>
+              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => openLesson(l)}>
                 <span className="lesson-icon"><BookOpen /></span>
                 <div><small>{l.code}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
                 <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
               </button>); })}
           </div>
-          {resourceHits.length > 0 && <><h3 className="roadmap-results-head">{ar ? 'مصادر' : 'Resources'}</h3><div className="resource-grid">{resourceHits.map(r => <article className="panel resource-card" key={r.id}><h3>{tr(r.title, lang)}</h3><p>{r.author || r.domain}</p>{r.direct_url && <a href={r.direct_url} target="_blank" rel="noreferrer">{ar ? 'افتح المصدر' : 'Open resource'} ↗</a>}</article>)}</div></>}
-          {!lessonHits.length && !resourceHits.length && <Empty t={t} />}
+          {resourceHits.length > 0 && <><h3 className="roadmap-results-head">{ar ? 'مصادر' : 'Resources'}</h3><div className="resource-grid">{resourceHits.map(r => {
+            const places = (r.lesson_resources || []).map(x => lessonById[x.lesson_id]).filter(Boolean).sort((a, b) => (a.code > b.code ? 1 : -1));
+            return (
+              <article className="panel resource-card" key={r.id}>
+                <h3 dir="auto">{places.length ? <button type="button" className="resource-title-btn" onClick={() => openLesson(places[0], r.id)}>{tr(r.title, lang)}</button> : tr(r.title, lang)}</h3>
+                <p>{r.author || r.domain}</p>
+                {places.map(l => { const m = modById[l.module_id]; return (
+                  <button type="button" className="resource-place" key={l.id} onClick={() => openLesson(l, r.id)}>
+                    <Compass size={16} /><span><b>{ar ? 'افتحه في المسار' : 'Open in the path'}</b><small>{[tr(pilById[m?.pillar_id]?.title, lang), tr(m?.title, lang), tr(l.title, lang)].filter(Boolean).join(' › ')}</small></span>
+                  </button>); })}
+                {r.direct_url && <a href={r.direct_url} target="_blank" rel="noreferrer">{ar ? 'افتح المصدر' : 'Open resource'} ↗</a>}
+              </article>
+            );
+          })}</div></>}
+          {waiting ? <div className="loading">{t.loading}</div> : !lessonHits.length && !resourceHits.length && <Empty t={t} />}
         </div>
       )}
       {!q && loading && <div className="loading">{t.loading}</div>}
@@ -243,7 +272,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
                     {expanded === m.id && (
                       <div className="module-lessons">
                         {ls.map(l => (
-                          <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => setOpen(l)}>
+                          <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => openLesson(l)}>
                             <BookOpen size={17} />
                             <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
                           </button>

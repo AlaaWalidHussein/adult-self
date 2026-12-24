@@ -4,7 +4,7 @@
 .focus-mini .mini-head{display:flex;align-items:center;gap:4px;min-height:28px}
 .focus-mini .mini-drag{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted,#819087);cursor:grab;touch-action:none}
 .focus-mini .mini-drag:active{cursor:grabbing}
-.focus-mini .mini-label{flex:1;display:flex;align-items:center;gap:5px;color:var(--muted,#819087);font-weight:600;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab}
+.focus-mini .mini-label{flex:1;display:flex;align-items:center;gap:5px;color:var(--muted,#819087);font-weight:700;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab}
 .focus-mini .mini-head-actions{display:flex;gap:2px}
 .focus-mini .mini-head-actions button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted,#819087)}
 .focus-mini .mini-head-actions button:hover,.focus-mini .mini-drag:hover{background:color-mix(in srgb,var(--accent,#6f9a7b) 14%,transparent);color:var(--text,#263a31)}
@@ -15,7 +15,7 @@
 .focus-mini .mini-progress span{display:block;height:100%;background:var(--accent,#6f9a7b);transition:width .5s linear}
 [dir=rtl] .focus-mini .mini-progress{transform:scaleX(-1)}
 .focus-mini .mini-actions{display:flex;gap:6px}
-.focus-mini .mini-btn{flex:1;white-space:nowrap;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:1px solid var(--line,#e4eae2);border-radius:10px;background:transparent;color:var(--text,#263a31);font-size:12px;font-weight:600}
+.focus-mini .mini-btn{flex:1;white-space:nowrap;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:1px solid var(--line,#e4eae2);border-radius:10px;background:transparent;color:var(--text,#263a31);font-size:12px;font-weight:700}
 .focus-mini .mini-btn.primary{background:var(--accent,#6f9a7b);border-color:transparent;color:#fff}
 .focus-mini .mini-btn:disabled{opacity:.6;cursor:default}
 .focus-mini.is-paused .mini-time strong{opacity:.65}
