@@ -1,4 +1,4 @@
--- Adult Self 038: AI subscription, free trial, gifts, invite discount, donations ("ادعم Adult Self"),
+-- Adult Self 047: AI subscription, free trial, gifts, invite discount, donations ("ادعم Adult Self"),
 -- pay-it-forward waiting list, and the daily AI message cap.
 --
 -- Payments are in MANUAL mode for now: a user creates an order (status 'pending'), and a site admin
@@ -246,7 +246,7 @@ begin
     'waitlist', (select jsonb_build_object('joined_at', joined_at, 'fulfilled_at', fulfilled_at) from public.pif_waitlist where user_id = uid),
     'pif_waiting', (select count(*) from public.pif_waitlist where fulfilled_at is null),
     'orders', coalesce((select jsonb_agg(x order by x.created_at desc) from (
-               select id, kind, plan_code, amount_egp, discount_pct, status, created_at, paid_at
+               select id, kind, plan_code, amount_egp, discount_pct, status, created_at, paid_at, payer_note
                from public.billing_orders where user_id = uid order by created_at desc limit 10) x), '[]'::jsonb),
     'gift_codes', coalesce((select jsonb_agg(jsonb_build_object('code', code, 'plan_code', plan_code, 'redeemed', redeemed_at is not null) order by created_at desc)
                from public.gift_codes where bought_by = uid), '[]'::jsonb)
@@ -343,7 +343,7 @@ returns jsonb language plpgsql stable security definer set search_path = '' as $
 begin
   if not public._is_app_admin(auth.uid()) then raise exception 'not_allowed' using errcode = '42501'; end if;
   return coalesce((select jsonb_agg(x order by x.created_at desc) from (
-    select o.id, o.kind, o.plan_code, o.amount_egp, o.discount_pct, o.status, o.created_at, o.paid_at,
+    select o.id, o.kind, o.plan_code, o.amount_egp, o.discount_pct, o.status, o.created_at, o.paid_at, o.payer_note,
            p.display_name, p.user_code, u.email
     from public.billing_orders o join auth.users u on u.id = o.user_id
     left join public.user_profiles p on p.user_id = o.user_id
@@ -368,5 +368,38 @@ do $$ declare f text; begin
     execute 'grant execute on function public.' || f || ' to authenticated';
   end loop;
 end $$;
+
+
+-- ---------- manual transfer (InstaPay / Vodafone Cash), confirmed by the admin ----------
+alter table public.billing_orders add column if not exists payer_note text check (char_length(payer_note) <= 300);
+create table if not exists public.billing_settings (
+  id          boolean primary key default true check (id),
+  instapay    text check (char_length(instapay) <= 100),
+  vodafone_cash text check (char_length(vodafone_cash) <= 30),
+  note        text check (char_length(note) <= 500),
+  updated_at  timestamptz not null default now()
+);
+insert into public.billing_settings(id) values (true) on conflict do nothing;
+alter table public.billing_settings enable row level security;
+revoke all on public.billing_settings from public, anon, authenticated;
+grant select on public.billing_settings to authenticated;
+drop policy if exists billing_settings_read on public.billing_settings;
+create policy billing_settings_read on public.billing_settings for select to authenticated using (true);
+
+-- The payer writes how they paid (sender number / InstaPay name / reference) on a pending order.
+create or replace function public.billing_set_order_note(p_order uuid, p_note text)
+returns void language sql security definer set search_path = '' as $$
+  update public.billing_orders set payer_note = left(trim(p_note), 300)
+  where id = p_order and user_id = auth.uid() and status = 'pending'
+$$;
+create or replace function public.admin_billing_settings(p_instapay text, p_vodafone_cash text, p_note text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not public._is_app_admin(auth.uid()) then raise exception 'not_allowed' using errcode = '42501'; end if;
+  update public.billing_settings set instapay = nullif(trim(p_instapay), ''), vodafone_cash = nullif(trim(p_vodafone_cash), ''),
+    note = nullif(trim(p_note), ''), updated_at = now() where id;
+end $$;
+revoke all on function public.billing_set_order_note(uuid, text), public.admin_billing_settings(text, text, text) from public, anon;
+grant execute on function public.billing_set_order_note(uuid, text), public.admin_billing_settings(text, text, text) to authenticated;
 
 commit;
