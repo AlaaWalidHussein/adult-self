@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
 import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
+import { w } from '../wording.js';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
 
@@ -54,11 +55,13 @@ function minutesLabel(n, ar) {
   return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
 }
 
-export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack }) {
+export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone }) {
   const ar = lang === 'ar';
   const [items, setItems] = useState(null);
   const [hadith, setHadith] = useState([]);
   const focusRef = useRef(null);
+  const [saving, setSaving] = useState(false);
+  const toggleDone = async () => { setSaving(true); await onDone(!done); setSaving(false); };
   // Opened from a search card (focusId): go to that exact item inside the lesson.
   useScrollMemory('roadmap/' + lesson.id, items !== null, focusRef);
   useEffect(() => {
@@ -139,13 +142,20 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
           })}
         </section>
       ))}
+      {items !== null && !demo && (
+        <section className={'panel lesson-done' + (done ? ' is-done' : '')}>
+          {done
+            ? <><span className="lesson-done-mark"><CheckCircle2 size={18} />{ar ? 'خلّصت الدرس ده' : 'You finished this lesson'}</span><button type="button" className="ghost-btn" onClick={toggleDone} disabled={saving}>{ar ? 'تراجع' : 'Undo'}</button></>
+            : <><button type="button" className="primary-btn" onClick={toggleDone} disabled={saving || !signedIn}><Check size={16} />{ar ? 'خلّصت الدرس' : 'I finished this lesson'}</button><small>{signedIn ? (ar ? 'العلامة دي خاصة بيك، والتراجع عنها ممكن في أي وقت.' : 'A mark for you only. You can undo it any time.') : (ar ? 'سجّل الدخول عشان تحفظ الدروس اللي خلّصتها.' : 'Sign in to keep track of the lessons you finish.')}</small></>}
+        </section>
+      )}
       {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
-      {items && items.length > 0 && <p className="tasks-footnote">{ar ? 'الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.' : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
+      {items && items.length > 0 && <p className="tasks-footnote">{ar ? w('الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.','الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خد اللي يناسب طاقتك، والأساسي يكفي.') : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
     </div>
   );
 }
 
-export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
+export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgress, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
   const [expanded, setExpanded] = useState(() => readPlace('roadmap.module', ''));
@@ -153,6 +163,23 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const [focusId, setFocusId] = useState('');
   const [query, setQuery] = useState(() => readPlace('roadmap.query', ''));
   const [resources, setResources] = useState(null);
+  // Lessons the user marked as finished. A plain record: no points, streaks or comparison.
+  const [doneIds, setDoneIds] = useState(() => new Set());
+  const uid = session?.user?.id;
+  useEffect(() => {
+    setDoneIds(new Set());
+    if (!sb || demo || !uid) return undefined;
+    let live = true;
+    sb.from('user_lesson_progress').select('lesson_id').eq('user_id', uid).eq('status', 'completed')
+      .then(({ data }) => { if (live) setDoneIds(new Set((data || []).map(x => x.lesson_id))); });
+    return () => { live = false; };
+  }, [sb, demo, uid]);
+  const markDone = async (lessonId, done) => {
+    const { error } = await sb.rpc('set_my_lesson_done', { p_lesson_id: lessonId, p_done: done });
+    if (error) { notify?.(ar ? 'لم يتم الحفظ. حاول مرة ثانية.' : 'Not saved. Please try again.'); return; }
+    setDoneIds(prev => { const next = new Set(prev); if (done) next.add(lessonId); else next.delete(lessonId); return next; });
+    onProgress?.();
+  };
   const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
   const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
   // The API returns at most 1000 rows per request, so read page by page or search would silently miss the rest.
@@ -187,12 +214,12 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
   const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
   const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} /></div>;
+  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} signedIn={!!uid} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
   if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
-      <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? 'مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.' : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
-      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? 'ابحثي في الدروس والوحدات والمصادر' : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
+      <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? w('مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.','مسار مرن من محاور ووحدات ودروس تساعدك تربط الفهم بالتطبيق.') : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
+      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? w('ابحثي في الدروس والوحدات والمصادر','ابحث في الدروس والوحدات والمصادر') : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
       {q && (
         <div className="roadmap-results">
           <div className="learning-list">
@@ -241,7 +268,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
                       <div className="module-lessons">
                         {ls.map(l => (
                           <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => openLesson(l)}>
-                            <BookOpen size={17} />
+                            {doneIds.has(l.id) ? <CheckCircle2 size={17} className="lesson-line-done" role="img" aria-label={ar ? 'خلّصته' : 'Finished'} /> : <BookOpen size={17} />}
                             <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
                           </button>
                         ))}

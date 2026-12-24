@@ -72,3 +72,7 @@
 .app-shell .roadmap-hero.panel :is(b,p,bdi){color:#fff!important}
 .app-shell .roadmap-hero.panel b{font-size:19px;line-height:1.6}
 .app-shell .roadmap-hero.panel .stat-icon{background:rgba(255,255,255,.18);color:#fff}
+.lesson-done{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px}
+.lesson-done small{color:var(--muted,#6f8279)}
+.lesson-done-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lesson-done-mark svg,.lesson-line-done{color:var(--accent,#5f8f7f)}
