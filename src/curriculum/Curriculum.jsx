@@ -18,6 +18,7 @@ const IMPORTANCE = {
   supplementary: ['للتوسع', 'To go further'],
   enrichment: ['إثراء اختياري', 'Optional enrichment'],
 };
+const ALWAYS_FREE_PILLAR = 'P02'; // صحبة القرآن والسنة
 const IMPORTANCE_ORDER = ['core', 'supplementary', 'enrichment'];
 
 const DEMO = {
@@ -86,6 +87,8 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
     return IMPORTANCE_ORDER.filter(k => g[k]).map(k => [k, g[k]]).concat(Object.keys(g).filter(k => !IMPORTANCE_ORDER.includes(k)).map(k => [k, g[k]]));
   }, [items]);
 
+  // Core lessons and the whole Quran & Sunnah pillar stay free for good, so they never carry the launch label.
+  const launchFree = !!pillar && pillar.code !== ALWAYS_FREE_PILLAR;
   const Back = ar ? ArrowRight : ArrowLeft;
   return (
     <div className="lesson-detail">
@@ -119,7 +122,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
       {items && !items.length && <div className="empty-inline">{ar ? 'مفيش مواد منشورة للدرس ده لسه.' : 'No published materials for this lesson yet.'}</div>}
       {groups.map(([k, list]) => (
         <section className="lesson-video-group" key={k}>
-          <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}</h3>
+          <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}{launchFree && k !== 'core' && <span className="launch-free">{ar ? 'متاح مجانًا خلال فترة الانطلاق' : 'Free during the launch period'}</span>}</h3>
           {list.map(x => {
             const r = x.resources;
             const thumb = r.youtube_video_id ? `https://i.ytimg.com/vi/${r.youtube_video_id}/mqdefault.jpg` : null;
