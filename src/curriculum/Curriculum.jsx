@@ -127,7 +127,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, onBack }) {
                   </div>
                   <h4 dir="auto">{tr(r.title, lang)}</h4>
                   {r.author && <small dir="auto" className="lesson-video-author">{r.author}</small>}
-                  {tr(x.lesson_notes, lang) && <p dir="auto">{tr(x.lesson_notes, lang)}</p>}
+                  {tr(x.lesson_notes, lang) && <p dir="auto" style={{ whiteSpace: 'pre-line' }}>{tr(x.lesson_notes, lang)}</p>}
                   {r.direct_url && <a className="secondary-btn lesson-video-link" href={r.direct_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{r.youtube_video_id ? (ar ? 'شاهد على يوتيوب' : 'Watch on YouTube') : (ar ? 'افتح الرابط' : 'Open link')}</a>}
                 </div>
               </article>
