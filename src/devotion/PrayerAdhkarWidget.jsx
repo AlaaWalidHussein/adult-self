@@ -395,13 +395,13 @@ function useReminders({ settings, times, day, tz, l, notify }) {
     for (const ev of events) {
       const delay = ev.at.getTime() - nowMs;
       if (delay < -60000 || delay > 24 * 3600000) continue; // skip past events (1 min grace) and far future
-      timers.current.push(setTimeout(() => fire(day, ev, notify), Math.max(0, delay)));
+      timers.current.push(setTimeout(() => fire(day, ev, notify, ar), Math.max(0, delay)));
     }
     return () => { timers.current.forEach(clearTimeout); timers.current = []; };
   }, [settings, times, day, tz, l, notify, ar]);
 }
 
-function fire(day, ev, notify) {
+function fire(day, ev, notify, ar) {
   const sent = readJson(LS_NOTIFIED, {});
   const id = `${day}:${ev.key}`;
   if (sent[id]) return;
@@ -409,7 +409,7 @@ function fire(day, ev, notify) {
   keep[id] = 1; writeJson(LS_NOTIFIED, keep);
   try {
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      new Notification('يانع', { body: ev.text, tag: 'adult-self-' + id, icon: '/favicon.svg' });
+      new Notification(ar ? 'يانع' : 'Yanea', { body: ev.text, tag: 'adult-self-' + id, icon: '/favicon.svg' });
       return;
     }
   } catch { /* some mobile browsers only allow notifications from a service worker */ }
