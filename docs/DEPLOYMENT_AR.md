@@ -40,7 +40,7 @@ Supabase Dashboard > مشروع `adult-self-platform` > **Authentication > URL C
 3. اعملي **App password**: https://myaccount.google.com/apppasswords (اكتبي اسم زي `Supabase`). هيديكي ١٦ حرف. **متبعتيهوش في الشات** ومتحفظيهوش في أي ملف.
 4. في Supabase: **Authentication > Emails > SMTP Settings** > Enable custom SMTP:
    - Sender email: إيميل Gmail الجديد نفسه
-   - Sender name: `Adult Self`
+   - Sender name: `يانع`
    - Host: `smtp.gmail.com`
    - Port: `465`
    - Username: إيميل Gmail الجديد
