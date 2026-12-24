@@ -87,3 +87,4 @@
 .path-chip{flex:0 0 auto;margin-inline-start:auto;font-size:12px;line-height:1.6;padding:2px 11px;border-radius:999px;color:var(--ink,#1d3431);background:color-mix(in srgb,var(--accent,#5f8f7f) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#5f8f7f) 38%,transparent)}
 .module-toggle .path-chip{display:inline-block;margin-inline-start:8px}
 .lesson-next{display:inline-flex;align-items:center;gap:8px;width:auto;white-space:normal;text-align:start}
+.roadmap-as-user{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0 0 18px}

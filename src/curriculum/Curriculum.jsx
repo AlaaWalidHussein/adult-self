@@ -159,7 +159,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
   );
 }
 
-export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgress, PageHead, Empty }) {
+export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify, onProgress, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
   const [expanded, setExpanded] = useState(() => readPlace('roadmap.module', ''));
@@ -173,6 +173,9 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
   // Lessons open in order only for a signed-in user whose progress loaded: a visitor cannot mark
   // a lesson as finished, so a lock would be a dead end for them.
   const [ordered, setOrdered] = useState(false);
+  // Site admins see every lesson open, and can switch to what a normal user sees.
+  const [asUser, setAsUser] = useState(false);
+  const locking = ordered && (!isAdmin || asUser);
   const [opened, setOpened] = useState(() => new Set());
   const [planCodes, setPlanCodes] = useState([]);
   useEffect(() => {
@@ -220,10 +223,10 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
   const open = lessonById[openId];
   // However a lesson was reached (button, search, plan, link), it stays open afterwards.
   useEffect(() => {
-    if (!uid || !open || opened.has(open.id)) return;
+    if (!uid || !open || opened.has(open.id) || (isAdmin && !asUser)) return;
     const next = new Set(opened).add(open.id);
     writeOpened(uid, next); setOpened(next);
-  }, [uid, open, opened]);
+  }, [uid, open, opened, isAdmin, asUser]);
   const free = useMemo(() => new Set([...opened, ...lessons.filter(l => planCodes.includes(l.code)).map(l => l.id)]), [opened, planCodes, lessons]);
   // Suggested start: the first module on the map that still has an unfinished lesson.
   const startModule = useMemo(() => pillars.flatMap(p => modules.filter(m => m.pillar_id === p.id)).find(m => lessons.some(l => l.module_id === m.id && !doneIds.has(l.id)))?.id, [pillars, modules, lessons, doneIds]);
@@ -247,6 +250,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
     <div className="content">
       <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? w('مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.','مسار مرن من محاور ووحدات ودروس تساعدك تربط الفهم بالتطبيق.') : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
       <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? w('ابحثي في الدروس والوحدات والمصادر','ابحث في الدروس والوحدات والمصادر') : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
+      {isAdmin && !q && <button type="button" className="ghost-btn roadmap-as-user" aria-pressed={asUser} onClick={() => setAsUser(v => !v)}><Lock size={15} />{asUser ? (ar ? w('ارجعي لعرض المشرفة: كل الدروس مفتوحة', 'ارجع لعرض المشرف: كل الدروس مفتوحة') : 'Back to admin view: all lessons open') : (ar ? w('شوفي ترتيب القفل زي المستخدمين', 'شوف ترتيب القفل زي المستخدمين') : 'See the lesson order as users do')}</button>}
       {q && (
         <div className="roadmap-results">
           <div className="learning-list">
@@ -285,7 +289,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
                 const sequential = isSequential(m, p);
-                const locked = ordered && sequential ? lockedLessons(ls, doneIds, free) : new Set();
+                const locked = locking && sequential ? lockedLessons(ls, doneIds, free) : new Set();
                 const here = sequential && (ordered || !uid) ? ls.find(l => !doneIds.has(l.id) && !locked.has(l.id)) : null;
                 return (
                   <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
