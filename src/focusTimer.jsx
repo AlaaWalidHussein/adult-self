@@ -149,7 +149,7 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
    const next=new Set(timeUpIds);next.add(row.id);setTimeUpIds(next);writeJSON(CACHE_KEY+'-timeup',[...next].slice(-20));
    const msg=row.session_type==='focus'?(ar?w('خلص وقت جلسة التركيز. أحسنتِ إنك رجعتي لنفسك.','خلص وقت جلسة التركيز. أحسنت إنك رجعت لنفسك.'):'Your focus time is up. Well done for showing up.'):(ar?'خلص وقت الاستراحة.':'Your break is over.');
    notifyRef.current?.(msg);
-   try{if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState!=='visible')new Notification('Adult Self',{body:msg,tag:'focus-'+row.id})}catch{}
+   try{if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState!=='visible')new Notification('يانع',{body:msg,tag:'focus-'+row.id})}catch{}
   }
  },[row,timeUp,busy,pause,timeUpIds,ar]);
 

@@ -409,7 +409,7 @@ function fire(day, ev, notify) {
   keep[id] = 1; writeJson(LS_NOTIFIED, keep);
   try {
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      new Notification('Adult Self', { body: ev.text, tag: 'adult-self-' + id, icon: '/favicon.svg' });
+      new Notification('يانع', { body: ev.text, tag: 'adult-self-' + id, icon: '/favicon.svg' });
       return;
     }
   } catch { /* some mobile browsers only allow notifications from a service worker */ }

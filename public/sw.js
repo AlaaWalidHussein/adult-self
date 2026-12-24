@@ -1,6 +1,6 @@
-// Adult Self service worker: app shell offline + cached static assets.
+// يانع service worker: app shell offline + cached static assets.
 // Never caches Supabase or any other cross-origin request (user data stays live).
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `adult-self-shell-${VERSION}`;
 const ASSETS = `adult-self-assets-${VERSION}`;
 self.addEventListener('install', e => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(SHELL).then(c => c.put('/', copy)); return res; }).catch(() => caches.match('/')));
     return;
   }
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname === '/favicon.svg') {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(ASSETS).then(c => c.put(req, copy)); } return res; })));
   }
 });

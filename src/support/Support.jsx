@@ -1,4 +1,4 @@
-// "ادعم Adult Self": voluntary support of any amount, by InstaPay or Vodafone Cash, confirmed by the
+// "ادعم يانع": voluntary support of any amount, by InstaPay or Vodafone Cash, confirmed by the
 // site admin. Gives the "داعم" badge. Never unlocks paid features (migration 053_support_donations).
 import React, { useCallback, useEffect, useState } from 'react';
 import { HandHeart, Heart, Check, X, RefreshCw } from 'lucide-react';
@@ -36,7 +36,7 @@ export default function SupportPage({ sb, session, lang, notify, onAuth }) {
   const open = !!(settings?.instapay || settings?.vodafone_cash);
   const give = async () => { setBusy(true); const { error } = await sb.rpc('support_create_order', { p_amount: Math.round(Number(amount)) }); setBusy(false); if (error) notify(errText(error, ar)); else { setAmount(''); load(); } };
   return <div className="content sup">
-    <div className="page-head"><div><div className="section-kicker">{ar ? 'اختياري تمامًا' : 'COMPLETELY OPTIONAL'}</div><h1>{ar ? 'ادعم Adult Self' : 'Support Adult Self'}</h1>
+    <div className="page-head"><div><div className="section-kicker">{ar ? 'اختياري تمامًا' : 'COMPLETELY OPTIONAL'}</div><h1>{ar ? 'ادعم يانع' : 'Support يانع'}</h1>
       <p>{ar ? 'الموقع مجاني للكل. لو حابب تساعده يكمّل ويكبر، تقدر تدعمه بأي مبلغ، وهتاخد شارة «داعم». الدعم مش بيفتح مزايا إضافية، وكل حاجة هتفضل متاحة ليك زي ما هي.' : 'The site is free for everyone. If you would like to help it continue and grow, you can support it with any amount and get a "Supporter" badge. Support does not unlock extra features; everything stays available to you as it is.'}</p></div></div>
     {!session ? <div className="panel"><button className="primary-btn" onClick={() => onAuth?.('signin')}>{ar ? 'سجّل الدخول علشان تدعم' : 'Sign in to support'}</button></div>
       : !s ? <div className="loading"><span className="spinner" /></div> : <>
