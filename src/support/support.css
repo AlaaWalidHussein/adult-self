@@ -1,0 +1,13 @@
+.sup .panel { margin-bottom: 16px; }
+.sup h3 { display: flex; align-items: center; gap: 8px; }
+.sup-muted { opacity: .75; font-size: .92em; }
+.sup-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.sup-row input { flex: 1; min-width: 160px; }
+.sup-pay ul { margin: 6px 0; padding-inline-start: 18px; }
+.sup-pay label, .sup-grid label { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.sup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.sup-badge-row { display: flex; align-items: center; gap: 10px; }
+.sup-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft, rgba(120, 160, 120, .18)); font-size: .88em; white-space: nowrap; }
+.sup-list { margin: 6px 0; padding-inline-start: 18px; line-height: 1.9; }
+.sup-table { display: grid; gap: 10px; margin-top: 12px; }
+.sup-order { display: grid; gap: 4px; margin-bottom: 0 !important; }
