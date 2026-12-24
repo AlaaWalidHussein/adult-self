@@ -79,3 +79,11 @@
 /* "Free during the launch period" next to supplementary and enrichment groups */
 .lesson-video-group h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .launch-free{font-size:12px;line-height:1.6;padding:2px 11px;border-radius:999px;color:var(--ink,#1d3431);background:color-mix(in srgb,var(--accent,#5f8f7f) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#5f8f7f) 38%,transparent)}
+/* Gentle lesson order: locked lesson rows and the "start here" chips */
+.lesson-line-locked{color:var(--muted,#6f8279)}
+.lesson-line-locked>svg{flex:0 0 auto}
+.lesson-line-locked>div{flex:1;min-width:0}
+.lesson-line-locked .ghost-btn{flex:0 0 auto;width:auto;margin-inline-start:auto}
+.path-chip{flex:0 0 auto;margin-inline-start:auto;font-size:12px;line-height:1.6;padding:2px 11px;border-radius:999px;color:var(--ink,#1d3431);background:color-mix(in srgb,var(--accent,#5f8f7f) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#5f8f7f) 38%,transparent)}
+.module-toggle .path-chip{display:inline-block;margin-inline-start:8px}
+.lesson-next{display:inline-flex;align-items:center;gap:8px;width:auto;white-space:normal;text-align:start}
