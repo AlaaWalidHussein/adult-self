@@ -1,5 +1,5 @@
 // "ادعم Adult Self": voluntary support of any amount, by InstaPay or Vodafone Cash, confirmed by the
-// site admin. Gives the "داعم" badge. Never unlocks paid features (migration 047_support_donations).
+// site admin. Gives the "داعم" badge. Never unlocks paid features (migration 053_support_donations).
 import React, { useCallback, useEffect, useState } from 'react';
 import { HandHeart, Heart, Check, X, RefreshCw } from 'lucide-react';
 import './support.css';

@@ -3,6 +3,7 @@ import { Bell, BookOpen, Check, ChevronDown, ExternalLink, LocateFixed, MapPin, 
 import { ADHKAR } from './adhkarData.js';
 import { CITIES, METHODS, PRAYERS, addDays, browserTz, computePrayerTimes, currentAndNext, formatTime, instantInTz, mergeSettings, ymdInTz } from './prayerTimes.js';
 import './devotion.css';
+import { isFemale } from '../wording.js';
 
 const LS_SETTINGS = 'adult-self-devotion-settings';
 const LS_CHECKS = 'adult-self-devotion-checks';
@@ -50,6 +51,12 @@ const L = {
   },
 };
 
+L.ar_general = {
+  ...L.ar, mark: 'سجّل', open: 'افتح الأذكار', tap: 'اضغط للعدّ',
+  note: 'النقاط تشجيع اختياري فقط، ولا تقيس إيمانك ولا قيمتك. لو فاتك شيء فلا بأس، ابدأ من جديد.',
+  locError: 'تعذّر تحديد الموقع. اختر مدينة يدويًا.',
+};
+
 function gradeLabel(g, l) {
   const v = g.replace(/^Al-Albani:\s*/, '');
   return l.alAlbani[v] || g;
@@ -57,7 +64,7 @@ function gradeLabel(g, l) {
 
 export default function PrayerAdhkarWidget({ sb, session, lang, demo, notify }) {
   const ar = lang === 'ar';
-  const l = ar ? L.ar : L.en;
+  const l = ar ? (isFemale() ? L.ar : L.ar_general) : L.en;
   const signedIn = !!(sb && session && !demo);
   const [settings, setSettings] = useState(() => mergeSettings(readJson(LS_SETTINGS, null)));
   const [checks, setChecks] = useState({}); // { [item_key]: true } for the current local day
@@ -370,7 +377,7 @@ function AdhkarModal({ l, ar, when, day, done, onClose, onFinish }) {
 // Uses browser notifications when allowed, otherwise an in-app toast. Each reminder fires once per day.
 function useReminders({ settings, times, day, tz, l, notify }) {
   const timers = useRef([]);
-  const ar = l === L.ar;
+  const ar = l !== L.en;
   useEffect(() => {
     timers.current.forEach(clearTimeout); timers.current = [];
     const r = settings.reminders;

@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
 import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
+import { w } from '../wording.js';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
 
@@ -17,6 +18,7 @@ const IMPORTANCE = {
   supplementary: ['للتوسع', 'To go further'],
   enrichment: ['إثراء اختياري', 'Optional enrichment'],
 };
+const ALWAYS_FREE_PILLAR = 'P02'; // صحبة القرآن والسنة
 const IMPORTANCE_ORDER = ['core', 'supplementary', 'enrichment'];
 
 const DEMO = {
@@ -54,11 +56,13 @@ function minutesLabel(n, ar) {
   return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
 }
 
-export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack }) {
+export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone }) {
   const ar = lang === 'ar';
   const [items, setItems] = useState(null);
   const [hadith, setHadith] = useState([]);
   const focusRef = useRef(null);
+  const [saving, setSaving] = useState(false);
+  const toggleDone = async () => { setSaving(true); await onDone(!done); setSaving(false); };
   // Opened from a search card (focusId): go to that exact item inside the lesson.
   useScrollMemory('roadmap/' + lesson.id, items !== null, focusRef);
   useEffect(() => {
@@ -83,6 +87,8 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
     return IMPORTANCE_ORDER.filter(k => g[k]).map(k => [k, g[k]]).concat(Object.keys(g).filter(k => !IMPORTANCE_ORDER.includes(k)).map(k => [k, g[k]]));
   }, [items]);
 
+  // Core lessons and the whole Quran & Sunnah pillar stay free for good, so they never carry the launch label.
+  const launchFree = !!pillar && pillar.code !== ALWAYS_FREE_PILLAR;
   const Back = ar ? ArrowRight : ArrowLeft;
   return (
     <div className="lesson-detail">
@@ -116,7 +122,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
       {items && !items.length && <div className="empty-inline">{ar ? 'مفيش مواد منشورة للدرس ده لسه.' : 'No published materials for this lesson yet.'}</div>}
       {groups.map(([k, list]) => (
         <section className="lesson-video-group" key={k}>
-          <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}</h3>
+          <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}{launchFree && k !== 'core' && <span className="launch-free">{ar ? 'متاح مجانًا خلال فترة الانطلاق' : 'Free during the launch period'}</span>}</h3>
           {list.map(x => {
             const r = x.resources;
             const thumb = r.youtube_video_id ? `https://i.ytimg.com/vi/${r.youtube_video_id}/mqdefault.jpg` : null;
@@ -139,63 +145,20 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
           })}
         </section>
       ))}
-      {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
-      {items && items.length > 0 && <p className="tasks-footnote">{ar ? 'الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.' : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
-    </div>
-  );
-}
-
-function PillarChips({ pillars, value, onChange, lang, t }) {
-  if (pillars.length < 2) return null;
-  return (
-    <div className="task-filters curriculum-pillars">
-      <button className={!value ? 'active' : ''} onClick={() => onChange('')}>{t.all}</button>
-      {pillars.map(p => <button key={p.id} className={value === p.id ? 'active' : ''} onClick={() => onChange(p.id)} title={tr(p.title, lang)}>{p.code}</button>)}
-    </div>
-  );
-}
-
-export function LearningCenter({ sb, lang, t, demo, PageHead, Empty }) {
-  const ar = lang === 'ar';
-  const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
-  const [query, setQuery] = useState('');
-  const [pillar, setPillar] = useState('');
-  const [open, setOpen] = useState(null);
-  const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
-  const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
-  const ordered = useMemo(() => [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)), [lessons]);
-  const list = ordered.filter(l => {
-    const m = modById[l.module_id];
-    if (pillar && m?.pillar_id !== pillar) return false;
-    return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang)).toLowerCase().includes(query.toLowerCase());
-  });
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
-  return (
-    <div className="content">
-      <PageHead kicker={ar ? 'تعلم بالفهم والتطبيق' : 'LEARN THROUGH UNDERSTANDING'} title={ar ? 'مركز التعلّم' : 'Learning Center'} desc={ar ? 'ابدئي من الدرس المناسب، وارجعي للمحتوى وقت ما تحتاجي.' : 'Start with the lesson that fits, and revisit content whenever you need.'} />
-      <div className="search-field"><Search size={17} /><input placeholder={t.search} value={query} onChange={e => setQuery(e.target.value)} /></div>
-      <PillarChips pillars={pillars} value={pillar} onChange={setPillar} lang={lang} t={t} />
-      {loading ? <div className="loading">{t.loading}</div> : (
-        <div className="learning-list">
-          {list.map(l => {
-            const m = modById[l.module_id];
-            return (
-              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => setOpen(l)}>
-                <span className="lesson-icon"><BookOpen /></span>
-                <div><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
-                <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
-              </button>
-            );
-          })}
-          {!list.length && <Empty t={t} />}
-        </div>
+      {items !== null && !demo && (
+        <section className={'panel lesson-done' + (done ? ' is-done' : '')}>
+          {done
+            ? <><span className="lesson-done-mark"><CheckCircle2 size={18} />{ar ? 'خلّصت الدرس ده' : 'You finished this lesson'}</span><button type="button" className="ghost-btn" onClick={toggleDone} disabled={saving}>{ar ? 'تراجع' : 'Undo'}</button></>
+            : <><button type="button" className="primary-btn" onClick={toggleDone} disabled={saving || !signedIn}><Check size={16} />{ar ? 'خلّصت الدرس' : 'I finished this lesson'}</button><small>{signedIn ? (ar ? 'العلامة دي خاصة بيك، والتراجع عنها ممكن في أي وقت.' : 'A mark for you only. You can undo it any time.') : (ar ? 'سجّل الدخول عشان تحفظ الدروس اللي خلّصتها.' : 'Sign in to keep track of the lessons you finish.')}</small></>}
+        </section>
       )}
-      <div className="gentle-note">{ar ? 'إكمال الدرس يعتمد على فهم المتطلبات وتقديم دليل على الاستيعاب، مش على الوقت اللي قضيتيه.' : 'Lesson completion is based on understanding and evidence, not time spent.'}</div>
+      {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
+      {items && items.length > 0 && <p className="tasks-footnote">{ar ? w('الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.','الملخصات من كتابة المنصة، والفيديوهات ملك أصحابها وتُعرض بروابطها فقط. خد اللي يناسب طاقتك، والأساسي يكفي.') : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
     </div>
   );
 }
 
-export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
+export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgress, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
   const [expanded, setExpanded] = useState(() => readPlace('roadmap.module', ''));
@@ -203,9 +166,40 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const [focusId, setFocusId] = useState('');
   const [query, setQuery] = useState(() => readPlace('roadmap.query', ''));
   const [resources, setResources] = useState(null);
+  // Lessons the user marked as finished. A plain record: no points, streaks or comparison.
+  const [doneIds, setDoneIds] = useState(() => new Set());
+  const uid = session?.user?.id;
+  useEffect(() => {
+    setDoneIds(new Set());
+    if (!sb || demo || !uid) return undefined;
+    let live = true;
+    sb.from('user_lesson_progress').select('lesson_id').eq('user_id', uid).eq('status', 'completed')
+      .then(({ data }) => { if (live) setDoneIds(new Set((data || []).map(x => x.lesson_id))); });
+    return () => { live = false; };
+  }, [sb, demo, uid]);
+  const markDone = async (lessonId, done) => {
+    const { error } = await sb.rpc('set_my_lesson_done', { p_lesson_id: lessonId, p_done: done });
+    if (error) { notify?.(ar ? 'لم يتم الحفظ. حاول مرة ثانية.' : 'Not saved. Please try again.'); return; }
+    setDoneIds(prev => { const next = new Set(prev); if (done) next.add(lessonId); else next.delete(lessonId); return next; });
+    onProgress?.();
+  };
   const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
   const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
-  useEffect(() => { if (!sb || demo) return; sb.from('resources').select('id,title,author,resource_type,domain,direct_url,lesson_resources(lesson_id)').eq('verification_status', 'verified').order('title').then(({ data }) => setResources(data || [])); }, [sb, demo]);
+  // The API returns at most 1000 rows per request, so read page by page or search would silently miss the rest.
+  useEffect(() => {
+    if (!sb || demo) return undefined;
+    let live = true;
+    (async () => {
+      const all = [];
+      for (let from = 0; live; from += 1000) {
+        const { data } = await sb.from('resources').select('id,title,author,resource_type,domain,direct_url,lesson_resources(lesson_id)').eq('verification_status', 'verified').order('title').order('id').range(from, from + 999);
+        all.push(...(data || []));
+        if (!data || data.length < 1000) break;
+      }
+      if (live) setResources(all);
+    })();
+    return () => { live = false; };
+  }, [sb, demo]);
   useEffect(() => { writePlace('roadmap.module', expanded); }, [expanded]);
   useEffect(() => { writePlace('roadmap.lesson', openId); }, [openId]);
   useEffect(() => { writePlace('roadmap.query', query); }, [query]);
@@ -213,18 +207,22 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const open = lessonById[openId];
   const q = query.trim().toLowerCase();
   const waiting = loading || (q && !demo && !!sb && resources === null);
-  useScrollMemory(open ? null : q ? 'roadmap/search' : 'roadmap', !waiting);
+  // Set when another page sends the user to a specific module.
+  const [focusModule] = useState(() => readPlace('roadmap.focusModule', ''));
+  const moduleRef = useRef(null);
+  useEffect(() => { writePlace('roadmap.focusModule', ''); }, []);
+  useScrollMemory(open ? null : q ? 'roadmap/search' : 'roadmap', !waiting, moduleRef);
   const search = v => { if (!q) forgetScroll('roadmap/search'); setQuery(v); };
   // Also unfolds the lesson's module, so the map shows where the lesson lives.
   const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
   const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
   const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} /></div>;
+  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} signedIn={!!uid} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
   if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
-      <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? 'مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.' : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
-      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? 'ابحثي في الدروس والوحدات والمصادر' : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
+      <PageHead kicker={ar ? 'خريطة رحلتك' : 'YOUR LEARNING MAP'} title={ar ? 'مساري التعليمي' : 'My Roadmap'} desc={ar ? w('مسار مرن من محاور ووحدات ودروس تساعدك تربطي الفهم بالتطبيق.','مسار مرن من محاور ووحدات ودروس تساعدك تربط الفهم بالتطبيق.') : 'A flexible path of pillars, modules and lessons that connect understanding with practice.'} />
+      <div className="search-field roadmap-search"><Search size={17} /><input type="search" placeholder={ar ? w('ابحثي في الدروس والوحدات والمصادر','ابحث في الدروس والوحدات والمصادر') : 'Search lessons, modules and resources'} value={query} onChange={e => search(e.target.value)} /></div>
       {q && (
         <div className="roadmap-results">
           <div className="learning-list">
@@ -263,7 +261,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
                 return (
-                  <article className="panel roadmap-module" key={m.id}>
+                  <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
                     <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
                       <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
                       <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}</p></div>
@@ -273,7 +271,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
                       <div className="module-lessons">
                         {ls.map(l => (
                           <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => openLesson(l)}>
-                            <BookOpen size={17} />
+                            {doneIds.has(l.id) ? <CheckCircle2 size={17} className="lesson-line-done" role="img" aria-label={ar ? 'خلّصته' : 'Finished'} /> : <BookOpen size={17} />}
                             <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
                           </button>
                         ))}

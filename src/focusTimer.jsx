@@ -3,6 +3,7 @@
 // Remaining time is always derived from timestamps, never from counting ticks,
 // so it stays correct when the tab is in the background, the device sleeps,
 // or the page is reloaded.
+import{w}from'./wording.js';
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState}from'react';
 import'./focusTimer.css';
 import{Check,Maximize2,Minimize2,Pause,Play,Timer,X,GripVertical}from'lucide-react';
@@ -146,7 +147,7 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
   if(row.status==='active'&&!busy&&!handled.current.has(row.id+':pause')){handled.current.add(row.id+':pause');pause()}
   if(!timeUpIds.has(row.id)){
    const next=new Set(timeUpIds);next.add(row.id);setTimeUpIds(next);writeJSON(CACHE_KEY+'-timeup',[...next].slice(-20));
-   const msg=row.session_type==='focus'?(ar?'خلص وقت جلسة التركيز. أحسنتِ إنك رجعتي لنفسك.':'Your focus time is up. Well done for showing up.'):(ar?'خلص وقت الاستراحة.':'Your break is over.');
+   const msg=row.session_type==='focus'?(ar?w('خلص وقت جلسة التركيز. أحسنتِ إنك رجعتي لنفسك.','خلص وقت جلسة التركيز. أحسنت إنك رجعت لنفسك.'):'Your focus time is up. Well done for showing up.'):(ar?'خلص وقت الاستراحة.':'Your break is over.');
    notifyRef.current?.(msg);
    try{if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState!=='visible')new Notification('Adult Self',{body:msg,tag:'focus-'+row.id})}catch{}
   }
@@ -194,7 +195,9 @@ export function FocusMiniWindow({timer,lang,onOpenFocus}){
   const p=ui.pos?{x:ui.pos.rx*vw-w/2,y:ui.pos.ry*vh-h/2}:{x:ar?MARGIN+16:vw-w-MARGIN-16,y:vh-h-84};
   setPos(clampPos(p,w,h));
  },[ui.pos,ar]);
- useEffect(()=>{if(!hidden)place()},[place,hidden,minimized]);
+ // The timer row arrives after the first render on a fresh load, so placing also waits for it.
+ const hasRow=!!timer.row;
+ useEffect(()=>{if(!hidden&&hasRow)place()},[place,hidden,minimized,hasRow]);
  useEffect(()=>{const f=()=>place();window.addEventListener('resize',f);window.addEventListener('orientationchange',f);return()=>{window.removeEventListener('resize',f);window.removeEventListener('orientationchange',f)}},[place]);
 
  const onPointerDown=e=>{
@@ -233,7 +236,7 @@ export function FocusMiniWindow({timer,lang,onOpenFocus}){
  const cls='focus-mini'+(minimized?' minimized':'')+(paused?' is-paused':'')+(timeUp?' is-up':'');
  const common={ref,style,className:cls,dir:ar?'rtl':'ltr',onPointerDown,onPointerMove,onPointerUp:endDrag,onPointerCancel:endDrag,role:'region','aria-label':(ar?'مؤقت التركيز: ':'Focus timer: ')+label};
 
- if(minimized)return <div {...common} title={ar?'اضغطي للتكبير، واسحبي للتحريك':'Tap to expand, drag to move'}>
+ if(minimized)return <div {...common} title={ar?w('اضغطي للتكبير، واسحبي للتحريك','اضغط للتكبير، واسحب للتحريك'):'Tap to expand, drag to move'}>
   <button type="button" className="mini-drag mini-bubble" onKeyDown={onKey} onClick={e=>{if(e.detail===0)save({minimized:false})}} aria-label={(ar?'تكبير المؤقت، المتبقي ':'Expand timer, remaining ')+fmt(remaining)}>
    <span className="mini-bubble-ring" style={{'--mini-progress':pct+'%'}}/><b>{fmt(remaining)}</b>{paused&&!timeUp&&<Pause size={11}/>}
   </button>
@@ -241,7 +244,7 @@ export function FocusMiniWindow({timer,lang,onOpenFocus}){
 
  return <div {...common}>
   <div className="mini-head">
-   <button type="button" className="mini-drag" onKeyDown={onKey} aria-label={ar?'اسحبي لتحريك النافذة (أو استخدمي الأسهم)':'Drag to move (or use arrow keys)'} title={ar?'اسحبي للتحريك':'Drag to move'}><GripVertical size={15}/></button>
+   <button type="button" className="mini-drag" onKeyDown={onKey} aria-label={ar?w('اسحبي لتحريك النافذة (أو استخدمي الأسهم)','اسحب لتحريك النافذة (أو استخدم الأسهم)'):'Drag to move (or use arrow keys)'} title={ar?w('اسحبي للتحريك','اسحب للتحريك'):'Drag to move'}><GripVertical size={15}/></button>
    <span className="mini-label"><Timer size={13}/>{label}</span>
    <span className="mini-head-actions">
     <button type="button" onClick={onOpenFocus} aria-label={ar?'فتح صفحة التركيز':'Open focus page'} title={ar?'فتح صفحة التركيز':'Open focus page'}><Maximize2 size={14}/></button>

@@ -1,4 +1,4 @@
--- Adult Self 047: voluntary support "ادعم Adult Self" (any amount -> "داعم" badge).
+-- Adult Self 053: voluntary support "ادعم Adult Self" (any amount -> "داعم" badge).
 -- Manual transfer (InstaPay / Vodafone Cash) that the site admin confirms. No AI, no subscription here;
 -- those stay in draft PR 38, which builds on these same tables (all statements are idempotent).
 begin;

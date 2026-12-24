@@ -72,3 +72,10 @@
 .app-shell .roadmap-hero.panel :is(b,p,bdi){color:#fff!important}
 .app-shell .roadmap-hero.panel b{font-size:19px;line-height:1.6}
 .app-shell .roadmap-hero.panel .stat-icon{background:rgba(255,255,255,.18);color:#fff}
+.lesson-done{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px}
+.lesson-done small{color:var(--muted,#6f8279)}
+.lesson-done-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lesson-done-mark svg,.lesson-line-done{color:var(--accent,#5f8f7f)}
+/* "Free during the launch period" next to supplementary and enrichment groups */
+.lesson-video-group h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.launch-free{font-size:12px;line-height:1.6;padding:2px 11px;border-radius:999px;color:var(--ink,#1d3431);background:color-mix(in srgb,var(--accent,#5f8f7f) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent,#5f8f7f) 38%,transparent)}
