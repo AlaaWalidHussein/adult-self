@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, PlayCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, Lock, PlayCircle, Search } from 'lucide-react';
 import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
 import { w } from '../wording.js';
+import { isSequential, lockedLessons, readOpened, writeOpened } from './lessonOrder.js';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
 
@@ -56,7 +57,7 @@ function minutesLabel(n, ar) {
   return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
 }
 
-export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone }) {
+export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone, next, onNext }) {
   const ar = lang === 'ar';
   const [items, setItems] = useState(null);
   const [hadith, setHadith] = useState([]);
@@ -89,7 +90,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
 
   // Core lessons and the whole Quran & Sunnah pillar stay free for good, so they never carry the launch label.
   const launchFree = !!pillar && pillar.code !== ALWAYS_FREE_PILLAR;
-  const Back = ar ? ArrowRight : ArrowLeft;
+  const Back = ar ? ArrowRight : ArrowLeft, Forward = ar ? ArrowLeft : ArrowRight;
   return (
     <div className="lesson-detail">
       <button className="ghost-btn lesson-back" onClick={onBack}><Back size={16} />{backLabel || (ar ? 'رجوع للدروس' : 'Back to lessons')}</button>
@@ -148,7 +149,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
       {items !== null && !demo && (
         <section className={'panel lesson-done' + (done ? ' is-done' : '')}>
           {done
-            ? <><span className="lesson-done-mark"><CheckCircle2 size={18} />{ar ? 'خلّصت الدرس ده' : 'You finished this lesson'}</span><button type="button" className="ghost-btn" onClick={toggleDone} disabled={saving}>{ar ? 'تراجع' : 'Undo'}</button></>
+            ? <><span className="lesson-done-mark"><CheckCircle2 size={18} />{ar ? 'خلّصت الدرس ده' : 'You finished this lesson'}</span><button type="button" className="ghost-btn" onClick={toggleDone} disabled={saving}>{ar ? 'تراجع' : 'Undo'}</button>{next && <button type="button" className="primary-btn lesson-next" onClick={onNext}><span>{ar ? 'الدرس اللي بعده: ' : 'Next lesson: '}{tr(next.title, lang)}</span><Forward size={16} /></button>}</>
             : <><button type="button" className="primary-btn" onClick={toggleDone} disabled={saving || !signedIn}><Check size={16} />{ar ? 'خلّصت الدرس' : 'I finished this lesson'}</button><small>{signedIn ? (ar ? 'العلامة دي خاصة بيك، والتراجع عنها ممكن في أي وقت.' : 'A mark for you only. You can undo it any time.') : (ar ? 'سجّل الدخول عشان تحفظ الدروس اللي خلّصتها.' : 'Sign in to keep track of the lessons you finish.')}</small></>}
         </section>
       )}
@@ -169,12 +170,24 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
   // Lessons the user marked as finished. A plain record: no points, streaks or comparison.
   const [doneIds, setDoneIds] = useState(() => new Set());
   const uid = session?.user?.id;
+  // Lessons open in order only for a signed-in user whose progress loaded: a visitor cannot mark
+  // a lesson as finished, so a lock would be a dead end for them.
+  const [ordered, setOrdered] = useState(false);
+  const [opened, setOpened] = useState(() => new Set());
+  const [planCodes, setPlanCodes] = useState([]);
   useEffect(() => {
-    setDoneIds(new Set());
+    setDoneIds(new Set()); setOrdered(false); setPlanCodes([]); setOpened(uid ? readOpened(uid) : new Set());
     if (!sb || demo || !uid) return undefined;
     let live = true;
-    sb.from('user_lesson_progress').select('lesson_id').eq('user_id', uid).eq('status', 'completed')
-      .then(({ data }) => { if (live) setDoneIds(new Set((data || []).map(x => x.lesson_id))); });
+    Promise.all([
+      sb.from('user_lesson_progress').select('lesson_id').eq('user_id', uid).eq('status', 'completed'),
+      sb.from('user_personal_plans').select('lesson_codes').eq('user_id', uid).maybeSingle(),
+    ]).then(([p, plan]) => {
+      if (!live) return;
+      setDoneIds(new Set((p.data || []).map(x => x.lesson_id)));
+      setPlanCodes(plan.data?.lesson_codes || []);
+      setOrdered(!p.error && !plan.error);
+    });
     return () => { live = false; };
   }, [sb, demo, uid]);
   const markDone = async (lessonId, done) => {
@@ -205,6 +218,15 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
   useEffect(() => { writePlace('roadmap.query', query); }, [query]);
   const lessonById = useMemo(() => Object.fromEntries(lessons.map(l => [l.id, l])), [lessons]);
   const open = lessonById[openId];
+  // However a lesson was reached (button, search, plan, link), it stays open afterwards.
+  useEffect(() => {
+    if (!uid || !open || opened.has(open.id)) return;
+    const next = new Set(opened).add(open.id);
+    writeOpened(uid, next); setOpened(next);
+  }, [uid, open, opened]);
+  const free = useMemo(() => new Set([...opened, ...lessons.filter(l => planCodes.includes(l.code)).map(l => l.id)]), [opened, planCodes, lessons]);
+  // Suggested start: the first module on the map that still has an unfinished lesson.
+  const startModule = useMemo(() => pillars.flatMap(p => modules.filter(m => m.pillar_id === p.id)).find(m => lessons.some(l => l.module_id === m.id && !doneIds.has(l.id)))?.id, [pillars, modules, lessons, doneIds]);
   const q = query.trim().toLowerCase();
   const waiting = loading || (q && !demo && !!sb && resources === null);
   // Set when another page sends the user to a specific module.
@@ -217,7 +239,9 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
   const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
   const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
   const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} signedIn={!!uid} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
+  const siblings = open ? lessons.filter(l => l.module_id === open.module_id) : [];
+  const nextLesson = open && siblings[siblings.indexOf(open) + 1];
+  if (open) return <div className="content"><LessonDetail key={open.id} next={nextLesson} onNext={() => openLesson(nextLesson)} sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} signedIn={!!uid} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
   if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
@@ -260,19 +284,29 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, notify, onProgre
             <div className="roadmap-modules">
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
+                const sequential = isSequential(m, p);
+                const locked = ordered && sequential ? lockedLessons(ls, doneIds, free) : new Set();
+                const here = sequential && (ordered || !uid) ? ls.find(l => !doneIds.has(l.id) && !locked.has(l.id)) : null;
                 return (
                   <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
                     <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
                       <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
-                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}</p></div>
+                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}{m.id === startModule && (ordered || !uid) && <span className="path-chip">{ar ? 'البداية المقترحة' : 'Suggested start'}</span>}</p></div>
                       <ChevronDown className={expanded === m.id ? 'rotated' : ''} />
                     </button>
                     {expanded === m.id && (
                       <div className="module-lessons">
-                        {ls.map(l => (
+                        {ls.map(l => locked.has(l.id) ? (
+                          <div className="lesson-line lesson-line-locked" key={l.id}>
+                            <Lock size={17} aria-hidden="true" />
+                            <div><b>{tr(l.title, lang)}</b><small>{ar ? w('الأفضل تخلّصي اللي قبله', 'الأفضل تخلّص اللي قبله') : 'Best after the lesson before it'}</small></div>
+                            <button type="button" className="ghost-btn" aria-label={`${ar ? w('افتحيه برضه', 'افتحه برضه') : 'Open it anyway'}: ${tr(l.title, lang)}`} onClick={() => openLesson(l)}>{ar ? w('افتحيه برضه', 'افتحه برضه') : 'Open it anyway'}</button>
+                          </div>
+                        ) : (
                           <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => openLesson(l)}>
                             {doneIds.has(l.id) ? <CheckCircle2 size={17} className="lesson-line-done" role="img" aria-label={ar ? 'خلّصته' : 'Finished'} /> : <BookOpen size={17} />}
                             <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
+                            {l === here && <span className="path-chip">{ls.some(x => doneIds.has(x.id)) ? (ar ? w('كمّلي من هنا', 'كمّل من هنا') : 'Continue here') : (ar ? w('ابدئي من هنا', 'ابدأ من هنا') : 'Start here')}</span>}
                           </button>
                         ))}
                       </div>
