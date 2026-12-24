@@ -66,3 +66,9 @@
 .resource-place small{font-size:12px;line-height:1.7;opacity:.85}
 .resource-place:focus-visible,.resource-title-btn:focus-visible{outline:2px solid var(--accent,#5f8f7f);outline-offset:2px}
 .lesson-video.is-focus{outline:2px solid var(--accent,#5f8f7f);outline-offset:2px}
+/* Pillar title cards: a filled band in the palette's own colour, so titles stand apart from the module and lesson cards. */
+.app-shell .roadmap-hero.panel{--hero:color-mix(in srgb,var(--accent,#6f9a7b) 55%,#0f211d);background:var(--hero);border-color:var(--hero);color:#fff}
+.app-shell:is([data-theme$="-dark"],[data-theme="midnight"],[data-theme="obsidian"]) .roadmap-hero.panel{--hero:color-mix(in srgb,var(--accent,#6f9a7b) 42%,var(--surface,#1b2a26));border-color:var(--accent,#6f9a7b)}
+.app-shell .roadmap-hero.panel :is(b,p,bdi){color:#fff!important}
+.app-shell .roadmap-hero.panel b{font-size:19px;line-height:1.6}
+.app-shell .roadmap-hero.panel .stat-icon{background:rgba(255,255,255,.18);color:#fff}
