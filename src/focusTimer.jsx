@@ -194,7 +194,9 @@ export function FocusMiniWindow({timer,lang,onOpenFocus}){
   const p=ui.pos?{x:ui.pos.rx*vw-w/2,y:ui.pos.ry*vh-h/2}:{x:ar?MARGIN+16:vw-w-MARGIN-16,y:vh-h-84};
   setPos(clampPos(p,w,h));
  },[ui.pos,ar]);
- useEffect(()=>{if(!hidden)place()},[place,hidden,minimized]);
+ // The timer row arrives after the first render on a fresh load, so placing also waits for it.
+ const hasRow=!!timer.row;
+ useEffect(()=>{if(!hidden&&hasRow)place()},[place,hidden,minimized,hasRow]);
  useEffect(()=>{const f=()=>place();window.addEventListener('resize',f);window.addEventListener('orientationchange',f);return()=>{window.removeEventListener('resize',f);window.removeEventListener('orientationchange',f)}},[place]);
 
  const onPointerDown=e=>{

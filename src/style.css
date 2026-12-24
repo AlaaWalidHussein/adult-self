@@ -397,3 +397,24 @@ button.top-avatar{border:0;cursor:pointer}
 
 /* On phones the menu button lives in the top bar: keep it reachable so switching pages does not cost the user their place. */
 @media(max-width:760px){.app-shell .topbar{position:sticky;top:0;z-index:8;background:var(--surface,#fff)}}
+
+/* Site-wide QA pass, 2026-12-24 */
+.top-login{white-space:nowrap}
+.topbar .top-left{min-width:0}.topbar .top-left b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-actions{flex-shrink:0}
+.dash-reminders{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.dash-reminders li{display:grid;gap:3px;padding:9px 0;border-top:1px solid var(--line,#e4eae2)}
+.dash-reminders b{overflow-wrap:anywhere}.dash-reminders small{color:var(--muted,#5c6b64);font-size:12px}
+@media(max-width:760px){.main>footer{padding-inline:16px}}
+@media(max-width:360px){.topbar{padding-inline:10px}.top-actions{gap:5px}.top-login{padding:8px 9px}.topbar .top-left b{max-width:25vw}}
+/* Naskh fonts draw the hamza above the line box: give one-line, clipped titles enough height for it */
+.app-shell :is(.task-info b,.habit-row b,.devotion-adhkar-copy b,.topbar .top-left b){line-height:2}
+.habit-check:disabled{opacity:1;cursor:default}
+.app-shell .panel-head>.secondary-btn{width:auto;flex:0 0 auto}
+@media(max-width:420px){.distraction-form{min-width:0}.distraction-form textarea{min-width:0;width:100%}}
+.app-shell .distraction-form{display:grid;grid-template-columns:minmax(0,1fr)}
+.habit-suggestions+.habit-grid,.distraction-panel+.focus-history{margin-top:16px}
+@media(max-width:360px){.app-shell .focus-workspace .timer-ring{width:200px;height:200px;margin-inline:auto}.app-shell .focus-workspace .big-timer{min-width:0}}
+@media(max-width:360px){.app-shell .focus-workspace{overflow:hidden}}
+.main>footer{padding-inline:27px}
+@media(max-width:760px){.main>footer{padding-inline:16px}}
+.app-shell .sidebar-bottom button{border:1px solid var(--line,#e4eae2);border-radius:9px;background:transparent;color:inherit;cursor:pointer}

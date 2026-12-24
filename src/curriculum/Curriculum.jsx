@@ -145,56 +145,6 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
   );
 }
 
-function PillarChips({ pillars, value, onChange, lang, t }) {
-  if (pillars.length < 2) return null;
-  return (
-    <div className="task-filters curriculum-pillars">
-      <button className={!value ? 'active' : ''} onClick={() => onChange('')}>{t.all}</button>
-      {pillars.map(p => <button key={p.id} className={value === p.id ? 'active' : ''} onClick={() => onChange(p.id)} title={tr(p.title, lang)}>{p.code}</button>)}
-    </div>
-  );
-}
-
-export function LearningCenter({ sb, lang, t, demo, PageHead, Empty }) {
-  const ar = lang === 'ar';
-  const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
-  const [query, setQuery] = useState('');
-  const [pillar, setPillar] = useState('');
-  const [open, setOpen] = useState(null);
-  const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
-  const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
-  const ordered = useMemo(() => [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)), [lessons]);
-  const list = ordered.filter(l => {
-    const m = modById[l.module_id];
-    if (pillar && m?.pillar_id !== pillar) return false;
-    return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang)).toLowerCase().includes(query.toLowerCase());
-  });
-  if (open) return <div className="content"><LessonDetail sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} onBack={() => setOpen(null)} /></div>;
-  return (
-    <div className="content">
-      <PageHead kicker={ar ? 'تعلم بالفهم والتطبيق' : 'LEARN THROUGH UNDERSTANDING'} title={ar ? 'مركز التعلّم' : 'Learning Center'} desc={ar ? 'ابدئي من الدرس المناسب، وارجعي للمحتوى وقت ما تحتاجي.' : 'Start with the lesson that fits, and revisit content whenever you need.'} />
-      <div className="search-field"><Search size={17} /><input placeholder={t.search} value={query} onChange={e => setQuery(e.target.value)} /></div>
-      <PillarChips pillars={pillars} value={pillar} onChange={setPillar} lang={lang} t={t} />
-      {loading ? <div className="loading">{t.loading}</div> : (
-        <div className="learning-list">
-          {list.map(l => {
-            const m = modById[l.module_id];
-            return (
-              <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => setOpen(l)}>
-                <span className="lesson-icon"><BookOpen /></span>
-                <div><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
-                <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
-              </button>
-            );
-          })}
-          {!list.length && <Empty t={t} />}
-        </div>
-      )}
-      <div className="gentle-note">{ar ? 'إكمال الدرس يعتمد على فهم المتطلبات وتقديم دليل على الاستيعاب، مش على الوقت اللي قضيتيه.' : 'Lesson completion is based on understanding and evidence, not time spent.'}</div>
-    </div>
-  );
-}
-
 export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
@@ -205,7 +155,21 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const [resources, setResources] = useState(null);
   const modById = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m])), [modules]);
   const pilById = useMemo(() => Object.fromEntries(pillars.map(p => [p.id, p])), [pillars]);
-  useEffect(() => { if (!sb || demo) return; sb.from('resources').select('id,title,author,resource_type,domain,direct_url,lesson_resources(lesson_id)').eq('verification_status', 'verified').order('title').then(({ data }) => setResources(data || [])); }, [sb, demo]);
+  // The API returns at most 1000 rows per request, so read page by page or search would silently miss the rest.
+  useEffect(() => {
+    if (!sb || demo) return undefined;
+    let live = true;
+    (async () => {
+      const all = [];
+      for (let from = 0; live; from += 1000) {
+        const { data } = await sb.from('resources').select('id,title,author,resource_type,domain,direct_url,lesson_resources(lesson_id)').eq('verification_status', 'verified').order('title').order('id').range(from, from + 999);
+        all.push(...(data || []));
+        if (!data || data.length < 1000) break;
+      }
+      if (live) setResources(all);
+    })();
+    return () => { live = false; };
+  }, [sb, demo]);
   useEffect(() => { writePlace('roadmap.module', expanded); }, [expanded]);
   useEffect(() => { writePlace('roadmap.lesson', openId); }, [openId]);
   useEffect(() => { writePlace('roadmap.query', query); }, [query]);
@@ -213,7 +177,11 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
   const open = lessonById[openId];
   const q = query.trim().toLowerCase();
   const waiting = loading || (q && !demo && !!sb && resources === null);
-  useScrollMemory(open ? null : q ? 'roadmap/search' : 'roadmap', !waiting);
+  // Set when another page sends the user to a specific module.
+  const [focusModule] = useState(() => readPlace('roadmap.focusModule', ''));
+  const moduleRef = useRef(null);
+  useEffect(() => { writePlace('roadmap.focusModule', ''); }, []);
+  useScrollMemory(open ? null : q ? 'roadmap/search' : 'roadmap', !waiting, moduleRef);
   const search = v => { if (!q) forgetScroll('roadmap/search'); setQuery(v); };
   // Also unfolds the lesson's module, so the map shows where the lesson lives.
   const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
@@ -263,7 +231,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, PageHead, Empty }) {
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
                 return (
-                  <article className="panel roadmap-module" key={m.id}>
+                  <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
                     <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
                       <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
                       <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}</p></div>

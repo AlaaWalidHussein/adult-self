@@ -7,6 +7,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, ChevronDown, ExternalLink, Flag, Heart, Leaf, Moon, RefreshCw, Settings, Sparkles, X } from 'lucide-react';
 import './companionship.css';
+import { forgetScroll, writePlace } from '../keepPlace.js';
 
 const LS_PLAN = 'adult-self-companionship-plan';
 const LS_ACTIVE = 'adult-self-companionship-last-active';
@@ -41,7 +42,7 @@ function useText(lang, gender) {
     kicker: 'صحبة يومية بلا عدّاد', title: 'صحبة القرآن والسنة',
     desc: g('خدي من الورد ما يناسب يومك، قليلًا كان أو كثيرًا. مفيش نقاط ولا سلاسل هنا.', 'خد من الورد ما يناسب يومك، قليلًا كان أو كثيرًا. مفيش نقاط ولا سلاسل هنا.'),
     comp: { tilawa: 'ورد التلاوة', tadabbur: 'آية للتدبر', hadith: 'حديث وعمل (الأربعون النووية)', sunnah: 'سنة يومية', dhikr: 'ذكر اليوم', dua: 'دعاء من القرآن', lesson: 'درس قصير', seerah: 'من السيرة وقصص الأنبياء', names: 'أسماء الله الحسنى', muhasaba: 'محاسبة رحيمة' },
-    compHint: { tilawa: 'صفحات من المصحف تكمل من حيث توقفت', tadabbur: 'آية بمعناها من تفسير معتمد وسؤال تأمل', hadith: 'حديث بتخريجه ودرجته وخطوة عمل', sunnah: 'سنة واحدة يمكن إحياؤها اليوم', dhikr: 'ذكر ثابت في السنة', dua: 'دعاء من آيات القرآن', lesson: 'درس من مركز التعلّم', seerah: 'موقف من السيرة', names: 'اسم من أسماء الله ومعناه', muhasaba: 'سؤالان آخر اليوم، خاصين بيك' },
+    compHint: { tilawa: 'صفحات من المصحف تكمل من حيث توقفت', tadabbur: 'آية بمعناها من تفسير معتمد وسؤال تأمل', hadith: 'حديث بتخريجه ودرجته وخطوة عمل', sunnah: 'سنة واحدة يمكن إحياؤها اليوم', dhikr: 'ذكر ثابت في السنة', dua: 'دعاء من آيات القرآن', lesson: 'درس من مساري التعليمي', seerah: 'موقف من السيرة', names: 'اسم من أسماء الله ومعناه', muhasaba: 'سؤالان آخر اليوم، خاصين بيك' },
     size: { minimal: 'ورد الحد الأدنى', short: 'ورد قصير', medium: 'ورد متوسط', wide: 'ورد واسع' },
     sizeTime: { minimal: '٢–٣ دقائق', short: '١٠ دقائق', medium: '٢٠ دقيقة', wide: '٣٠ دقيقة أو أكثر' },
     days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
@@ -69,8 +70,8 @@ function useText(lang, gender) {
     pagesRange: (a, b) => a === b ? `صفحة ${arNum(a)}` : `الصفحات ${arNum(a)}–${arNum(b)}`,
     readDone: g('قرأتها', 'قرأتها'), listen: 'استماع على Quran.com', changeStart: 'تغيير مكان البداية', tapAyah: g('اضغطي على أي آية لعرض معناها.', 'اضغط على أي آية لعرض معناها.'),
     restarted: 'رجعنا لأول المصحف. بارك الله في صحبتك.',
-    hadithSignin: 'حديث اليوم من الأربعين النووية بيظهر بعد تسجيل الدخول.', openLesson: 'افتح في مركز التعلّم',
-    lessonText: 'درس قصير من مسار «صحبة القرآن والسنة» في مركز التعلّم.', seerahText: 'مواقف من السيرة وقصص الأنبياء في مركز التعلّم.', namesText: 'أسماء الله الحسنى ومعانيها في مركز التعلّم.',
+    hadithSignin: 'حديث اليوم من الأربعين النووية بيظهر بعد تسجيل الدخول.', openLesson: 'افتح في مساري التعليمي',
+    lessonText: 'درس قصير من مسار «صحبة القرآن والسنة» في مساري التعليمي.', seerahText: 'مواقف من السيرة وقصص الأنبياء في مساري التعليمي.', namesText: 'أسماء الله الحسنى ومعانيها في مساري التعليمي.',
     mq1: g('إيه اللي أعانك النهارده؟', 'إيه اللي أعانك النهارده؟'), mq2: g('إيه حاجة واحدة تحبي تصلحيها بكرة؟', 'إيه حاجة واحدة تحب تصلحها بكرة؟'),
     muhasabaNote: 'المحاسبة هنا رحمة مش جلد ذات، ومش بديل عن المختص.',
     distress: 'واضح إن الحمل تقيل عليك. مش لازم تشيليه لوحدك: كلّمي حد بتثقي فيه، أو مختص نفسي، أو خط مساعدة في بلدك. وإن كنتِ في خطر الآن، اتصلي بالطوارئ.',
@@ -89,7 +90,7 @@ function useText(lang, gender) {
     kicker: 'A DAILY COMPANIONSHIP, NO COUNTERS', title: 'Quran & Sunnah Companionship',
     desc: 'Take what fits your day, little or much. No points or streaks here.',
     comp: { tilawa: 'Recitation', tadabbur: 'A verse to reflect on', hadith: 'Hadith & action (Nawawi 40)', sunnah: 'Daily sunnah', dhikr: 'Dhikr of the day', dua: "Du'a from the Quran", lesson: 'Short lesson', seerah: 'Seerah & prophets', names: 'Names of Allah', muhasaba: 'Gentle self-review' },
-    compHint: { tilawa: 'Mushaf pages, continuing where you stopped', tadabbur: 'A verse, its meaning from a named tafsir, a question', hadith: 'Hadith with source, grading and one step', sunnah: 'One sunnah to revive today', dhikr: 'A dhikr from the Sunnah', dua: "A du'a from Quranic verses", lesson: 'A lesson from the Learning Center', seerah: 'A moment from the Seerah', names: 'A Name of Allah and its meaning', muhasaba: 'Two private evening questions' },
+    compHint: { tilawa: 'Mushaf pages, continuing where you stopped', tadabbur: 'A verse, its meaning from a named tafsir, a question', hadith: 'Hadith with source, grading and one step', sunnah: 'One sunnah to revive today', dhikr: 'A dhikr from the Sunnah', dua: "A du'a from Quranic verses", lesson: 'A lesson from My Roadmap', seerah: 'A moment from the Seerah', names: 'A Name of Allah and its meaning', muhasaba: 'Two private evening questions' },
     size: { minimal: 'Minimum wird', short: 'Short wird', medium: 'Medium wird', wide: 'Wide wird' },
     sizeTime: { minimal: '2–3 min', short: '10 min', medium: '20 min', wide: '30+ min' },
     days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -117,8 +118,8 @@ function useText(lang, gender) {
     pagesRange: (a, b) => a === b ? `Page ${a}` : `Pages ${a}–${b}`,
     readDone: 'I read it', listen: 'Listen on Quran.com', changeStart: 'Change starting point', tapAyah: 'Tap any verse to see its meaning.',
     restarted: 'Back to the start of the mushaf. May Allah bless your companionship.',
-    hadithSignin: "Sign in to see today's hadith from the Forty Nawawi.", openLesson: 'Open in Learning Center',
-    lessonText: 'A short lesson from the Quran & Sunnah track in the Learning Center.', seerahText: 'Moments from the Seerah in the Learning Center.', namesText: 'The Names of Allah in the Learning Center.',
+    hadithSignin: "Sign in to see today's hadith from the Forty Nawawi.", openLesson: 'Open in My Roadmap',
+    lessonText: 'A short lesson from the Quran & Sunnah track in My Roadmap.', seerahText: 'Moments from the Seerah in My Roadmap.', namesText: 'The Names of Allah in My Roadmap.',
     mq1: 'What helped you today?', mq2: 'One thing you would like to mend tomorrow?',
     muhasabaNote: 'This is gentle self-review, not self-blame, and not a substitute for a professional.',
     distress: 'It sounds heavy. You do not have to carry it alone: talk to someone you trust, a mental-health professional, or a local helpline. If you are in danger now, call emergency services.',
@@ -175,6 +176,20 @@ export default function CompanionshipPath({ sb, session, lang, demo, notify, onG
 
   const signedIn = !!(sb && uid && !demo);
   const nudge = () => notify?.(T.signin);
+  // Opens the roadmap on a module (P02-M03) or directly on a lesson (P02-M02-L07).
+  const openPath = async code => {
+    const moduleCode = code.slice(0, 7), isLesson = code.length > 7;
+    const [m, l] = await Promise.all([
+      sb.from('modules').select('id').eq('code', moduleCode).maybeSingle(),
+      isLesson ? sb.from('lessons').select('id').eq('code', code).eq('status', 'published').maybeSingle() : { data: null },
+    ]);
+    writePlace('roadmap.query', '');
+    writePlace('roadmap.module', m.data?.id || '');
+    writePlace('roadmap.lesson', l.data?.id || '');
+    writePlace('roadmap.focusModule', isLesson ? '' : m.data?.id || '');
+    if (l.data) forgetScroll('roadmap/' + l.data.id);
+    onGo?.('roadmap');
+  };
 
   // ---------- loading ----------
   const load = useCallback(async () => {
@@ -348,8 +363,8 @@ export default function CompanionshipPath({ sb, session, lang, demo, notify, onG
           onStart={async p => { if (!signedIn) return nudge(); await savePlan({ ...plan, next_page: p }, true); }} />;
         if (c === 'sunnah' || c === 'dhikr') return <HadithItemCard {...common} item={picks[c]} />;
         if (c === 'dua') return <DuaCard {...common} item={picks.dua} rows={picks.dua && verses[picks.dua.id]} surahs={surahs} />;
-        if (c === 'hadith') return <NawawiCard {...common} hadith={hadith} no={nawawiNo} signedIn={signedIn} onGo={onGo} />;
-        if (c === 'lesson' || c === 'seerah' || c === 'names') return <LinkCard {...common} text={T[c + 'Text']} onGo={onGo} />;
+        if (c === 'hadith') return <NawawiCard {...common} hadith={hadith} no={nawawiNo} signedIn={signedIn} onOpen={() => openPath(`P02-M02-L${String(nawawiNo).padStart(2, '0')}`)} />;
+        if (c === 'lesson' || c === 'seerah' || c === 'names') return <LinkCard {...common} text={T[c + 'Text']} onOpen={() => openPath({ lesson: 'P02-M01', seerah: 'P02-M04', names: 'P02-M03' }[c])} />;
         if (c === 'muhasaba') return <MuhasabaCard {...common} row={todayRow} saveText={saveText} />;
         if (c === 'listen') return <ListenCard {...common} title={T.listenTitle} page={effectivePlan?.next_page || 1} />;
         if (c === 'fiqh') return <section key={c} className="panel cp-card cp-fiqh"><Badge kind="fiqh">{T.fiqhBadge}</Badge><p>{T.fiqhText}</p></section>;
@@ -519,7 +534,7 @@ function DuaCard({ T, ar, title, done, onDone, onReport, item, rows, surahs }) {
   </section>;
 }
 
-function NawawiCard({ T, title, done, onDone, onReport, hadith, no, signedIn, onGo }) {
+function NawawiCard({ T, title, done, onDone, onReport, hadith, no, signedIn, onOpen }) {
   const [full, setFull] = useState(false);
   return <section className={'panel cp-card' + (done ? ' is-done' : '')}>
     <CardHead T={T} title={`${title} · ${arNum(no)}`} done={done} onDone={onDone} onReport={onReport} reportRef={signedIn ? 'nawawi40:' + no : null} />
@@ -530,15 +545,15 @@ function NawawiCard({ T, title, done, onDone, onReport, hadith, no, signedIn, on
       <p className="cp-takhrij">{T.grading}: {hadith.hadith_grading}</p>
       {hadith.scholarly_disagreement?.ar && <p className="cp-takhrij"><b>{T.disagreement}:</b> {hadith.scholarly_disagreement.ar}</p>}
     </>}
-    <button className="secondary-btn cp-go" onClick={() => onGo?.('learning')}><BookOpen size={14} />{T.openLesson}</button>
+    <button className="secondary-btn cp-go" onClick={() => onOpen()}><BookOpen size={14} />{T.openLesson}</button>
   </section>;
 }
 
-function LinkCard({ T, title, done, onDone, text, onGo }) {
+function LinkCard({ T, title, done, onDone, text, onOpen }) {
   return <section className={'panel cp-card' + (done ? ' is-done' : '')}>
     <CardHead T={T} title={title} done={done} onDone={onDone} />
     <p className="cp-muted">{text}</p>
-    <button className="secondary-btn cp-go" onClick={() => onGo?.('learning')}><BookOpen size={14} />{T.openLesson}</button>
+    <button className="secondary-btn cp-go" onClick={() => onOpen()}><BookOpen size={14} />{T.openLesson}</button>
   </section>;
 }
 
