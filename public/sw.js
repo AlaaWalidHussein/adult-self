@@ -1,6 +1,6 @@
 // يانع service worker: app shell offline + cached static assets.
 // Never caches Supabase or any other cross-origin request (user data stays live).
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `adult-self-shell-${VERSION}`;
 const ASSETS = `adult-self-assets-${VERSION}`;
 self.addEventListener('install', e => {
