@@ -4,7 +4,7 @@
 .challenge-head-title{display:flex;align-items:center;gap:10px;min-width:0}
 .challenge-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f3eefb;color:#7a62b5;flex-shrink:0}
 .challenge-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.challenge-domain{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#4f6f64;background:#eef4f0;border-radius:999px;padding:3px 9px}
+.challenge-domain{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#4f6f64;background:#eef4f0;border-radius:999px;padding:3px 9px}
 .challenge-points{background:#fff6e6;color:#94661b;border:1px solid #f1e0bf;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
 
 .challenge-body h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:16px;color:#1d3431}
@@ -18,7 +18,7 @@
 
 .challenge-gentle{margin:0;font-size:12px;line-height:1.7;color:#8a6f4a;background:#fbf6ec;border-radius:10px;padding:9px 11px}
 .challenge-reflect{display:grid;gap:5px}
-.challenge-reflect label{font-size:12px;font-weight:600;color:#36574d}
+.challenge-reflect label{font-size:12px;font-weight:700;color:#36574d}
 .challenge-reflect small{font-size:12px;color:#7d8f87}
 .challenge-reflect textarea{width:100%;border:1px solid #e2eae4;border-radius:10px;padding:9px 11px;background:#fbfcfa;color:#25443d;font:inherit;font-size:13px;resize:vertical;min-height:58px;outline:none}
 .challenge-reflect textarea:focus{border-color:#8ab4a0}
@@ -37,7 +37,7 @@
 .challenge-modal{width:min(680px,100%)}
 .challenge-domain-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
 .challenge-domain-filter button{flex-shrink:0;border:1px solid #e5ece7;background:#fff;color:#71847b;border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
-.challenge-domain-filter button.active{background:#e9f2ed;color:#2d6c5e;border-color:#cfe3d6;font-weight:600}
+.challenge-domain-filter button.active{background:#e9f2ed;color:#2d6c5e;border-color:#cfe3d6;font-weight:700}
 .challenge-pick-list{display:grid;gap:8px;max-height:55vh;overflow:auto}
 .challenge-pick{display:flex;align-items:flex-start;gap:12px;border:1px solid #e9eee8;border-radius:12px;padding:12px}
 .challenge-pick>div{flex:1;min-width:0}

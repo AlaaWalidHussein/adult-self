@@ -19,7 +19,7 @@
 .devotion-prayer.done{background:#eef6f0;border-color:#cfe3d6}
 .devotion-prayer-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:20px}
 .devotion-prayer-top b{font-size:13px}
-.devotion-prayer time{font:600 16px 'AS Naskh','AS Amiri','Tajawal',sans-serif;color:#1d3431;direction:ltr;text-align:start}
+.devotion-prayer time{font:700 16px 'AS Naskh','AS Amiri','Tajawal',sans-serif;color:#1d3431;direction:ltr;text-align:start}
 [dir=rtl] .devotion-prayer time{text-align:right}
 .devotion-badge{font-size:9px;font-weight:700;background:#245a50;color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
 .devotion-badge.soft{background:#e6efe9;color:#3c6b5d}
