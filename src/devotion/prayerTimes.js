@@ -143,7 +143,7 @@ export function computePrayerTimes(settings, ymd) {
 
 export function formatTime(date, tz, lang) {
   if (!date || isNaN(date)) return '—';
-  return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(date);
+  return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(date);
 }
 
 // Which prayer window are we in, and which one is next.

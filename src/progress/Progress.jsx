@@ -8,8 +8,8 @@ import './progress.css';
 
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
 const pick = (v, ar) => (v && typeof v === 'object' ? v[ar ? 'ar' : 'en'] || v.ar || v.en || '' : v || '');
-const monthName = (m, ar) => new Date(m + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG' : 'en-US', { month: 'long', year: 'numeric' });
-const dayName = (d, ar) => new Date(d + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'long' });
+const monthName = (m, ar) => new Date(m + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'long', year: 'numeric' });
+const dayName = (d, ar) => new Date(d + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-US', { day: 'numeric', month: 'long' });
 const joinDay = session => (session?.user?.created_at ? new Date(session.user.created_at).toLocaleDateString('en-CA') : todayIso());
 
 const METRICS = [
@@ -127,7 +127,7 @@ function ThreeMonths({ sb, months, today, ar, sample }) {
   if (error) return <div className="error-banner">{error}</div>;
   if (!rows) return <div className="loading"><span className="spinner" /></div>;
   return <div className="pr-table"><table>
-    <thead><tr><td />{months.map(m => <th scope="col" key={m}>{new Date(m + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG' : 'en-US', { month: 'long' })}</th>)}</tr></thead>
+    <thead><tr><td />{months.map(m => <th scope="col" key={m}>{new Date(m + 'T12:00:00').toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'long' })}</th>)}</tr></thead>
     <tbody>{METRICS.map(([k, a, e]) => <tr key={k}><th scope="row">{ar ? a : e}</th>{rows.map((r, i) => <td key={i}>{r ? Number(r[k]) || 0 : '—'}</td>)}</tr>)}</tbody>
   </table></div>;
 }
@@ -168,7 +168,7 @@ export function QuarterReview({ sb, session, lang, demo, notify, onChanged }) {
   }, [loaded, period.start]);
 
   const save = useCallback((next, finished) => {
-    if (guest) { notify(ar ? 'سجّل الدخول لحفظ مراجعتك' : 'Sign in to save your review'); return Promise.resolve(false); }
+    if (guest) { notify(ar ? 'سجّل الدخول عشان تحفظ مراجعتك' : 'Sign in to save your review'); return Promise.resolve(false); }
     const text = JSON.stringify(next);
     if (finished === undefined && text === saved.current) return queue.current;
     saved.current = text;

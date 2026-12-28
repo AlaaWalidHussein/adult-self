@@ -116,7 +116,7 @@ export default function PersonalPlanPage({ sb, session, lang, demo, notify, onGo
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const modTitle = useMemo(() => Object.fromEntries(modules.map(m => [m.id, m.title])), [modules]);
-  const saveFailed = () => notify(ar ? 'لم يتم الحفظ. حاول مرة ثانية.' : 'Not saved. Please try again.');
+  const saveFailed = () => notify(ar ? w('ماتحفظتش. جرّبي تاني.', 'ماتحفظتش. جرّب تاني.') : 'Not saved. Please try again.');
 
   const save = async row => {
     if (uid) {
@@ -151,7 +151,7 @@ export default function PersonalPlanPage({ sb, session, lang, demo, notify, onGo
   const row = sittings => ({ answers: plan.answers, lesson_codes: plan.codes, sittings });
   const today = dayKey(new Date());
   const tick = async item => {
-    if (!uid) return notify(ar ? 'سجّل الدخول لحفظ خطتك.' : 'Sign in to save your plan.');
+    if (!uid) return notify(ar ? 'سجّل الدخول عشان تحفظ خطتك.' : 'Sign in to save your plan.');
     setBusy(true);
     if (await save(row([...plan.sittings, { l: item.code, d: today, m: item.minutes, ...(item.finishes ? { f: 1 } : {}) }])) && item.finishes) await setDone(item.code, true);
     setBusy(false);
@@ -239,20 +239,27 @@ export default function PersonalPlanPage({ sb, session, lang, demo, notify, onGo
   );
 }
 
-// Dashboard card: today's sitting, or an invitation to answer the questions.
-export function PersonalPlanCard({ sb, session, lang, demo, onGo }) {
+// The dashboard's one "next lesson": the plan's when there is a plan with lessons left.
+export function usePlanNext(sb, session, demo) {
+  const { loading, failed, byCode, modules, done, plan } = usePlan(sb, session, demo);
+  const day = !loading && plan ? schedule({ codes: plan.codes, answers: plan.answers, byCode, done, sittings: plan.sittings, from: new Date() }).find(d => d.items.length) : null;
+  const l = day && byCode[day.items[0].code];
+  return { loading, failed, hasPlan: !!plan, day: day ? { ...day, isToday: day.date === dayKey(new Date()) } : null,
+    lesson: l ? { ...l, module_title: modules.find(m => m.id === l.module_id)?.title } : null };
+}
+export const planDayName = (day, ar) => (day.isToday ? (ar ? 'النهارده' : 'Today') : DAY_NAMES[ar ? 'ar' : 'en'][day.day]);
+
+// Dashboard card: an invitation to make a plan, or a word when its stage is finished.
+export function PersonalPlanCard({ planNext, lang, demo, onGo }) {
   const ar = lang === 'ar';
-  const { loading, failed, byCode, done, plan } = usePlan(sb, session, demo);
-  if (loading || failed || demo) return null;
-  const next = plan && schedule({ codes: plan.codes, answers: plan.answers, byCode, done, sittings: plan.sittings, from: new Date() }).find(d => d.items.length);
-  const isToday = next && next.date === dayKey(new Date());
+  const { loading, failed, hasPlan, lesson } = planNext;
+  if (loading || failed || demo || lesson) return null;
   return (
     <button type="button" className="panel pp-card" onClick={() => onGo('plan')}>
       <Route size={20} />
-      <span><b>{ar ? 'خطتي الشخصية' : 'My personal plan'}</b><small>{!plan
+      <span><b>{ar ? 'خطتي الشخصية' : 'My personal plan'}</b><small>{!hasPlan
         ? (ar ? 'كام سؤال ويطلعلك جدول على مقاسك' : 'A few questions, then a schedule that fits you')
-        : next ? `${isToday ? (ar ? 'النهارده' : 'Today') : DAY_NAMES[ar ? 'ar' : 'en'][next.day]}: ${tr(byCode[next.items[0].code].title, lang)}`
-          : (ar ? 'خلّصت المرحلة دي' : 'You finished this stage')}</small></span>
+        : (ar ? 'خلّصت المرحلة دي' : 'You finished this stage')}</small></span>
       {ar ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
     </button>
   );

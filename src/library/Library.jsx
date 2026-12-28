@@ -7,9 +7,13 @@ import { BookBadge, BookLink } from './BookBadge.jsx';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
 
+// A note without its applied step, which shows inside the lesson.
+const aboutText = note => note.replace(/\s*المخرج:[\s\S]*$/, '');
+
 // Every published book, grouped by the pillar of the lesson it belongs to.
 export default function LibraryPage({ sb, lang, onGo, PageHead }) {
   const ar = lang === 'ar';
+  const about = b => aboutText(tr(b.places[0].lesson_notes, lang));
   const [books, setBooks] = useState(sb ? null : []);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -58,7 +62,7 @@ export default function LibraryPage({ sb, lang, onGo, PageHead }) {
                 <div className="lesson-video-tags"><BookBadge access={b.access_type} lang={lang} />{tr(b.content_format, lang) && <span dir="auto">{tr(b.content_format, lang)}</span>}</div>
                 <h3 dir="auto">{tr(b.title, lang)}</h3>
                 {b.author && <small className="lesson-video-author" dir="auto">{b.author}</small>}
-                {tr(b.places[0].lesson_notes, lang) && <p dir="auto" style={{ whiteSpace: 'pre-line' }}>{tr(b.places[0].lesson_notes, lang)}</p>}
+                {about(b) && <p dir="auto" style={{ whiteSpace: 'pre-line' }}>{about(b)}</p>}
                 {b.places.map(({ lessons: l }) => (
                   <button type="button" className="resource-place" key={l.id} onClick={() => openLesson(l, b.id)}>
                     <Compass size={16} /><span><b>{ar ? 'افتحه في درسه' : 'Open in its lesson'}</b><small>{[tr(l.modules.title, lang), tr(l.title, lang)].join(' › ')}</small></span>
