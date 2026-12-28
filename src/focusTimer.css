@@ -33,12 +33,12 @@
 .focus-chip.is-up{border-color:var(--accent,#6f9a7b);color:var(--accent,#6f9a7b)}
 @media(max-width:600px){.focus-mini:not(.minimized){width:min(220px,calc(100vw - 16px))}.focus-mini .mini-btn{font-size:11px;gap:4px}.focus-mini .mini-time strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.focus-mini .mini-progress span{transition:none}}
-/* Focus page: timer on the physical left, distractions on the right, in both languages. Stacked (timer first) on small screens. */
+/* Focus page: timer on the physical right, distractions on the left, in both languages. Stacked (timer first) on small screens. */
 .focus-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
 .app-shell .focus-split>.panel{margin:0}
 @media(min-width:961px){
  .focus-split{grid-template-columns:repeat(2,minmax(0,1fr))}
- .app-shell[dir=rtl] .focus-split>.distraction-panel{order:-1}
+ .app-shell[dir=ltr] .focus-split>.distraction-panel{order:-1}
  .focus-split>.focus-workspace{align-content:center;overflow:hidden}
 }
 .focus-current{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#e4eae2)}
