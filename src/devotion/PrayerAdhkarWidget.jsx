@@ -3,7 +3,9 @@ import { Bell, BookOpen, Check, ChevronDown, ExternalLink, LocateFixed, MapPin, 
 import { ADHKAR } from './adhkarData.js';
 import { CITIES, METHODS, PRAYERS, addDays, browserTz, computePrayerTimes, currentAndNext, formatTime, instantInTz, mergeSettings, ymdInTz } from './prayerTimes.js';
 import './devotion.css';
-import { isFemale } from '../wording.js';
+import { countAr, isFemale } from '../wording.js';
+
+const adhkarCount = (n, ar) => ar ? countAr(n, 'ذكر واحد', 'ذكرين', 'أذكار', 'ذكر') : `${n} adhkar`;
 
 const LS_SETTINGS = 'adult-self-devotion-settings';
 const LS_CHECKS = 'adult-self-devotion-checks';
@@ -194,7 +196,7 @@ export default function PrayerAdhkarWidget({ sb, session, lang, demo, notify }) 
               <span className="devotion-adhkar-icon"><Icon size={18} /></span>
               <div className="devotion-adhkar-copy">
                 <b>{l[k]}</b>
-                <small>{adhkarDone[k] ? l.setDone : `${ADHKAR.filter(a => a.when === k || a.when === 'both').length} ${ar ? 'أذكار' : 'adhkar'}`}</small>
+                <small>{adhkarDone[k] ? l.setDone : adhkarCount(ADHKAR.filter(a => a.when === k || a.when === 'both').length, ar)}</small>
               </div>
               <div className="devotion-adhkar-actions">
                 <button type="button" className="ghost-btn" onClick={() => setAdhkarOpen(k)}><BookOpen size={14} />{l.open}</button>

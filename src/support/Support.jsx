@@ -3,13 +3,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { HandHeart, Heart, Check, X, RefreshCw } from 'lucide-react';
 import './support.css';
+import { w } from '../wording.js';
 
 const num = (n, ar) => ar ? Number(n).toLocaleString('ar-EG') : String(n);
 const day = (v, ar) => v ? new Date(v).toLocaleDateString(ar ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const STATUS = { pending: ['مستني التأكيد', 'Waiting for confirmation'], paid: ['اتأكد، شكرًا ليك', 'Confirmed, thank you'], cancelled: ['اتلغى', 'Cancelled'] };
 const errText = (e, ar) => /bad_amount/.test(e?.message) ? (ar ? 'اكتب مبلغ صحيح.' : 'Enter a valid amount.')
   : /too_many_pending/.test(e?.message) ? (ar ? 'عندك طلبات كتير مستنية. كمّل أو الغي واحد الأول.' : 'Too many pending. Finish or cancel one first.')
-  : /not_open/.test(e?.message) ? (ar ? 'الدعم لسه مش متاح.' : 'Support is not open yet.') : (ar ? 'حصلت مشكلة. جرّب تاني.' : 'Something went wrong. Try again.');
+  : /not_open/.test(e?.message) ? (ar ? 'الدعم لسه مش متاح.' : 'Support is not open yet.') : (ar ? w('حصلت مشكلة. جرّبي تاني.', 'حصلت مشكلة. جرّب تاني.') : 'Something went wrong. Try again.');
 
 function Pending({ o, settings, sb, ar, notify, onDone }) {
   const [note, setNote] = useState(o.payer_note || '');
@@ -19,7 +20,7 @@ function Pending({ o, settings, sb, ar, notify, onDone }) {
     <ul>{settings.instapay && <li>{ar ? 'إنستاباي: ' : 'InstaPay: '}<bdi dir="ltr">{settings.instapay}</bdi></li>}
       {settings.vodafone_cash && <li>{ar ? 'فودافون كاش: ' : 'Vodafone Cash: '}<bdi dir="ltr">{settings.vodafone_cash}</bdi></li>}</ul>
     {settings.note && <p className="sup-muted">{settings.note}</p>}
-    <label>{ar ? 'بعد التحويل اكتب الرقم أو الاسم اللي حوّلت منه' : 'After paying, write the number or name you paid from'}<input value={note} maxLength={300} dir="auto" onChange={e => setNote(e.target.value)} /></label>
+    <label>{ar ? w('بعد التحويل اكتبي الرقم أو الاسم اللي حوّلتي منه', 'بعد التحويل اكتب الرقم أو الاسم اللي حوّلت منه') : 'After paying, write the number or name you paid from'}<input value={note} maxLength={300} dir="auto" onChange={e => setNote(e.target.value)} /></label>
     <div className="sup-row"><button className="primary-btn" disabled={!note.trim()} onClick={save}>{o.payer_note ? (ar ? 'تعديل' : 'Update') : (ar ? 'حوّلت' : 'I have paid')}</button>
       <button className="text-link" onClick={async () => { await sb.rpc('billing_cancel_order', { p_order: o.id }); onDone(); }}>{ar ? 'إلغاء' : 'Cancel'}</button></div>
   </div>;
@@ -37,7 +38,7 @@ export default function SupportPage({ sb, session, lang, notify, onAuth }) {
   const give = async () => { setBusy(true); const { error } = await sb.rpc('support_create_order', { p_amount: Math.round(Number(amount)) }); setBusy(false); if (error) notify(errText(error, ar)); else { setAmount(''); load(); } };
   return <div className="content sup">
     <div className="page-head"><div><div className="section-kicker">{ar ? 'اختياري تمامًا' : 'COMPLETELY OPTIONAL'}</div><h1>{ar ? 'ادعم يانع' : 'Support Yanea'}</h1>
-      <p>{ar ? 'الموقع مجاني للكل. لو حابب تساعده يكمّل ويكبر، تقدر تدعمه بأي مبلغ، وهتاخد شارة «داعم». الدعم مش بيفتح مزايا إضافية، وكل حاجة هتفضل متاحة ليك زي ما هي.' : 'The site is free for everyone. If you would like to help it continue and grow, you can support it with any amount and get a "Supporter" badge. Support does not unlock extra features; everything stays available to you as it is.'}</p></div></div>
+      <p>{ar ? w('الموقع مجاني للكل. لو حابة تساعديه يكمّل ويكبر، تقدري تدعميه بأي مبلغ، وهتاخدي شارة «داعم». الدعم مش بيفتح مزايا إضافية، وكل حاجة هتفضل متاحة ليكي زي ما هي.', 'الموقع مجاني للكل. لو حابب تساعده يكمّل ويكبر، تقدر تدعمه بأي مبلغ، وهتاخد شارة «داعم». الدعم مش بيفتح مزايا إضافية، وكل حاجة هتفضل متاحة ليك زي ما هي.') : 'The site is free for everyone. If you would like to help it continue and grow, you can support it with any amount and get a "Supporter" badge. Support does not unlock extra features; everything stays available to you as it is.'}</p></div></div>
     {!session ? <div className="panel"><button className="primary-btn" onClick={() => onAuth?.('signin')}>{ar ? 'سجّل الدخول علشان تدعم' : 'Sign in to support'}</button></div>
       : !s ? <div className="loading"><span className="spinner" /></div> : <>
         {s.supporter && <div className="panel sup-badge-row"><span className="sup-badge"><Heart size={15} />{ar ? 'داعم' : 'Supporter'}</span><span>{ar ? 'جزاك الله خيرًا على دعمك.' : 'Thank you for your support.'}</span></div>}
