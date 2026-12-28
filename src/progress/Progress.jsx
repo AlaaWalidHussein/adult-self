@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { playSound } from '../sounds.js';
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Edit3, Lock, Plus, TrendingUp, X } from 'lucide-react';
 import { w } from '../wording.js';
 import { readPlace, writePlace } from '../keepPlace.js';
@@ -296,7 +297,7 @@ export function GrowthTabs({ children, ...props }) {
   const [tab, setTab] = useState(() => { const v = readPlace('growth.tab', 'month'); return TABS.some(t => t[0] === v) ? v : 'month'; });
   useEffect(() => { writePlace('growth.tab', tab); }, [tab]);
   return <>
-    <div className="pr-tabs" role="group" aria-label={ar ? 'أقسام الصفحة' : 'Page sections'}>{TABS.map(([id, a, e]) => <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{ar ? a : e}</button>)}</div>
+    <div className="pr-tabs" role="group" aria-label={ar ? 'أقسام الصفحة' : 'Page sections'}>{TABS.map(([id, a, e]) => <button type="button" key={id} aria-pressed={tab === id} onClick={() => { playSound('tap'); setTab(id); }}>{ar ? a : e}</button>)}</div>
     {tab === 'month' ? <MonthReport {...props} /> : tab === 'review' ? <QuarterReview {...props} /> : children}
   </>;
 }

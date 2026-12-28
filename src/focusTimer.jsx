@@ -4,7 +4,7 @@
 // so it stays correct when the tab is in the background, the device sleeps,
 // or the page is reloaded.
 import{w}from'./wording.js';
-import{playSoundOnce}from'./sounds.js';
+import{playSound,playSoundOnce}from'./sounds.js';
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState}from'react';
 import'./focusTimer.css';
 import{Check,Maximize2,Minimize2,Pause,Play,Timer,X,GripVertical}from'lucide-react';
@@ -96,41 +96,43 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
  const start=useCallback(async(kind,seconds)=>{
   if(busy)return{ok:false};setBusy(true);
   try{
-   if(demo){const nowIso=new Date().toISOString();const fake={id:'preview-'+Date.now(),session_type:kind,planned_duration_seconds:seconds,status:'active',elapsed_seconds:0,segment_started_at:nowIso,created_at:nowIso};commit(fake,0);setMiniHidden(false);notifyRef.current?.(ar?'بدأت جلسة تجريبية؛ لن تُحفظ في حسابك.':'Preview session started; it will not be saved to an account.');return{ok:true,data:fake}}
+   if(demo){const nowIso=new Date().toISOString();const fake={id:'preview-'+Date.now(),session_type:kind,planned_duration_seconds:seconds,status:'active',elapsed_seconds:0,segment_started_at:nowIso,created_at:nowIso};commit(fake,0);playSound('focusStart');setMiniHidden(false);notifyRef.current?.(ar?'بدأت جلسة تجريبية؛ لن تُحفظ في حسابك.':'Preview session started; it will not be saved to an account.');return{ok:true,data:fake}}
    const res=await rpc('start_focus_session',{p_session_type:kind,p_planned_duration_seconds:seconds,p_task_instance_id:null});
    if(!res.ok)return res;
    const{data}=await sb.from('user_focus_sessions').select('*').eq('id',res.data).maybeSingle();
-   commit(data,offsetFrom(data,res.mid));setMiniHidden(false);changedRef.current?.();return{ok:true,data};
+   commit(data,offsetFrom(data,res.mid));playSound('focusStart');setMiniHidden(false);changedRef.current?.();return{ok:true,data};
   }finally{setBusy(false)}
  },[busy,demo,session,sb,commit,ar,setMiniHidden]);
 
  const pause=useCallback(async()=>{
   const r=rowRef.current;if(!r||r.status!=='active'||busy)return{ok:false};setBusy(true);
+  // The timer also pauses itself when the time runs out; that moment has its own sound.
+  const sound=()=>{if(elapsedOf(r,Date.now(),offsetRef.current)<r.planned_duration_seconds)playSound('focusPause')};
   try{
-   if(demo){const n=Date.now();commit({...r,status:'paused',elapsed_seconds:Math.min(r.planned_duration_seconds,elapsedOf(r,n,0)),segment_started_at:null,paused_at:new Date(n).toISOString()},0);return{ok:true}}
+   if(demo){const n=Date.now();commit({...r,status:'paused',elapsed_seconds:Math.min(r.planned_duration_seconds,elapsedOf(r,n,0)),segment_started_at:null,paused_at:new Date(n).toISOString()},0);sound();return{ok:true}}
    const res=await rpc('pause_focus_session',{p_session_id:r.id});
    if(!res.ok){await reload();return res}
-   commit(res.data);changedRef.current?.();return res;
+   commit(res.data);sound();changedRef.current?.();return res;
   }finally{setBusy(false)}
  },[busy,demo,commit,reload,session,sb]);
 
  const resume=useCallback(async()=>{
   const r=rowRef.current;if(!r||r.status!=='paused'||busy)return{ok:false};setBusy(true);
   try{
-   if(demo){commit({...r,status:'active',segment_started_at:new Date().toISOString(),paused_at:null},0);return{ok:true}}
+   if(demo){commit({...r,status:'active',segment_started_at:new Date().toISOString(),paused_at:null},0);playSound('focusStart');return{ok:true}}
    const res=await rpc('resume_focus_session',{p_session_id:r.id});
    if(!res.ok){await reload();return res}
-   commit(res.data,offsetFrom(res.data,res.mid));changedRef.current?.();return res;
+   commit(res.data,offsetFrom(res.data,res.mid));playSound('focusStart');changedRef.current?.();return res;
   }finally{setBusy(false)}
  },[busy,demo,commit,reload,session,sb]);
 
  const finish=useCallback(async(completed=true)=>{
   const r=rowRef.current;if(!r||busy)return{ok:false};setBusy(true);
   try{
-   if(demo){commit(null);notifyRef.current?.(ar?'انتهت الجلسة التجريبية. سجّل الدخول لحفظ جلساتك.':'Preview session finished. Sign in to save sessions.');return{ok:true}}
+   if(demo){commit(null);playSound(completed?'done':'focusPause');notifyRef.current?.(ar?'انتهت الجلسة التجريبية. سجّل الدخول لحفظ جلساتك.':'Preview session finished. Sign in to save sessions.');return{ok:true}}
    const res=await rpc('finish_focus_session',{p_session_id:r.id,p_cancelled:!completed});
    if(!res.ok){await reload();return res}
-   commit(null);changedRef.current?.();return res;
+   commit(null);playSound(completed?'done':'focusPause');changedRef.current?.();return res;
   }finally{setBusy(false)}
  },[busy,demo,commit,reload,ar,session,sb]);
 
