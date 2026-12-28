@@ -88,3 +88,11 @@
 .module-toggle .path-chip{display:inline-block;margin-inline-start:8px}
 .lesson-next{display:inline-flex;align-items:center;gap:8px;width:auto;white-space:normal;text-align:start}
 .roadmap-as-user{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0 0 18px}
+/* Books: free / paid label and the library page */
+.lesson-video-tags .book-badge{font-weight:700;color:#2f6b57}
+.lesson-video-tags .book-paid{color:#8a5a1f}
+.library-group{margin-bottom:28px}
+.library-group h2{font-size:20px;margin:0 0 12px}
+.library-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.library-card h3,.library-card p{margin:0}
+.library-card .resource-place{margin:auto 0 0}
