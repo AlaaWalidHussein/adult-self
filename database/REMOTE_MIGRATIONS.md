@@ -81,3 +81,4 @@ Do not reapply these migrations manually. Use Supabase's migration history as th
 - `077_content_batch3_leftovers.sql`: written by hand. The last 7 approved videos of review batch 3 in six existing lessons, 4 core. 285 published lessons, 1055 links. DEV + PROD.
 - `078_content_books.sql`: 34 books (23 free, 11 paid) from `scripts/curriculum/build_books_migration.py`, all supplementary. 285 published lessons, 1089 links. DEV + PROD.
 - `079_content_last_five.sql`: written by hand. The last 5 approved videos in existing lessons, 2 core. 285 published lessons, 1094 links. DEV + PROD.
+- `081_hide_paid_books.sql`: the 11 paid books become `unavailable`, so they leave the lessons and the library; rows and lesson links stay for a restore. 23 free books remain. DEV + PROD.
