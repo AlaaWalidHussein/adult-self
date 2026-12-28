@@ -21,7 +21,7 @@ create temp table _books on commit drop as
 select a[1] key, a[2] lesson, a[3]::int ord, a[4] access, nullif(a[5],'') pages, a[6] author, a[7] title, replace(a[8],'~~',E'\\n') summary, a[9] url, a[10] lang, a[11] dom
 from (select string_to_array(x,'¦') a from regexp_split_to_table($d$""" + '\n'.join(rows) + """$d$,'\\n') x) t;
 select public._load_content_map(jsonb_build_object(
- 'links',(select jsonb_agg(jsonb_build_object('key',key,'type','book','url',url,'title',title,'channel',author,'format',pages||' صفحة','language',lang,'domain',dom)) from _books),
+ 'links',(select jsonb_agg(distinct jsonb_build_object('key',key,'type','book','url',url,'title',title,'channel',author,'format',pages||' صفحة','language',lang,'domain',dom)) from _books),
  'lessons',(select jsonb_agg(j) from (select jsonb_build_object('code',l.code,'module',m.code,'display_order',l.display_order,'slug',l.slug,'title',l.title,'suggested_week',l.suggested_week,
    'videos',jsonb_agg(jsonb_build_object('key',b.key,'display_order',b.ord,'learning_role','understanding','importance','supplementary','resource_role','supplementary','suggested_week',l.suggested_week,'summary',b.summary,'why_selected','قراءة للتوسع في موضوع الدرس.','link_confidence','مقبول: كتب'))) j
    from _books b join public.lessons l on l.code=b.lesson join public.modules m on m.id=l.module_id group by l.id,m.code) q)));
