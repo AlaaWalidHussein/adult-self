@@ -33,3 +33,24 @@
 .focus-chip.is-up{border-color:var(--accent,#6f9a7b);color:var(--accent,#6f9a7b)}
 @media(max-width:600px){.focus-mini:not(.minimized){width:min(220px,calc(100vw - 16px))}.focus-mini .mini-btn{font-size:11px;gap:4px}.focus-mini .mini-time strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.focus-mini .mini-progress span{transition:none}}
+/* Focus page: timer on the physical left, distractions on the right, in both languages. Stacked (timer first) on small screens. */
+.focus-split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
+.app-shell .focus-split>.panel{margin:0}
+@media(min-width:961px){
+ .focus-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell[dir=rtl] .focus-split>.distraction-panel{order:-1}
+ .focus-split>.focus-workspace{align-content:center;overflow:hidden}
+}
+.focus-current{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#e4eae2)}
+.focus-current h4{margin:0 0 6px;font-size:14px}
+.focus-distractions{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.focus-current .focus-distractions{max-height:260px;overflow:auto}
+.focus-distractions li{padding:8px 12px;border-inline-start:3px solid var(--accent,#6f9a7b);border-radius:8px;background:color-mix(in srgb,var(--accent,#6f9a7b) 8%,transparent)}
+.app-shell .focus-distractions p{margin:2px 0 0;color:inherit;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.focus-stamp{display:inline-block;white-space:nowrap;font-size:12px;color:var(--muted,#5c6b64)}
+.focus-history-session{border:1px solid var(--line,#e4eae2);border-radius:14px;padding:14px 16px;margin-top:12px}
+.focus-history-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.focus-history-top span,.focus-history-top small,.app-shell .history-empty-note{color:var(--muted,#5c6b64);font-size:12px}
+.focus-history-top small{margin-inline-start:auto}
+.focus-steps{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 10px}
+.app-shell .history-empty-note{margin:6px 0 0}
