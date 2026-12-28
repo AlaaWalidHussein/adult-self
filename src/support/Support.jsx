@@ -5,8 +5,8 @@ import { HandHeart, Heart, Check, X, RefreshCw } from 'lucide-react';
 import './support.css';
 import { w } from '../wording.js';
 
-const num = (n, ar) => ar ? Number(n).toLocaleString('ar-EG') : String(n);
-const day = (v, ar) => v ? new Date(v).toLocaleDateString(ar ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const num = (n, ar) => ar ? Number(n).toLocaleString('ar-EG-u-nu-latn') : String(n);
+const day = (v, ar) => v ? new Date(v).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const STATUS = { pending: ['مستني التأكيد', 'Waiting for confirmation'], paid: ['اتأكد، شكرًا ليك', 'Confirmed, thank you'], cancelled: ['اتلغى', 'Cancelled'] };
 const errText = (e, ar) => /bad_amount/.test(e?.message) ? (ar ? 'اكتب مبلغ صحيح.' : 'Enter a valid amount.')
   : /too_many_pending/.test(e?.message) ? (ar ? 'عندك طلبات كتير مستنية. كمّل أو الغي واحد الأول.' : 'Too many pending. Finish or cancel one first.')

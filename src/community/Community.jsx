@@ -34,8 +34,8 @@ const L = {
     whatShows: 'اللي بيظهر منك: اسمك المفضل وكود المستخدم بس. مذكراتك ومهامك ونقاطك وعباداتك وكل بياناتك التانية مش بتظهر لحد.',
     space: { women: 'مساحة النساء', men: 'مساحة الرجال' },
     accept: 'قرأت القواعد وموافق عليها', join: 'ادخل المجتمع',
-    banned: 'حسابك موقوف من المجتمع. باقي التطبيق شغال عادي.',
-    rooms: 'الغرف', general: 'عام', pillars: 'الركائز',
+    banned: 'حسابك موقوف من المجتمع. باقي الموقع شغال عادي.',
+    rooms: 'الغرف', general: 'عام', pillars: 'المحاور',
     placeholder: 'اكتب رسالة… (Enter للإرسال، Shift+Enter لسطر جديد)', send: 'إرسال',
     empty: 'لسه مفيش رسايل هنا. ابدأ أنت بكلمة طيبة 🤍',
     older: 'رسايل أقدم', loading: 'بنحمّل…',
@@ -155,7 +155,7 @@ const initials = n => (n || '?').trim().slice(0, 1).toUpperCase();
 const timeLabel = (iso, lang) => {
   const d = new Date(iso), now = new Date();
   const sameDay = d.toDateString() === now.toDateString();
-  return d.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', sameDay ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', sameDay ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 };
 
 function Dialog({ title, onClose, children }) {

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Lightbulb, Send, X, Clock3, CheckCircle2, XCircle } from 'lucide-react';
+import { isFemale } from '../wording.js';
 
 // "Suggest a resource" box under a lesson. Suggestions go to the admin (037_resource_suggestions);
 // nothing is shown to other users unless the admin accepts it.
@@ -16,7 +17,7 @@ const T = {
     st: { pending: 'مستني المراجعة', accepted: 'اتقبل واتضاف', rejected: 'مش هيتضاف' },
     errors: {
       bad_url: 'الرابط لازم يبدأ بـ https:// ومن غير مسافات.', title_required: 'اكتب اسم الفيديو أو الكتاب.',
-      daily_limit: 'وصلت لحد الاقتراحات النهارده (١٠). جرّب بكرة.', lesson_limit: 'عندك ٣ اقتراحات مستنية مراجعة في الدرس ده. استنى لما تتراجع.',
+      daily_limit: 'وصلت لحد الاقتراحات النهارده (10). جرّب بكرة.', lesson_limit: 'عندك 3 اقتراحات مستنية مراجعة في الدرس ده. استنى لما تتراجع.',
       already_suggested: 'إنت اقترحت الرابط ده قبل كده للدرس ده.', already_in_lesson: 'الرابط ده موجود فعلًا في الدرس.',
       generic: 'حصلت مشكلة، جرّب تاني.',
     },
@@ -38,9 +39,18 @@ const T = {
     },
   },
 };
+const AR_FEMALE = {
+  ...T.ar,
+  title: 'تعرفي فيديو أو كتاب يدعم الدرس ده؟', desc: 'ابعتيه كاقتراح، والإدارة هتراجعه. لو اتقبل هيظهر في الدرس لكل الناس.',
+  open: 'اقترحي مصدر', signIn: 'سجّلي الدخول عشان تقدري تقترحي مصدر.', send: 'ابعتي الاقتراح',
+  errors: {
+    ...T.ar.errors, title_required: 'اكتبي اسم الفيديو أو الكتاب.', daily_limit: 'وصلتي لحد الاقتراحات النهارده (10). جرّبي بكرة.',
+    lesson_limit: 'عندك 3 اقتراحات مستنية مراجعة في الدرس ده. استني لما تتراجع.', already_suggested: 'إنتي اقترحتي الرابط ده قبل كده للدرس ده.', generic: 'حصلت مشكلة، جرّبي تاني.',
+  },
+};
 
 export default function SuggestResource({ sb, lang, lessonId, demo }) {
-  const t = T[lang === 'ar' ? 'ar' : 'en'];
+  const t = lang === 'ar' ? (isFemale() ? AR_FEMALE : T.ar) : T.en;
   const [uid, setUid] = useState(null), [open, setOpen] = useState(false), [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ kind: 'video', url: '', title: '', author: '', note: '' });
   const [msg, setMsg] = useState(null), [mine, setMine] = useState([]);

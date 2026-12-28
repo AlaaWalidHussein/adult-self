@@ -32,7 +32,7 @@ L.ar_f = { ...L.ar,
   deleteConfirm: 'تمسحي الملاحظة دي؟', signIn: 'سجّل الدخول عشان تحفظ ملاحظاتك.', error: 'حصلت مشكلة، جرّبي تاني.' };
 const linkify = s => s.split(/(https?:\/\/[^\s]+)/g).map((p, i) => /^https?:\/\//.test(p)
   ? <a key={i} href={p} target="_blank" rel="noopener noreferrer" dir="ltr">{p}</a> : p);
-const stamp = (iso, lang) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const stamp = (iso, lang) => new Date(iso).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
 export default function SelfNotesPage({ sb, session, lang, demo, notify, gender }) {
   const t = L[lang === 'ar' ? (gender === 'female' ? 'ar_f' : 'ar') : 'en'];

@@ -22,6 +22,10 @@
 .lesson-video-body{flex:1;min-width:0}
 .lesson-video-body h4{margin:6px 0 2px;color:#24483f;font-size:15px;line-height:1.5}
 .lesson-video-body p{margin:8px 0 10px;color:#4f665e;line-height:1.75;font-size:13.5px}
+.lesson-step{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--soft,#eef5f1);color:var(--ink,#24483f)}
+.lesson-step>svg{flex:0 0 auto}.lesson-step p{flex:1 1 220px;margin:0;color:inherit}
+.lesson-step .ghost-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px}.lesson-step-added{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.lesson-write{width:auto;display:inline-flex;align-items:center;gap:8px;margin:0 0 14px}
 .lesson-video-author{color:#8ba196;font-size:12px}
 .lesson-video-tags{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#7a9389}
 .lesson-video-tags span{display:inline-flex;align-items:center;gap:4px;background:#f1f6f3;border-radius:999px;padding:3px 9px}
@@ -96,3 +100,4 @@
 .library-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .library-card h3,.library-card p{margin:0}
 .library-card .resource-place{margin:auto 0 0}
+.lesson-plan-link{margin-top:10px}

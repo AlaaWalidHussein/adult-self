@@ -12,23 +12,23 @@ const L = {
   ar: {
     kicker: 'لوحة الإشراف', title: 'إدارة الموقع',
     desc: 'نظرة عامة على الموقع والمستخدمين، مع الحفاظ على خصوصية كل واحد.',
-    privacy: 'خصوصية المستخدمين محفوظة: اللوحة دي بتعرض أرقام عامة وبيانات أساسية بس. اليوميات والملاحظات والمهام والعادات والصلاة والأذكار والنقاط الشخصية مش ظاهرة لأي مشرف.',
+    privacy: 'خصوصية المستخدمين محفوظة: اللوحة دي بتعرض أرقام عامة وبيانات أساسية بس. المذكّرات والملاحظات والمهام والعادات والصلاة والأذكار والنقاط الشخصية مش ظاهرة لأي مشرف.',
     tabs: { overview: 'نظرة عامة', users: 'المستخدمين', suggestions: 'اقتراحات المصادر', updates: 'الإشعارات', support: 'الدعم' },
     refresh: 'تحديث', loading: 'جاري التحميل…', denied: 'الصفحة دي للمشرفين بس.', error: 'حصلت مشكلة، جرّبي تاني.',
-    users: 'المستخدمين', verified: 'أكدوا الإيميل', new7: 'جداد آخر ٧ أيام', new30: 'جداد آخر ٣٠ يوم',
-    active1: 'نشطين النهارده', active7: 'نشطين آخر ٧ أيام', active30: 'نشطين آخر ٣٠ يوم',
+    users: 'المستخدمين', verified: 'أكدوا الإيميل', new7: 'جداد آخر 7 أيام', new30: 'جداد آخر 30 يوم',
+    active1: 'نشطين النهارده', active7: 'نشطين آخر 7 أيام', active30: 'نشطين آخر 30 يوم',
     lessons: 'دروس اتكملت', learners: 'بيتعلموا (خلصوا درس أو أكتر)', published: 'دروس منشورة',
-    ch30: 'تحديات اتعملت آخر ٣٠ يوم', chUsers: 'مستخدمين عملوا تحديات',
+    ch30: 'تحديات اتعملت آخر 30 يوم', chUsers: 'مستخدمين عملوا تحديات',
     community: 'المجتمع', women: 'مساحة البنات', men: 'مساحة الشباب', banned: 'محظورين',
-    msgs7: 'رسائل آخر ٧ أيام', reports: 'بلاغات مفتوحة', openMod: 'افتحي مراجعة البلاغات',
-    signups: 'التسجيلات في آخر ١٢ أسبوع', gender: 'النوع', countries: 'أكتر البلاد', topLessons: 'أكتر الدروس اكتمالًا',
+    msgs7: 'رسايل آخر 7 أيام', reports: 'بلاغات مفتوحة', openMod: 'افتحي مراجعة البلاغات',
+    signups: 'التسجيلات في آخر 12 أسبوع', gender: 'النوع', countries: 'أكتر البلاد', topLessons: 'أكتر الدروس اكتمالًا',
     g: { female: 'أنثى', male: 'ذكر', prefer_not_to_say: 'فضّل ميقولش', unset: 'مش محدد' },
     none: 'لسه مفيش بيانات.',
     search: 'دوّري بالاسم أو الإيميل أو الكود', total: n => `${n} مستخدم`,
     col: { who: 'المستخدم', joined: 'سجّل', last: 'آخر نشاط', status: 'الحالة', lessons: 'دروس', community: 'المجتمع' },
     verifiedYes: 'مأكد', verifiedNo: 'مش مأكد', admin: 'مشرف', notMember: 'مش عضو',
     st: { active: 'نشط', banned: 'محظور' }, mutedUntil: 'مكتوم لحد',
-    mute: 'كتم ٢٤ ساعة', unmute: 'إلغاء الكتم', ban: 'حظر من المجتمع', unban: 'إلغاء الحظر', sure: 'متأكدة؟ اضغطي تاني',
+    mute: 'كتم 24 ساعة', unmute: 'إلغاء الكتم', ban: 'حظر من المجتمع', unban: 'إلغاء الحظر', sure: 'متأكدة؟ اضغطي تاني',
     done: 'اتنفذ', more: 'عرض المزيد', never: '—',
     sg: { pending: 'مستنية المراجعة', accepted: 'اتقبلت', rejected: 'اترفضت', empty: 'مفيش اقتراحات هنا.',
       lesson: 'الدرس', by: 'من', sameLink: n => `${n} أشخاص اقترحوا نفس الرابط`, exists: 'الرابط ده موجود كمصدر في درس تاني',
@@ -71,7 +71,7 @@ const L = {
   },
 };
 
-const fmtDate = (v, ar) => v ? new Date(v).toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const fmtDate = (v, ar) => v ? new Date(v).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 const fmtRel = (v, ar) => {
   if (!v) return '—';
   const d = (Date.now() - new Date(v).getTime()) / 86400000;
@@ -80,7 +80,7 @@ const fmtRel = (v, ar) => {
   if (d < 30) return ar ? `من ${Math.floor(d)} يوم` : `${Math.floor(d)} days ago`;
   return fmtDate(v, ar);
 };
-const num = (n, ar) => (n ?? 0).toLocaleString(ar ? 'ar-EG' : 'en-US');
+const num = (n, ar) => (n ?? 0).toLocaleString(ar ? 'ar-EG-u-nu-latn' : 'en-US');
 const tr = (v, lang) => v && typeof v === 'object' ? (v[lang] || v.ar || v.en || '') : (v || '');
 const flag = c => c && /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 0x1F1A5 + ch.charCodeAt(0))) : '';
 
@@ -94,7 +94,7 @@ function Bars({ rows, ar, label }) {
     {rows.map(r => <div key={r.week} className="adm-bar" title={`${fmtDate(r.week, ar)}: ${r.n}`}>
       <span className="adm-bar-n">{r.n ? num(r.n, ar) : ''}</span>
       <span className="adm-bar-fill" style={{ height: `${Math.max(r.n ? 6 : 2, (r.n / max) * 100)}%` }} />
-      <span className="adm-bar-x">{new Date(r.week).toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'numeric' })}</span>
+      <span className="adm-bar-x">{new Date(r.week).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'numeric' })}</span>
     </div>)}
   </div>;
 }
@@ -182,7 +182,7 @@ function UsersTab({ sb, t, ar, notify }) {
           <td>{num(u.lessons_done, ar)}</td>
           <td>{!u.space ? <span className="adm-muted">{t.notMember}</span> : <div className="adm-comm">
             <span>{u.space === 'women' ? t.women : t.men} · <span className={'adm-tag ' + (u.community_status === 'banned' ? 'bad' : 'ok')}>{t.st[u.community_status] || u.community_status}</span></span>
-            {muted && <small className="adm-muted">{t.mutedUntil} {new Date(u.muted_until).toLocaleString(ar ? 'ar-EG' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })}</small>}
+            {muted && <small className="adm-muted">{t.mutedUntil} {new Date(u.muted_until).toLocaleString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })}</small>}
             {u.community_role !== 'moderator' && <div className="adm-actions">
               {muted ? <button className="ghost-btn" disabled={!!busy} onClick={() => act(u, 'unmute')}><Volume2 size={13} />{t.unmute}</button>
                 : u.community_status !== 'banned' && <button className="ghost-btn" disabled={!!busy} onClick={() => act(u, 'mute')}><VolumeX size={13} />{t.mute}</button>}

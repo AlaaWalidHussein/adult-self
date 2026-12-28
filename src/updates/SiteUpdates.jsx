@@ -6,8 +6,8 @@ import { w } from '../wording.js';
 // Site updates (080_site_updates.sql): the bell every signed-in user has, and the admin tab that fills it.
 
 const RECHECK_MS = 5 * 60 * 1000;
-const fmt = (d, ar) => new Date(d).toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const num = (n, ar) => Number(n || 0).toLocaleString(ar ? 'ar-EG' : 'en-GB');
+const fmt = (d, ar) => new Date(d).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const num = (n, ar) => Number(n || 0).toLocaleString(ar ? 'ar-EG-u-nu-latn' : 'en-GB');
 const textOf = (u, ar) => ({ title: (!ar && u.title_en) || u.title_ar, body: (!ar && u.body_en) || u.body_ar });
 
 function UpdateItem({ u, ar, pageName, onOpen }) {
@@ -63,7 +63,7 @@ export function UpdatesBell({ sb, userId, lang, pages, onGo }) {
   return <div className="upd" ref={box}>
     <button type="button" ref={button} className="icon-btn upd-bell" title={label} aria-expanded={open}
       aria-label={unread ? (ar ? `${label}، ${num(unread, ar)} جديد` : `${label}, ${unread} new`) : label} onClick={toggle}>
-      <Bell size={17} />{unread > 0 && <span className="upd-count">{unread > 9 ? (ar ? '+٩' : '9+') : num(unread, ar)}</span>}
+      <Bell size={17} />{unread > 0 && <span className="upd-count">{unread > 9 ? (ar ? '+9' : '9+') : num(unread, ar)}</span>}
     </button>
     {open && <section className="upd-panel" aria-label={label}>
       <header><h3>{label}</h3><button type="button" className="icon-btn" aria-label={ar ? 'إغلاق' : 'Close'} onClick={close}><X size={16} /></button></header>

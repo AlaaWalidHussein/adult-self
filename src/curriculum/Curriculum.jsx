@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, Lock, PlayCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Compass, ExternalLink, Footprints, Lock, PenLine, PlayCircle, Plus, Search } from 'lucide-react';
 import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
 import { playSound } from '../sounds.js';
-import { w, countAr } from '../wording.js';
+import { w, countAr, isFemale } from '../wording.js';
+import { splitNote, useSteps } from './step.js';
 import { withIcons } from '../themeArt.jsx';
 import { BookBadge, BookLink } from '../library/BookBadge.jsx';
 import { isSequential, lockedLessons, readOpened, writeOpened } from './lessonOrder.js';
@@ -63,8 +64,12 @@ function minutesLabel(n, ar) {
 const lessonsLabel = (n, ar) => ar ? countAr(n, 'درس واحد', 'درسين', 'دروس', 'درس') : `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 const modulesLabel = (n, ar) => ar ? countAr(n, 'وحدة واحدة', 'وحدتين', 'وحدات', 'وحدة') : `${n} ${n === 1 ? 'module' : 'modules'}`;
 
-export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone, next, onNext }) {
+export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, session, notify, onGo, onProgress, done, onDone, next, onNext }) {
   const ar = lang === 'ar';
+  const uid = session?.user?.id, signedIn = !!uid;
+  const steps = useSteps();
+  const [added, setAdded] = useState(() => new Set());
+  const [adding, setAdding] = useState('');
   const [items, setItems] = useState(null);
   const [hadith, setHadith] = useState([]);
   const focusRef = useRef(null);
@@ -87,6 +92,38 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
       .then(({ data }) => { if (live) setItems((data || []).filter(x => x.resources)); });
     return () => { live = false; };
   }, [sb, demo, lesson.id]);
+
+  // Steps of this lesson already sent to the user's tasks, so the button never adds one twice.
+  const fromLesson = `من درس: ${tr(lesson.title, 'ar')}`;
+  useEffect(() => {
+    if (!sb || demo || !uid) { setAdded(new Set()); return undefined; }
+    let live = true;
+    sb.from('user_task_instances').select('title_override').eq('description_override->>ar', fromLesson)
+      .then(({ data }) => { if (live) setAdded(new Set((data || []).map(x => x.title_override?.ar))); });
+    return () => { live = false; };
+  }, [sb, demo, uid, fromLesson]);
+  const addStep = async step => {
+    if (!uid || demo) return notify?.(ar ? 'سجّل الدخول الأول عشان تتحفظ في مهامك.' : 'Sign in first to save it in your tasks.');
+    setAdding(step);
+    const now = new Date();
+    const { error } = await sb.from('user_task_instances').insert({
+      user_id: uid, is_personal_task: true, task_template_id: null, lesson_id: null, module_id: null,
+      title_override: { ar: step, en: step },
+      description_override: { ar: fromLesson, en: `From lesson: ${tr(lesson.title, 'en')}` },
+      scheduled_date: [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-'),
+      priority: 'normal', estimated_minutes: 15, status: 'not_started',
+    });
+    setAdding('');
+    if (error) return notify?.(ar ? w('ماتحفظتش. جرّبي تاني.', 'ماتحفظتش. جرّب تاني.') : 'Not saved. Please try again.');
+    setAdded(prev => new Set(prev).add(step));
+    notify?.(ar ? 'اتضافت لمهام النهارده' : 'Added to today’s tasks');
+    onProgress?.();
+    return undefined;
+  };
+  const writeAbout = () => {
+    writePlace('journal.draftTitle', ar ? `اللي فهمته من درس: ${tr(lesson.title, 'ar')}` : `What I took from: ${tr(lesson.title, 'en')}`);
+    onGo?.('journal');
+  };
 
   const groups = useMemo(() => {
     const g = {};
@@ -117,7 +154,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
             <h3>{ar ? 'نص الحديث' : 'Hadith text (Arabic)'}</h3>
             <p className="lesson-hadith-text" dir="rtl" lang="ar">{h.text_ar}</p>
             {h.hadith_grading && <p className="lesson-hadith-grade" dir="rtl"><b>{ar ? 'الدرجة: ' : 'Grading: '}</b><bdi>{h.hadith_grading}</bdi></p>}
-            {dis && <div className="lesson-hadith-dispute" dir="rtl"><b>{ar ? 'فيه خلاف بين العلماء في درجته' : 'Scholars differ on its grading'}</b><p>{dis}</p><small>{ar ? 'المنصة لا تُرجّح ولا تُفتي؛ نعرض أقوال أهل العلم كما في الدرر السنية.' : 'The platform does not rule on this; scholars\' views are shown as listed on Dorar.'}</small></div>}
+            {dis && <div className="lesson-hadith-dispute" dir="rtl"><b>{ar ? 'فيه خلاف بين العلماء في درجته' : 'Scholars differ on its grading'}</b><p>{dis}</p><small>{ar ? 'الموقع لا يرجّح ولا يفتي؛ نعرض أقوال أهل العلم كما في الدرر السنية.' : 'The platform does not rule on this; scholars\' views are shown as listed on Dorar.'}</small></div>}
             <div className="lesson-hadith-links">
               {h.source_url && <a className="ghost-btn" href={h.source_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />Sunnah.com</a>}
               {dorar && <a className="ghost-btn" href={dorar} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{ar ? 'الدرر السنية' : 'Dorar'}</a>}
@@ -132,6 +169,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
           <h3>{(IMPORTANCE[k] || [k, k])[ar ? 0 : 1]}{launchFree && k !== 'core' && <span className="launch-free">{ar ? 'متاح مجانًا خلال فترة الانطلاق' : 'Free during the launch period'}</span>}</h3>
           {list.map(x => {
             const r = x.resources;
+            const { note, step, goal } = splitNote(tr(x.lesson_notes, lang), steps, isFemale());
             const thumb = r.youtube_video_id ? `https://i.ytimg.com/vi/${r.youtube_video_id}/mqdefault.jpg` : null;
             return (
               <article className={'panel lesson-video' + (r.id === focusId ? ' is-focus' : '')} ref={r.id === focusId ? focusRef : undefined} key={r.id}>
@@ -145,7 +183,15 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
                   </div>
                   <h4 dir="auto">{tr(r.title, lang)}</h4>
                   {r.author && <small dir="auto" className="lesson-video-author">{r.author}</small>}
-                  {tr(x.lesson_notes, lang) && <p dir="auto" style={{ whiteSpace: 'pre-line' }}>{withIcons(tr(x.lesson_notes, lang))}</p>}
+                  {note && <p dir="auto" style={{ whiteSpace: 'pre-line' }}>{withIcons(note)}</p>}
+                  {goal && <p dir="auto" className="lesson-goal"><b>{ar ? 'الهدف: ' : 'Goal: '}</b>{goal}</p>}
+                  {step && <div className="lesson-step">
+                    <Footprints size={17} aria-hidden="true" />
+                    <p dir="auto"><b>{ar ? 'خطوتك: ' : 'Your step: '}</b>{step}</p>
+                    {added.has(step)
+                      ? <span className="lesson-step-added"><Check size={14} />{ar ? 'في مهامك' : 'In your tasks'}</span>
+                      : <button type="button" className="ghost-btn" disabled={adding === step} onClick={() => addStep(step)}><Plus size={14} />{ar ? w('أضيفيها لمهامي', 'أضفها لمهامي') : 'Add to my tasks'}</button>}
+                  </div>}
                   {r.resource_type === 'book' ? <BookLink book={r} lang={lang} className="secondary-btn lesson-video-link" /> : r.direct_url && <a className="secondary-btn lesson-video-link" href={r.direct_url} target="_blank" rel="noreferrer noopener"><ExternalLink size={14} />{r.youtube_video_id ? (ar ? 'شاهد على يوتيوب' : 'Watch on YouTube') : (ar ? 'افتح الرابط' : 'Open link')}</a>}
                 </div>
               </article>
@@ -153,6 +199,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
           })}
         </section>
       ))}
+      {items && items.length > 0 && <button type="button" className="secondary-btn lesson-write" onClick={writeAbout}><PenLine size={16} />{ar ? w('اكتبي اللي فهمتيه في مذكّراتك', 'اكتب اللي فهمته في مذكّراتك') : 'Write what you took from this lesson'}</button>}
       {items !== null && !demo && (
         <section className={'panel lesson-done' + (done ? ' is-done' : '')}>
           {done
@@ -161,12 +208,12 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
         </section>
       )}
       {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
-      {items && items.length > 0 && <p className="tasks-footnote">{ar ? w('الملخصات من كتابة المنصة، والفيديوهات والكتب ملك أصحابها وتُعرض بروابطها فقط. خدي اللي يناسب طاقتك، والأساسي يكفي.','الملخصات من كتابة المنصة، والفيديوهات والكتب ملك أصحابها وتُعرض بروابطها فقط. خد اللي يناسب طاقتك، والأساسي يكفي.') : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
+      {items && items.length > 0 && <p className="tasks-footnote">{ar ? w('الملخصات من كتابة الموقع، والفيديوهات والكتب ملك أصحابها وبنعرض روابطها بس. خدي اللي يناسب طاقتك، والأساسي يكفي.','الملخصات من كتابة الموقع، والفيديوهات والكتب ملك أصحابها وبنعرض روابطها بس. خد اللي يناسب طاقتك، والأساسي يكفي.') : 'Summaries are written by the platform; videos belong to their creators and are linked only. Take what fits your energy; the core is enough.'}</p>}
     </div>
   );
 }
 
-export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify, onProgress, PageHead, Empty }) {
+export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify, onGo, onProgress, PageHead, Empty }) {
   const ar = lang === 'ar';
   const { pillars, modules, lessons, loading } = useCurriculum(sb, demo);
   const [expanded, setExpanded] = useState(() => readPlace('roadmap.module', ''));
@@ -202,7 +249,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
   }, [sb, demo, uid]);
   const markDone = async (lessonId, done) => {
     const { error } = await sb.rpc('set_my_lesson_done', { p_lesson_id: lessonId, p_done: done });
-    if (error) { notify?.(ar ? 'لم يتم الحفظ. حاول مرة ثانية.' : 'Not saved. Please try again.'); return; }
+    if (error) { notify?.(ar ? w('ماتحفظتش. جرّبي تاني.', 'ماتحفظتش. جرّب تاني.') : 'Not saved. Please try again.'); return; }
     if (done) playSound('done');
     setDoneIds(prev => { const next = new Set(prev); if (done) next.add(lessonId); else next.delete(lessonId); return next; });
     onProgress?.();
@@ -252,7 +299,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
   const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
   const siblings = open ? lessons.filter(l => l.module_id === open.module_id) : [];
   const nextLesson = open && siblings[siblings.indexOf(open) + 1];
-  if (open) return <div className="content"><LessonDetail key={open.id} next={nextLesson} onNext={() => openLesson(nextLesson)} sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} signedIn={!!uid} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
+  if (open) return <div className="content"><LessonDetail key={open.id} next={nextLesson} onNext={() => openLesson(nextLesson)} sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} session={session} notify={notify} onGo={onGo} onProgress={onProgress} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
   if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
