@@ -4,6 +4,7 @@
 // so it stays correct when the tab is in the background, the device sleeps,
 // or the page is reloaded.
 import{w}from'./wording.js';
+import{playSoundOnce}from'./sounds.js';
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState}from'react';
 import'./focusTimer.css';
 import{Check,Maximize2,Minimize2,Pause,Play,Timer,X,GripVertical}from'lucide-react';
@@ -146,6 +147,7 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
   if(!row||!timeUp)return;
   if(row.status==='active'&&!busy&&!handled.current.has(row.id+':pause')){handled.current.add(row.id+':pause');pause()}
   if(!timeUpIds.has(row.id)){
+   playSoundOnce(row.session_type==='focus'?'focusEnd':'breakEnd',row.id);
    const next=new Set(timeUpIds);next.add(row.id);setTimeUpIds(next);writeJSON(CACHE_KEY+'-timeup',[...next].slice(-20));
    const msg=row.session_type==='focus'?(ar?w('خلص وقت جلسة التركيز. أحسنتِ إنك رجعتي لنفسك.','خلص وقت جلسة التركيز. أحسنت إنك رجعت لنفسك.'):'Your focus time is up. Well done for showing up.'):(ar?'خلص وقت الاستراحة.':'Your break is over.');
    notifyRef.current?.(msg);

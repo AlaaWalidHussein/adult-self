@@ -4,6 +4,7 @@ import '../curriculum/curriculum.css';
 import './plan.css';
 import { w } from '../wording.js';
 import { forgetScroll, writePlace } from '../keepPlace.js';
+import { playSound } from '../sounds.js';
 import { DAYS, EMPTY_ANSWERS, FOCUSES, FOCUS_GROUPS, MAX_FOCUS, MINUTES, STAGES, TIMES, buildPlan, candidates, cleanAnswers, dayKey, effort, isComplete, reasonFor, schedule, weeksLeft } from './planRules.js';
 
 const tr = (v, l) => (v && typeof v === 'object' ? v[l] || v.ar || v.en || '' : v || '');
@@ -142,6 +143,7 @@ export default function PersonalPlanPage({ sb, session, lang, demo, notify, onGo
   const setDone = async (code, value) => {
     const { error } = await sb.rpc('set_my_lesson_done', { p_lesson_id: byCode[code].id, p_done: value });
     if (error) { saveFailed(); return false; }
+    if (value) playSound('done');
     setState(s => { const next = new Set(s.done); if (value) next.add(code); else next.delete(code); return { ...s, done: next }; });
     onProgress?.();
     return true;

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, Che
 import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
+import { playSound } from '../sounds.js';
 import { w } from '../wording.js';
 import { isSequential, lockedLessons, readOpened, writeOpened } from './lessonOrder.js';
 
@@ -196,6 +197,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
   const markDone = async (lessonId, done) => {
     const { error } = await sb.rpc('set_my_lesson_done', { p_lesson_id: lessonId, p_done: done });
     if (error) { notify?.(ar ? 'لم يتم الحفظ. حاول مرة ثانية.' : 'Not saved. Please try again.'); return; }
+    if (done) playSound('done');
     setDoneIds(prev => { const next = new Set(prev); if (done) next.add(lessonId); else next.delete(lessonId); return next; });
     onProgress?.();
   };
