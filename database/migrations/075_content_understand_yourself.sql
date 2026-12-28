@@ -1,0 +1,32 @@
+-- Two new lessons at the end of P04-M01: 13 more episodes of the Understand Yourself series (4 core). Episodes 17 and 20 are left out on purpose.
+-- Written by hand on the pattern of 068. Safe to run twice.
+select public._load_content_map($plan${"lessons":[{"code":"P04-M01-L13","module":"P04-M01","display_order":13,"slug":"p04-m01-l13","title":{"ar":"أعرف نفسي وأتقبّلها","en":"Knowing and Accepting Myself"},"suggested_week":6},{"code":"P04-M01-L14","module":"P04-M01","display_order":14,"slug":"p04-m01-l14","title":{"ar":"أعبّر عن نفسي وأتغيّر","en":"Expressing Myself and Changing"},"suggested_week":6}]}$plan$::jsonb);
+with t as (select string_to_array(x,'¦') a from regexp_split_to_table($d$xJYNY6VbU8g¦P04-M01-L13¦1¦crps¦13¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 3 ) فحص الذات | أكتشف أعماق ذاتك المخفية مع عائشة الحليبي¦فحص النفس بصدق: إزاي ننتقل من إننا مش واخدين بالنا من نقطة ضعف، لحد ما السلوك الجديد يبقى تلقائي. ~M يختار صفة واحدة ويكتب هو فين منها دلوقتي.¦فحص النفس بصدق.
+BpUKPK1oplA¦P04-M01-L13¦2¦sups¦20¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 4 ) علاقتك بنفسك | تواصل مع نفسك وانتبه إلى عالمك الداخلي مع عائشة الحليبي¦المحتوى ده يساعدك تفهم نفسك، مش تشخيص.~~معاملة النفس برحمة واهتمام، وعلامات ضعف تقدير الذات زي صعوبة قول «لا»، وفكرة دفتر خاص لملاحظة النفس.¦علاقة رحيمة بالنفس.
+JTxOp_xsVsQ¦P04-M01-L13¦3¦srps¦26¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 7 ) الجانب المظلم | كيف تضيء ذاتك بالكامل مع عائشة الحليبي¦الاعتراف بالصفات السلبية بدل إنكارها، والعمل على عكسها، زي الكرم بدل البخل. فكرة «الظل» هنا نظرية من مدرسة كارل يونغ.¦الاعتراف بالصفات السلبية.
+eZOitmsGYfA¦P04-M01-L13¦4¦saps¦29¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 8 ) تقبل الذات | كيف تتجاوز الرفض الداخلي - فن تقبل الذات مع عائشة الحليبي¦تقبّل النفس من غير شروط كبداية هادية للتغيير، مش رضا بالغلط ولا وقوف عند العيب.¦تقبّل النفس بداية للتغيير.
+D8ON2hRfAw0¦P04-M01-L13¦5¦sups¦22¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 9 ) حب الذات | كيف تتخلص من كره الذات وتحب ذاتك مع عائشة الحليبي¦تقدير النفس كشكر لله على نعمه، والفرق بينه وبين الأنانية، وإن اختياراتنا ما تبقاش مرهونة برضا الناس.¦تقدير النفس من غير أنانية.
+XGsT7bNQNJ8¦P04-M01-L13¦6¦sups¦27¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 10 ) الجمال الخارجي | كيف تنتقي الجمال من الكون ..!؟ مع عائشة الحليبي¦الشكل بيتغير مع الوقت، والاهتمام بالمظهر أريح لما يكون من تقدير للنفس مش من إحساس بالنقص.¦نظرة هادية للشكل.
+MR3L1s2Sdm0¦P04-M01-L14¦1¦sups¦54¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 12 ) الحاجات النفسية | كيف تشبع حاجتك النفسية ؟ وتتوازن مع عائشة الحليبي¦المحتوى ده يساعدك تفهم نفسك، مش تشخيص.~~احتياجاتنا من الأمان للحب للتقدير على نموذج ماسلو، وهو نموذج للفهم مش ترتيب ثابت لكل الناس، والتعبير عن الاحتياج بدل كتمانه.¦فهم الاحتياجات.
+VB63jFpafnU¦P04-M01-L14¦2¦saps¦32¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 13 ) التعبير عن الذات | كيف تعبر عن ذاتك الصادقة ؟ مع عائشة الحليبي¦الفرق بين التعبير الصادق والمجاملة خوفًا من الرفض، وبين الذات والمشاعر العابرة، من غير إيذاء لحد.¦تعبير صادق من غير إيذاء.
+-H6i3bO-XCE¦P04-M01-L14¦3¦crps¦37¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 14 ) القبول الخارجي |عندما تطلب المكانة من الآخرين .. عائشة الحليبي¦طلب القيمة من نظرة الناس بيستنزف، والبداية إننا نلاحظه ونعترف بيه لنفسنا بهدوء. ~M يكتب موقف واحد عمل فيه حاجة عشان القبول، وكان هيعمل إيه من غيره.¦القيمة من غير انتظار الناس.
+yj_-REsCfVM¦P04-M01-L14¦4¦srps¦14¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 15 ) كمال الأشياء بالنقص | تعلم فن التخلي عن اي شئ يتعب روحك..عائشة الحليبي¦الكلام هنا عن العلاقات المؤذية، مش دعوة لقطع الرحم أو إنهاء الجواز مع أول ألم.~~تقبّل إن مش كل حاجة هتكتمل بالصورة اللي في دماغنا، وإن الخوف من الفقد والوحدة ممكن يخلّينا نتمسك باللي بيأذينا.¦التخلي عن اللي بيأذي.
+X4LVhjkS-S8¦P04-M01-L14¦5¦caps¦46¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 16 ) التغيير | كيف تغير من نفسك وتطورها للأفضل ؟ .. مع عائشة الحليبي¦تلات مداخل للتغيير: الأفكار والعادات والبيئة، والبدء بواحد منهم. ~M يختار مدخل واحد ويحدد خطوة صغيرة للأسبوع ده.¦مداخل التغيير.
+OAQYUp6Pqcg¦P04-M01-L14¦6¦saps¦33¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 18 ) الشغف - كيف أكتشف شغفي؟ مع مطورة المواهب أ/سميرة الجلال وعائشة الحليبي¦الشغف محتاج سعي وتجربة: تدوين الأنشطة والمشاعر، وأسئلة عن الطفولة والقيم، وتجريب فعلي، من غير ما يتعارض مع قيمنا.¦تجريب الشغف.
+BaAKMiJ5mws¦P04-M01-L14¦7¦caps¦33¦فيديو¦عائشة الحليبي¦سلسلة افهم نفسك ( الحلقة 19 ) التوازن في الحياة | كيف تحقق أهدافك ؟ .. مع عائشة الحليبي¦أهداف موزعة على جوانب الحياة بدل التركيز على جانب واحد، من هدف كبير لخطوة الشهر ده. ~M يختار جانبين مهملين، ويكتب لكل واحد هدف للشهر.¦أهداف متوازنة.$d$,'\n') x),
+r as (select a, case left(a[4],1) when 'c' then 'core' when 'e' then 'enrichment' else 'supplementary' end imp,
+ case substr(a[4],2,1) when 'f' then 'foundation' when 'u' then 'understanding' when 'a' then 'application' else 'reflection' end rol,
+ case substr(a[4],3,1) when 'i' then 'islamic' when 'p' then 'psychological' when 's' then 'scientific' else 'general' end dom,
+ case right(a[4],1) when 's' then 'مقبول: سلسلة' else 'مقبول: دفعة 4' end conf,
+ replace(replace(a[9],'~M','المخرج:'),'~~',E'\n') s from t)
+select public._load_content_map(jsonb_build_object(
+ 'videos',(select jsonb_agg(v) from (select distinct on (a[1]) jsonb_build_object('key','yt:'||a[1],'type','video','video_id',a[1],'url','https://www.youtube.com/watch?v='||a[1],'title',a[8],'channel',a[7],'minutes',a[5]::int,'format',a[6],'language','ar','domain',dom) v from r) d),
+ 'lessons',(select jsonb_agg(j) from (select jsonb_build_object('code',l.code,'module',m.code,'display_order',l.display_order,'slug',l.slug,'title',l.title,'suggested_week',l.suggested_week,
+   'videos',jsonb_agg(jsonb_build_object('key','yt:'||a[1],'display_order',a[3]::int,'learning_role',rol,'importance',imp,'resource_role',case imp when 'core' then 'core' else 'supplementary' end,'suggested_week',l.suggested_week,'summary',s,'why_selected',a[10],'link_confidence',conf))) j
+   from r join public.lessons l on l.code=a[2] join public.modules m on m.id=l.module_id group by l.id,m.code) q)));
+update public.lessons set status = 'published' where code in ('P04-M01-L13','P04-M01-L14');
+-- Suggested duration = the minutes of the core videos.
+update public.lessons l set estimated_effort_minutes = s.mins
+from (select lr.lesson_id, sum(r.duration_minutes) mins from public.lesson_resources lr
+      join public.resources r on r.id = lr.resource_id where lr.importance = 'core' group by 1) s
+where s.lesson_id = l.id and l.code in ('P04-M01-L13','P04-M01-L14');
