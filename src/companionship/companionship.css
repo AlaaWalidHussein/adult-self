@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
 
 .cp-page{--cp-ink:#203b33;--cp-muted:#5f776d;--cp-line:#e3ebe5;--cp-card:#fff;--cp-soft:#f5f9f6;--cp-accent:#245a50;--cp-quran:#14342b}
-[data-theme$="dark"] .cp-page{--cp-ink:#e6efea;--cp-muted:#a9bdb4;--cp-line:#34463f;--cp-card:#1b2a26;--cp-soft:#22332e;--cp-accent:#8fd0b8;--cp-quran:#f1f6f3}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-page{--cp-ink:#e6efea;--cp-muted:#a9bdb4;--cp-line:#34463f;--cp-card:#1b2a26;--cp-soft:#22332e;--cp-accent:#8fd0b8;--cp-quran:#f1f6f3}
 
 .cp-page .page-head p{max-width:640px}
 .cp-guest{background:var(--cp-soft);border:1px dashed var(--cp-line);color:var(--cp-ink);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
@@ -22,7 +22,7 @@
 .cp-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .cp-modes button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cp-line);background:var(--cp-card);color:var(--cp-ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
 .cp-modes button.active{background:var(--cp-accent);border-color:var(--cp-accent);color:#fff}
-[data-theme$="dark"] .cp-modes button.active{color:#10201b}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-modes button.active{color:#10201b}
 
 .cp-return,.cp-grow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;color:var(--cp-ink)}
 .cp-return>svg{color:var(--cp-accent)}
@@ -43,7 +43,7 @@
 .cp-card-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .cp-done{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--cp-line);background:transparent;color:var(--cp-muted);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
 .cp-done.on{background:#e4f2ea;color:#245a50;border-color:#9cc5b3}
-[data-theme$="dark"] .cp-done.on{background:#264a3d;color:#d7f0e4;border-color:#3d6656}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-done.on{background:#264a3d;color:#d7f0e4;border-color:#3d6656}
 .cp-link{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--cp-muted);font-size:11px;cursor:pointer;padding:2px}
 .cp-link:hover{color:var(--cp-accent);text-decoration:underline}
 @media(max-width:520px){.cp-link span{display:none}}
@@ -56,19 +56,19 @@
 .cp-badge-personal{background:#f3f4f2;color:#4d5a54}
 .cp-badge-action{background:#e9f5f4;color:#1d6460}
 .cp-badge-fiqh{background:#fbeaea;color:#8a3030}
-[data-theme$="dark"] .cp-badge-quran{background:#21473a;color:#cdeedd}
-[data-theme$="dark"] .cp-badge-tafsir{background:#25364f;color:#d3e0f6}
-[data-theme$="dark"] .cp-badge-hadith{background:#4a3a1d;color:#f5e2bd}
-[data-theme$="dark"] .cp-badge-prompt{background:#3a2e4d;color:#e6dbf6}
-[data-theme$="dark"] .cp-badge-personal{background:#323b37;color:#e2e8e5}
-[data-theme$="dark"] .cp-badge-action{background:#1f4441;color:#cdeeea}
-[data-theme$="dark"] .cp-badge-fiqh{background:#4d2626;color:#f6d6d6}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-quran{background:#21473a;color:#cdeedd}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-tafsir{background:#25364f;color:#d3e0f6}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-hadith{background:#4a3a1d;color:#f5e2bd}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-prompt{background:#3a2e4d;color:#e6dbf6}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-personal{background:#323b37;color:#e2e8e5}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-action{background:#1f4441;color:#cdeeea}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-badge-fiqh{background:#4d2626;color:#f6d6d6}
 
 .cp-ref{font-size:12px;color:var(--cp-muted)}
 .cp-quran{font-weight:400;font-family:'Amiri Quran','Amiri','Scheherazade New','Traditional Arabic',serif;font-size:24px;line-height:2.3;color:var(--cp-quran);text-align:justify;direction:rtl}
 .cp-ayah.tappable{cursor:pointer;border-radius:6px;transition:background .15s}
 .cp-ayah.tappable:hover,.cp-ayah.open{background:rgba(36,90,80,.09)}
-[data-theme$="dark"] .cp-ayah.tappable:hover,[data-theme$="dark"] .cp-ayah.open{background:rgba(143,208,184,.14)}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-ayah.tappable:hover,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-ayah.open{background:rgba(143,208,184,.14)}
 .cp-ayah-no{color:var(--cp-accent);font-size:.8em;margin:0 2px}
 .cp-surah-title{text-align:center;font-weight:700;margin:10px 0 2px;padding:6px;border:1px solid var(--cp-line);border-radius:8px;background:var(--cp-soft)}
 .cp-page-group{display:flex;flex-direction:column;gap:6px}
@@ -99,7 +99,7 @@
 .cp-start>*{flex:1 1 120px;margin-top:0}
 
 .cp-distress{background:#fff4e5;border:1px solid #f1d3a6;color:#6c4a12;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.8}
-[data-theme$="dark"] .cp-distress{background:#3f321d;border-color:#6b5428;color:#f6e3c2}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-distress{background:#3f321d;border-color:#6b5428;color:#f6e3c2}
 
 .cp-setup{display:flex;flex-direction:column;gap:10px;color:var(--cp-ink);max-width:860px}
 .cp-setup h2{margin:0}
@@ -132,5 +132,5 @@
 
 .cp-footer{margin-top:18px;color:var(--cp-muted);font-size:12px;line-height:1.8;text-align:center}
 .cp-basmala{text-align:center}
-[data-theme$="dark"] .cp-page .secondary-btn{background:var(--cp-soft);border-color:var(--cp-line);color:var(--cp-ink)}
-[data-theme$="dark"] .cp-page .ghost-btn{color:var(--cp-ink)}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-page .secondary-btn{background:var(--cp-soft);border-color:var(--cp-line);color:var(--cp-ink)}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .cp-page .ghost-btn{color:var(--cp-ink)}

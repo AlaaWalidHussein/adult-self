@@ -100,17 +100,17 @@
 }
 
 /* Dark mode */
-[data-theme$="dark"] .devotion-prayer,[data-theme$="dark"] .devotion-adhkar-card,[data-theme$="dark"] .devotion-dhikr{background:#1d2e2a;border-color:#30413b}
-[data-theme$="dark"] .devotion-prayer.next{background:#21382f;border-color:#4c8a76}
-[data-theme$="dark"] .devotion-prayer.done,[data-theme$="dark"] .devotion-adhkar-card.done,[data-theme$="dark"] .devotion-dhikr.full{background:#1f3a31;border-color:#3d6656}
-[data-theme$="dark"] .devotion-prayer time,[data-theme$="dark"] .devotion-dhikr-text{color:#e5eee9}
-[data-theme$="dark"] .devotion-check,[data-theme$="dark"] .devotion-seg button,[data-theme$="dark"] .devotion-count-btn{background:#20332d;color:#d4e4dc;border-color:#3a5047}
-[data-theme$="dark"] .devotion-check[aria-pressed=true],[data-theme$="dark"] .devotion-seg button.active,[data-theme$="dark"] .devotion-count-btn.full{background:#3f8a72;border-color:#3f8a72;color:#fff}
-[data-theme$="dark"] .devotion-points{background:#3a3020;color:#f1d39a;border-color:#5a4a2a}
-[data-theme$="dark"] .devotion-dhikr-note{background:#2e2a1e;color:#d9c79b}
-[data-theme$="dark"] .devotion-dhikr-meaning,[data-theme$="dark"] .devotion-location{color:#a7b8af}
-[data-theme$="dark"] .devotion-dhikr-src a{color:#8fc9b2}
-[data-theme$="dark"] .devotion-settings fieldset{border-color:#30413b}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-prayer,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-adhkar-card,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr{background:#1d2e2a;border-color:#30413b}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-prayer.next{background:#21382f;border-color:#4c8a76}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-prayer.done,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-adhkar-card.done,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr.full{background:#1f3a31;border-color:#3d6656}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-prayer time,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-text{color:#e5eee9}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-check,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-seg button,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-count-btn{background:#20332d;color:#d4e4dc;border-color:#3a5047}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-check[aria-pressed=true],:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-seg button.active,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-count-btn.full{background:#3f8a72;border-color:#3f8a72;color:#fff}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-points{background:#3a3020;color:#f1d39a;border-color:#5a4a2a}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-note{background:#2e2a1e;color:#d9c79b}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-meaning,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-location{color:#a7b8af}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-src a{color:#8fc9b2}
+:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-settings fieldset{border-color:#30413b}
 /* v0.9.4 adhkar cards: title/count on one line, buttons on their own row (Naskh font is wider) */
 .devotion-adhkar-card{flex-wrap:wrap;align-items:center;row-gap:10px}
 .devotion-adhkar-copy{flex:1 1 0;min-width:0;gap:2px}

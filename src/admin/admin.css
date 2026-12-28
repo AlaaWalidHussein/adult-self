@@ -56,7 +56,7 @@
 @media(max-width:900px){.adm-two,.adm-three{grid-template-columns:1fr}}
 @media(max-width:600px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-stat b{font-size:21px}.adm-bars{height:130px;gap:3px}.adm-bar-x{font-size:8.5px}}
 /* Resource suggestions review (037) */
-.adm-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-inline-start:6px;border-radius:99px;background:#c9784f;color:#fff;font-size:10.5px;font-weight:700}
+.adm-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-inline-start:6px;border-radius:99px;background:#9c5633;color:#fff;font-size:10.5px;font-weight:700}
 .adm-sg-list{display:grid;gap:12px}
 .adm-sg{padding:16px;display:grid;gap:12px}
 .adm-sg-top{display:flex;gap:14px;align-items:flex-start}

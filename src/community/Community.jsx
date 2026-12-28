@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ban, Flag, Hash, HeartHandshake, Lock, MessageCircle, Reply, Send, ShieldCheck, Trash2, Users, X } from 'lucide-react';
 import './community.css';
+import { withIcons } from '../themeArt.jsx';
 
 // Community chat ("companions on the journey").
 // Rules from the product decisions: women and men have separate spaces (locked at join),
@@ -396,7 +397,7 @@ function ChatRoom({ sb, session, room, me, lang, t, notify, onMeChanged }) {
     <div className="cm-list" ref={listRef} onScroll={onScroll} aria-live="polite">
       {hasMore && <button className="ghost-btn cm-older" onClick={loadOlder}>{t.older}</button>}
       {busy ? <div className="loading"><span className="spinner" />{t.loading}</div>
-        : !msgs.length ? <div className="cm-empty">{t.empty}</div>
+        : !msgs.length ? <div className="cm-empty">{withIcons(t.empty)}</div>
         : msgs.map((m, i) => {
           const a = authors[m.user_id] || {};
           const own = m.user_id === uid;
@@ -413,8 +414,8 @@ function ChatRoom({ sb, session, room, me, lang, t, notify, onMeChanged }) {
                 {own && m.hidden_at && !m.deleted_at && <small className="cm-hidden-note">{t.hiddenOwn}</small>}
               </div>
               {!m.deleted_at && <div className="cm-actions">
-                {!own && ['dua', 'support'].map(k => <button key={k} className={'cm-react ' + (mine[m.id]?.has(k) ? 'on' : '')} onClick={() => react(m, k)} aria-pressed={!!mine[m.id]?.has(k)}>{k === 'dua' ? '🤍' : '🤝'} {t.react[k]}</button>)}
-                {own && onMineCount[m.id] > 0 && <span className="cm-encouraged">{t.encouraged(onMineCount[m.id])}</span>}
+                {!own && ['dua', 'support'].map(k => <button key={k} className={'cm-react ' + (mine[m.id]?.has(k) ? 'on' : '')} onClick={() => react(m, k)} aria-pressed={!!mine[m.id]?.has(k)}>{withIcons(k === 'dua' ? '🤍' : '🤝')} {t.react[k]}</button>)}
+                {own && onMineCount[m.id] > 0 && <span className="cm-encouraged">{withIcons(t.encouraged(onMineCount[m.id]))}</span>}
                 <button className="cm-icon" title={t.reply} aria-label={t.reply} onClick={() => setReplyTo(m)}><Reply size={14} /></button>
                 {!own && <button className="cm-icon" title={t.report} aria-label={t.report} onClick={() => setReportFor(m)}><Flag size={14} /></button>}
                 {!own && <button className="cm-icon" title={t.block} aria-label={t.block} onClick={() => block(m)}><Ban size={14} /></button>}
