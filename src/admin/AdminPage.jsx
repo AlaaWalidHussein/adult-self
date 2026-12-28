@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Lock, RefreshCw, Search, ShieldCheck, Users, Activity, BookOpen, MessageCircle, Flag, VolumeX, Volume2, Ban, Undo2, Lightbulb, ExternalLink, Check, X } from 'lucide-react';
 import './admin.css';
 import { AdminSupportTab } from '../support/Support.jsx';
+import { AdminUpdatesTab } from '../updates/SiteUpdates.jsx';
 
 // Site admin dashboard. Everything comes from SECURITY DEFINER RPCs in 034_app_admin.sql,
 // which return aggregates and basic profile fields only. Private content (journal, notes,
@@ -12,7 +13,7 @@ const L = {
     kicker: 'لوحة الإشراف', title: 'إدارة الموقع',
     desc: 'نظرة عامة على الموقع والمستخدمين، مع الحفاظ على خصوصية كل واحد.',
     privacy: 'خصوصية المستخدمين محفوظة: اللوحة دي بتعرض أرقام عامة وبيانات أساسية بس. اليوميات والملاحظات والمهام والعادات والصلاة والأذكار والنقاط الشخصية مش ظاهرة لأي مشرف.',
-    tabs: { overview: 'نظرة عامة', users: 'المستخدمين', suggestions: 'اقتراحات المصادر', support: 'الدعم' },
+    tabs: { overview: 'نظرة عامة', users: 'المستخدمين', suggestions: 'اقتراحات المصادر', updates: 'الإشعارات', support: 'الدعم' },
     refresh: 'تحديث', loading: 'جاري التحميل…', denied: 'الصفحة دي للمشرفين بس.', error: 'حصلت مشكلة، جرّبي تاني.',
     users: 'المستخدمين', verified: 'أكدوا الإيميل', new7: 'جداد آخر ٧ أيام', new30: 'جداد آخر ٣٠ يوم',
     active1: 'نشطين النهارده', active7: 'نشطين آخر ٧ أيام', active30: 'نشطين آخر ٣٠ يوم',
@@ -42,7 +43,7 @@ const L = {
     kicker: 'Admin', title: 'Site administration',
     desc: 'An overview of the site and its users, with everyone’s privacy kept.',
     privacy: 'User privacy is protected: this page shows totals and basic profile details only. Journals, notes, tasks, habits, prayer, adhkar and personal points are never visible to any admin.',
-    tabs: { overview: 'Overview', users: 'Users', suggestions: 'Resource suggestions', support: 'Support' },
+    tabs: { overview: 'Overview', users: 'Users', suggestions: 'Resource suggestions', updates: 'Notifications', support: 'Support' },
     refresh: 'Refresh', loading: 'Loading…', denied: 'This page is for admins only.', error: 'Something went wrong. Try again.',
     users: 'Users', verified: 'Verified email', new7: 'New, last 7 days', new30: 'New, last 30 days',
     active1: 'Active today', active7: 'Active, last 7 days', active30: 'Active, last 30 days',
@@ -266,7 +267,7 @@ function SuggestionsTab({ sb, t, ar, lang, notify, onCount }) {
   </>;
 }
 
-export default function AdminPage({ sb, lang, notify, onGo }) {
+export default function AdminPage({ sb, lang, notify, onGo, pages }) {
   const ar = lang === 'ar', t = L[ar ? 'ar' : 'en'];
   const [tab, setTab] = useState('overview'), [o, setO] = useState(null), [denied, setDenied] = useState(false), [pending, setPending] = useState(0);
   const load = useCallback(async () => {
@@ -287,6 +288,7 @@ export default function AdminPage({ sb, lang, notify, onGo }) {
     </div>
     {tab === 'overview' ? (o ? <Overview o={o} t={t} ar={ar} lang={lang} onGo={onGo} /> : <div className="loading">{t.loading}</div>)
       : tab === 'support' ? <AdminSupportTab sb={sb} ar={ar} notify={notify} />
+      : tab === 'updates' ? <AdminUpdatesTab sb={sb} lang={lang} notify={notify} pages={pages} />
       : tab === 'users' ? <UsersTab sb={sb} t={t} ar={ar} notify={notify} />
       : <SuggestionsTab sb={sb} t={t} ar={ar} lang={lang} notify={notify} onCount={setPending} />}
   </div>;
