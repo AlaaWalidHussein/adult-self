@@ -79,3 +79,4 @@ Do not reapply these migrations manually. Use Supabase's migration history as th
 - `075_content_understand_yourself.sql`: written by hand. New lessons P04-M01-L13 and L14: 13 more episodes of the Understand Yourself series, 4 core. 277 published lessons, 1024 links. DEV + PROD.
 - `076_content_usul_iman.sql`: written by hand. New module P02-M05 (Foundations of Faith): 8 lessons, 24 videos, 18 core. 37 modules, 285 published lessons, 1048 links. DEV + PROD.
 - `077_content_batch3_leftovers.sql`: written by hand. The last 7 approved videos of review batch 3 in six existing lessons, 4 core. 285 published lessons, 1055 links. DEV + PROD.
+- `078_content_books.sql`: 34 books (23 free, 11 paid) from `scripts/curriculum/build_books_migration.py`, all supplementary. 285 published lessons, 1089 links. DEV + PROD.
