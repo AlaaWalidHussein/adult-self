@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, Clock3, ListFilter, RefreshCw, Settings2, SkipForward, Sparkles, X } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, Clock3, ListFilter, RefreshCw, Settings2, SkipForward, Sparkles, X } from 'lucide-react';
 import { browserTz, mergeSettings, ymdInTz } from '../devotion/prayerTimes.js';
+import { openLessonInRoadmap } from '../plan/PersonalPlan.jsx';
 import './challenges.css';
 
 // Daily challenge widget. Sits next to the prayer & adhkar widget in .dashboard-top-widgets.
@@ -16,7 +17,7 @@ const L = {
   ar_f: {
     kicker: 'تحدي اليوم', done: 'أنجزته', another: 'تحدي تاني', choose: 'اختيار تحدي', skip: 'تخطي النهارده',
     skipped: 'عدّيتي تحدي النهارده، وده عادي. بكرة يوم جديد، أو اختاري تحدي تاني دلوقتي لو حابة.',
-    completed: 'أحسنتِ، التحدي خلص', min: 'د', points: 'نقاط', lesson: 'مرتبط بدرس',
+    completed: 'أحسنتِ، التحدي خلص', min: 'د', points: 'نقاط', lesson: 'الدرس المرتبط', more: 'تفاصيل واختيارات', less: 'إخفاء التفاصيل',
     reflect: 'تأمل بعد الإنجاز (اختياري)', reflectPh: 'اكتبي اللي لاحظتيه…', save: 'حفظ التأمل', saved: 'اتحفظ التأمل',
     finish: 'تأكيد الإنجاز', cancel: 'إلغاء', loading: 'بنجهز تحدي اليوم…', empty: 'مفيش تحديات منشورة لسه. هتظهر هنا بعد المراجعة.',
     signIn: 'سجّل الدخول عشان يظهر تحدي اليوم ويتحفظ إنجازك.', error: 'ماقدرناش نحمّل التحدي. جرّبي تاني.', retry: 'إعادة المحاولة',
@@ -28,7 +29,7 @@ const L = {
   en: {
     kicker: "Today's challenge", done: 'I did it', another: 'Another one', choose: 'Choose', skip: 'Skip today',
     skipped: "You skipped today's challenge, and that's fine. A new day comes tomorrow, or pick another one now if you like.",
-    completed: 'Well done, completed', min: 'min', points: 'pts', lesson: 'Linked lesson',
+    completed: 'Well done, completed', min: 'min', points: 'pts', lesson: 'Linked lesson', more: 'Details & options', less: 'Hide details',
     reflect: 'Reflection (optional)', reflectPh: 'Write what you noticed…', save: 'Save reflection', saved: 'Reflection saved',
     finish: 'Confirm', cancel: 'Cancel', loading: "Preparing today's challenge…", empty: 'No challenges are published yet. They will appear here after the library is reviewed.',
     signIn: "Sign in to see today's challenge and save your progress.", error: 'Could not load the challenge. Please try again.', retry: 'Retry',
@@ -69,7 +70,7 @@ const tx = (o, lang, fem) => (o && ((lang === 'ar' && fem && o.ar_f) || o[lang] 
 const readDevotion = () => { try { return mergeSettings(JSON.parse(localStorage.getItem(LS_DEVOTION))); } catch { return mergeSettings(null); } };
 const localDay = () => ymdInTz(readDevotion().location?.tz || browserTz(), new Date());
 
-export default function DailyChallengeWidget({ sb, session, lang, demo, notify, gender }) {
+export default function DailyChallengeWidget({ sb, session, lang, demo, notify, gender, onGo }) {
   const ar = lang === 'ar';
   const fem = gender === 'female';
   const l = ar ? (fem ? L.ar_f : L.ar) : L.en;
@@ -80,6 +81,7 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
   const [busy, setBusy] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [reflection, setReflection] = useState('');
+  const [more, setMore] = useState(false);
   const [picker, setPicker] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const showPoints = readDevotion().showPoints !== false;
@@ -149,6 +151,11 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
     }
   });
 
+  const openLesson = async () => {
+    const { data } = sb && !demo ? await sb.from('lessons').select('id,module_id').eq('code', c.lesson.code).eq('status', 'published').maybeSingle() : {};
+    if (data) openLessonInRoadmap(data, onGo); else notify?.(l.error);
+  };
+
   const c = state?.challenge;
   const status = state?.status;
 
@@ -163,7 +170,7 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
           </div>
         </div>
         <div className="challenge-head-actions">
-          {showPoints && phase === 'ready' && status !== 'completed' && <span className="challenge-points">+{POINTS} {l.points}</span>}
+          {more && showPoints && phase === 'ready' && status !== 'completed' && <span className="challenge-points">+{POINTS} {l.points}</span>}
           {signedIn && <button type="button" className="icon-btn small" onClick={() => setPrefsOpen(true)} aria-label={l.prefsTitle} title={l.prefsTitle}><Settings2 size={15} /></button>}
         </div>
       </div>
@@ -177,17 +184,17 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
         <>
           <div className={'challenge-body ' + (status || '')}>
             <h3>{status === 'completed' && <Check size={16} className="challenge-done-mark" />}{tx(c.title, lang, fem)}</h3>
-            <p>{tx(c.instructions, lang, fem)}</p>
-            <div className="challenge-meta">
+            <p className={more || confirming ? '' : 'challenge-short'}>{tx(c.instructions, lang, fem)}</p>
+            {more && <div className="challenge-meta">
               <span><Clock3 size={12} />{c.duration_minutes} {l.min}</span>
               <span>{l.diff[c.difficulty] || ''}</span>
-              {c.lesson && <span className="challenge-lesson" title={l.lesson}><BookOpen size={12} />{tx(c.lesson.title, lang)}</span>}
-            </div>
+              {c.lesson && <button type="button" className="challenge-lesson" title={l.lesson} disabled={demo || !onGo} onClick={openLesson}><BookOpen size={12} /><span>{l.lesson}: {tx(c.lesson.title, lang)}</span></button>}
+            </div>}
           </div>
 
           {status === 'skipped' && <p className="challenge-gentle">{l.skipped}</p>}
 
-          {(confirming || status === 'completed') && (
+          {(confirming || (status === 'completed' && more)) && (
             <div className="challenge-reflect">
               <label htmlFor="challenge-reflection">{l.reflect}</label>
               <small>{tx(c.reflection_prompt, lang, fem)}</small>
@@ -199,7 +206,7 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
             {status === 'completed' ? (
               <>
                 <span className="challenge-completed"><Check size={14} />{l.completed}{showPoints && state.points_awarded !== false ? ` · +${POINTS} ${l.points}` : ''}</span>
-                <button type="button" className="ghost-btn" disabled={!!busy || reflection === (state.reflection || '')} onClick={saveReflection}>{l.save}</button>
+                {more && <button type="button" className="ghost-btn" disabled={!!busy || reflection === (state.reflection || '')} onClick={saveReflection}>{l.save}</button>}
               </>
             ) : confirming ? (
               <>
@@ -209,13 +216,14 @@ export default function DailyChallengeWidget({ sb, session, lang, demo, notify, 
             ) : (
               <>
                 <button type="button" className="primary-btn" disabled={!!busy} onClick={() => setConfirming(true)}><Check size={14} />{l.done}</button>
-                <button type="button" className="ghost-btn" disabled={!!busy} onClick={() => swap()}><RefreshCw size={13} className={busy === 'swap' ? 'spin' : ''} />{l.another}</button>
+                {more && <><button type="button" className="ghost-btn" disabled={!!busy} onClick={() => swap()}><RefreshCw size={13} className={busy === 'swap' ? 'spin' : ''} />{l.another}</button>
                 <button type="button" className="ghost-btn" disabled={!!busy} onClick={() => setPicker(true)}><ListFilter size={13} />{l.choose}</button>
-                {status !== 'skipped' && <button type="button" className="text-link challenge-skip" disabled={!!busy} onClick={skip}><SkipForward size={13} />{l.skip}</button>}
+                {status !== 'skipped' && <button type="button" className="text-link challenge-skip" disabled={!!busy} onClick={skip}><SkipForward size={13} />{l.skip}</button>}</>}
               </>
             )}
+            {!confirming && <button type="button" className="text-link challenge-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? l.less : l.more}<ChevronDown size={14} /></button>}
           </div>
-          <p className="challenge-note">{demo ? l.demo + ' ' : ''}{l.note}</p>
+          {more && <p className="challenge-note">{demo ? l.demo + ' ' : ''}{l.note}</p>}
         </>
       )}
 

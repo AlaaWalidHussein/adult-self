@@ -447,3 +447,13 @@ button.top-avatar{border:0;cursor:pointer}
 /* Checkboxes, radios and sliders the browser draws itself */
 input{accent-color:var(--accent,#6f9a7b)}
 .auth-shell:not([data-theme$="-dark"]):not([data-theme="midnight"]):not([data-theme="obsidian"]) :is(.auth-heading>span,.auth-links button,.auth-footer button){color:var(--nav-active-ink,#22564d)}
+
+/* Dashboard: next lesson first, then today's tasks; everything below is quieter. */
+.lesson-column{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lesson-column .pp-card{margin:0}
+.lesson-column .lesson-panel{flex:1}
+.dashboard-grid>.dashboard-calendar{margin:0}
+.bottom-grid{margin-bottom:14px}
+.stats-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.content>.stats-grid.three .stat-card{min-height:0}
+@media(max-width:420px){.stats-grid.three .stat-card{padding:10px}.stats-grid.three .stat-card strong{font-size:20px}}

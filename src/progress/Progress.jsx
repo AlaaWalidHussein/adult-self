@@ -96,7 +96,7 @@ export function MonthReport({ sb, session, lang, demo }) {
         {now.highlights?.length > 0 && <div className="panel pr-text"><h3>{ar ? 'من أحلى اللي في مذكّراتك' : 'Highlights from your journal'}</h3>{now.highlights.map((h, i) => <blockquote key={i}><p>{h.text}</p><small>{dayName(h.day, ar)}</small></blockquote>)}</div>}
         {Object.keys(now.moods || {}).length > 0 && <div className="panel pr-text"><h3>{ar ? 'إحساسك في التدوينات' : 'How you felt in your entries'}</h3><div className="pr-chips">{Object.keys(MOODS).filter(m => now.moods[m]).map(m => <span key={m}>{MOODS[m][ar ? 0 : 1]} <b>{now.moods[m]}</b></span>)}</div></div>}
       </>}
-      <p className="pr-foot">{ar ? 'الصلاة والأذكار وصحبة القرآن وتحديات العبادة مش في التقرير عن قصد: العبادة مش أرقام بنقارنها.' : 'Prayer, adhkar, the Quran path and worship challenges are left out on purpose: worship is not a number to compare.'}</p>
+      <p className="pr-foot">{ar ? 'الصلاة والأذكار وصحبة القرآن وعادات العبادة وتحدياتها مش في التقرير عن قصد: العبادة مش أرقام بنقارنها.' : 'Prayer, adhkar, the Quran path, and worship habits and challenges are left out on purpose: worship is not a number to compare.'}</p>
     </>}
   </section>;
 }
