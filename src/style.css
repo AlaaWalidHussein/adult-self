@@ -418,3 +418,4 @@ button.top-avatar{border:0;cursor:pointer}
 .main>footer{padding-inline:27px}
 @media(max-width:760px){.main>footer{padding-inline:16px}}
 .app-shell .sidebar-bottom button{border:1px solid var(--line,#e4eae2);border-radius:9px;background:transparent;color:inherit;cursor:pointer}
+.sound-actions{display:flex;flex-wrap:wrap;gap:8px}
