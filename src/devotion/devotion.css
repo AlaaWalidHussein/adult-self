@@ -3,46 +3,36 @@
 .dashboard-top-widgets:has(> :nth-child(2)){grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}
 @media(max-width:1100px){.dashboard-top-widgets:has(> :nth-child(2)){grid-template-columns:minmax(0,1fr)}}
 
-.devotion-widget{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0}
-.devotion-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.devotion-head h2{margin:3px 0 4px;font-size:17px}
-.devotion-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.devotion-location{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;border:0;background:none;padding:0;color:#6f8a80;font-size:11px;text-align:start}
-.devotion-location:hover{color:#245a50;text-decoration:underline}
-.devotion-dot{opacity:.5}
-.devotion-points{background:#fff6e6;color:#94661b;border:1px solid #f1e0bf;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
-.devotion-rot{transform:rotate(180deg)}
+.devotion-widget{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;padding:13px 15px}
+.devotion-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.devotion-head h2{margin:0;font-size:15px}
+.devotion-head-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.devotion-location{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:6px 0;color:#6f8a80;font-size:12px;text-align:start}
+.devotion-location:hover{color:#245a50}
+.devotion-points{background:#fff6e6;color:#94661b;border:1px solid #f1e0bf;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
 
-.devotion-prayers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.devotion-prayer{display:flex;flex-direction:column;gap:6px;border:1px solid #e6ede7;border-radius:12px;padding:10px;background:#fbfcfa;min-width:0;transition:border-color .2s,background .2s}
-.devotion-prayer.next{border-color:#9cc5b3;background:#f1f8f3;box-shadow:0 0 0 2px rgba(76,138,118,.08)}
+/* Each prayer is one button: tap it to mark it, tap again to undo. */
+.devotion-prayers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.devotion-prayer{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid #e6ede7;border-radius:10px;padding:6px 3px;background:#fbfcfa;min-width:0;min-height:50px;transition:border-color .2s,background .2s}
+.devotion-prayer.next{border-color:#4c8a76;background:#f1f8f3}
 .devotion-prayer.done{background:#eef6f0;border-color:#cfe3d6}
-.devotion-prayer-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:20px}
-.devotion-prayer-top b{font-size:13px}
-.devotion-prayer time{font:700 16px 'AS Naskh','AS Amiri','Tajawal',sans-serif;color:#1d3431;direction:ltr;text-align:start}
-[dir=rtl] .devotion-prayer time{text-align:right}
-.devotion-badge{font-size:9px;font-weight:700;background:#245a50;color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
-.devotion-badge.soft{background:#e6efe9;color:#3c6b5d}
+.devotion-prayer:disabled{opacity:.6;cursor:wait}
+.devotion-prayer-top{display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%}
+.devotion-prayer-top b{font-size:13px;color:#1d3431}
+.devotion-prayer time{font:700 13px 'AS Naskh','AS Amiri','Tajawal',sans-serif;color:#1d3431;direction:ltr;white-space:nowrap}
+[dir=rtl] .devotion-prayer time{direction:rtl}
+.devotion-tick{width:15px;height:15px;flex:0 0 auto;display:grid;place-items:center;border:1px solid #8ab4a0;border-radius:50%;color:#fff}
+[aria-pressed=true]>.devotion-tick,[aria-pressed=true] .devotion-tick{background:#2d6b5a;border-color:#2d6b5a}
+.devotion-prayer:focus-visible,.devotion-tick-btn:focus-visible,.devotion-adhkar-open:focus-visible{outline:2px solid #4c8a76;outline-offset:2px}
 
-.devotion-check{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #d8e6dc;background:#fff;color:#557c67;border-radius:999px;padding:6px 10px;font-size:11px;min-height:32px;white-space:nowrap}
-.devotion-check svg{opacity:.35}
-.devotion-check small{font-size:9px;color:#a08348}
-.devotion-check[aria-pressed=true]{background:#2d6b5a;border-color:#2d6b5a;color:#fff}
-.devotion-check[aria-pressed=true] svg{opacity:1}
-.devotion-check:disabled{opacity:.6;cursor:wait}
-.devotion-check:focus-visible,.devotion-count-btn:focus-visible,.devotion-location:focus-visible{outline:2px solid #4c8a76;outline-offset:2px}
+.devotion-count-btn:focus-visible,.devotion-location:focus-visible{outline:2px solid #4c8a76;outline-offset:2px}
 
-.devotion-adhkar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.devotion-adhkar-card{display:flex;align-items:center;gap:10px;border:1px solid #e6ede7;border-radius:12px;padding:10px 12px;background:#fbfcfa;min-width:0}
+.devotion-adhkar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.devotion-adhkar-card{display:flex;align-items:stretch;border:1px solid #e6ede7;border-radius:10px;background:#fbfcfa;min-width:0}
 .devotion-adhkar-card.done{background:#eef6f0;border-color:#cfe3d6}
-.devotion-adhkar-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-.devotion-adhkar-card.morning .devotion-adhkar-icon{background:#fff4dc;color:#b07a12}
-.devotion-adhkar-card.evening .devotion-adhkar-icon{background:#e9e8f7;color:#5a55a0}
-.devotion-adhkar-copy{display:flex;flex-direction:column;min-width:0;flex:1}
-.devotion-adhkar-copy b{font-size:13px}
-.devotion-adhkar-copy small{font-size:10px;color:#8a9790}
-.devotion-adhkar-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.devotion-adhkar-actions .ghost-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font-size:11px;border-radius:999px;min-height:32px}
+.devotion-tick-btn{display:grid;place-items:center;border:0;background:none;padding:0 11px;min-height:38px}
+.devotion-adhkar-open{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;padding-inline-end:11px;color:var(--accent);text-align:start}
+.devotion-adhkar-open b{flex:1;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .devotion-note{margin:0;font-size:10.5px;line-height:1.7;color:#8a9790}
 
 /* Modals */
@@ -86,16 +76,10 @@
 .devotion-count-btn.full{background:#2d6b5a;border-color:#2d6b5a;color:#fff}
 .devotion-count-btn.full small{color:#d5e8de}
 
-/* Small screens: prayers scroll horizontally, adhkar stack */
-@media(max-width:760px){
-  .devotion-prayers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin-inline:-4px;padding-inline:4px;scrollbar-width:thin}
-  .devotion-prayer{flex:0 0 118px;scroll-snap-align:start}
-  .devotion-adhkar{grid-template-columns:minmax(0,1fr)}
-}
 @media(max-width:420px){
-  .devotion-adhkar-card{flex-wrap:wrap}
-  .devotion-adhkar-actions{width:100%;justify-content:stretch}
-  .devotion-adhkar-actions>*{flex:1}
+  .devotion-prayer-top{gap:3px}
+  .devotion-prayer-top b,.devotion-prayer time{font-size:12px}
+  .devotion-tick{width:13px;height:13px}
   .devotion-dhikr-text{font-size:17px}
 }
 
@@ -111,10 +95,4 @@
 :is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-meaning,:is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-location{color:#a7b8af}
 :is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-dhikr-src a{color:#8fc9b2}
 :is([data-theme$="dark"],[data-theme="midnight"],[data-theme="obsidian"]) .devotion-settings fieldset{border-color:#30413b}
-/* v0.9.4 adhkar cards: title/count on one line, buttons on their own row (Naskh font is wider) */
-.devotion-adhkar-card{flex-wrap:wrap;align-items:center;row-gap:10px}
-.devotion-adhkar-copy{flex:1 1 0;min-width:0;gap:2px}
-.devotion-adhkar-copy b{font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.devotion-adhkar-copy small{font-size:12px;white-space:nowrap}
-.devotion-adhkar-actions{flex:1 0 100%;width:100%;display:flex;gap:8px;justify-content:stretch}
-.devotion-adhkar-actions>*{flex:1 1 0;justify-content:center;white-space:nowrap}
+.app-shell .devotion-prayer.next{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}

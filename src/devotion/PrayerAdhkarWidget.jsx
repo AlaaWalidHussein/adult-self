@@ -1,15 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, BookOpen, Check, ChevronDown, ExternalLink, LocateFixed, MapPin, Moon, RotateCcw, Settings, Sun, X } from 'lucide-react';
+import { Bell, BookOpen, Check, ExternalLink, LocateFixed, MapPin, Moon, RotateCcw, Settings, Sun, X } from 'lucide-react';
 import { ADHKAR } from './adhkarData.js';
 import { CITIES, METHODS, PRAYERS, addDays, browserTz, computePrayerTimes, currentAndNext, formatTime, instantInTz, mergeSettings, ymdInTz } from './prayerTimes.js';
 import './devotion.css';
 import { countAr, isFemale } from '../wording.js';
 
-const adhkarCount = (n, ar) => ar ? countAr(n, 'ذكر واحد', 'ذكرين', 'أذكار', 'ذكر') : `${n} adhkar`;
 
 const LS_SETTINGS = 'adult-self-devotion-settings';
 const LS_CHECKS = 'adult-self-devotion-checks';
-const LS_COLLAPSED = 'adult-self-devotion-collapsed';
 const LS_NOTIFIED = 'adult-self-devotion-notified';
 const POINTS_EACH = 10;
 
@@ -74,7 +72,6 @@ export default function PrayerAdhkarWidget({ sb, session, lang, demo, notify }) 
   const [busyKey, setBusyKey] = useState('');
   const [showSettings, setShowSettings] = useState(false);
   const [adhkarOpen, setAdhkarOpen] = useState(null); // 'morning' | 'evening' | null
-  const [collapsed, setCollapsed] = useState(() => readJson(LS_COLLAPSED, false));
   const [now, setNow] = useState(() => new Date());
   const tz = settings.location.tz || browserTz();
   const day = ymdInTz(tz, now);
@@ -153,63 +150,37 @@ export default function PrayerAdhkarWidget({ sb, session, lang, demo, notify }) 
   return (
     <section className="panel devotion-widget" aria-label={l.kicker}>
       <div className="devotion-head">
-        <div>
-          <div className="section-kicker">{l.kicker}</div>
-          <h2>{l.title}</h2>
-          <button type="button" className="devotion-location" onClick={() => setShowSettings(true)}>
-            <MapPin size={13} /><span>{cityName}</span><span className="devotion-dot">·</span>
-            <span>{METHODS.find(m => m.key === settings.method)?.[ar ? 'ar' : 'en']}</span>
-          </button>
-        </div>
+        <h2>{l.title}</h2>
         <div className="devotion-head-actions">
-          {settings.showPoints && <span className="devotion-points" title={l.note}>{todayPoints} {l.points}</span>}
-          <button type="button" className="icon-btn small" onClick={() => setShowSettings(true)} aria-label={l.settings}><Settings size={16} /></button>
-          <button type="button" className="icon-btn small" onClick={() => { setCollapsed(!collapsed); writeJson(LS_COLLAPSED, !collapsed); }} aria-expanded={!collapsed} aria-label={collapsed ? l.expand : l.collapse}>
-            <ChevronDown size={16} className={collapsed ? '' : 'devotion-rot'} />
+          {settings.showPoints && todayPoints > 0 && <span className="devotion-points" title={l.note}>{todayPoints} {l.points}</span>}
+          <button type="button" className="devotion-location" onClick={() => setShowSettings(true)} aria-label={l.settings + ': ' + cityName} title={l.settings}>
+            <MapPin size={13} /><span>{cityName}</span><Settings size={14} />
           </button>
         </div>
       </div>
-      {!collapsed && <>
-        <div className="devotion-prayers" role="list">
-          {PRAYERS.map(p => {
-            const isDone = !!checks[p.key];
-            return (
-              <div role="listitem" key={p.key} className={'devotion-prayer' + (isDone ? ' done' : '') + (next === p.key ? ' next' : '') + (current === p.key ? ' current' : '')}>
-                <div className="devotion-prayer-top">
-                  <b>{ar ? p.ar : p.en}</b>
-                  {next === p.key && <span className="devotion-badge">{l.next}</span>}
-                  {current === p.key && !isDone && <span className="devotion-badge soft">{l.now}</span>}
-                </div>
-                <time>{times ? formatTime(times[p.key], tz, lang) : '—'}</time>
-                <button type="button" className="devotion-check" aria-pressed={isDone} disabled={busyKey === p.key}
-                  onClick={() => toggle(p.key)} aria-label={(isDone ? l.undo : l.mark) + ' ' + (ar ? p.ar : p.en)}>
-                  <Check size={14} /><span>{isDone ? l.done : l.mark}</span>
-                  {settings.showPoints && !isDone && <small>+{POINTS_EACH}</small>}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-        <div className="devotion-adhkar">
-          {[['morning', Sun, 'adhkar_morning'], ['evening', Moon, 'adhkar_evening']].map(([k, Icon, key]) => (
-            <div key={k} className={'devotion-adhkar-card ' + k + (adhkarDone[k] ? ' done' : '')}>
-              <span className="devotion-adhkar-icon"><Icon size={18} /></span>
-              <div className="devotion-adhkar-copy">
-                <b>{l[k]}</b>
-                <small>{adhkarDone[k] ? l.setDone : adhkarCount(ADHKAR.filter(a => a.when === k || a.when === 'both').length, ar)}</small>
-              </div>
-              <div className="devotion-adhkar-actions">
-                <button type="button" className="ghost-btn" onClick={() => setAdhkarOpen(k)}><BookOpen size={14} />{l.open}</button>
-                <button type="button" className="devotion-check" aria-pressed={adhkarDone[k]} disabled={busyKey === key} onClick={() => toggle(key)}>
-                  <Check size={14} /><span>{adhkarDone[k] ? l.done : l.mark}</span>
-                  {settings.showPoints && !adhkarDone[k] && <small>+{POINTS_EACH}</small>}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="devotion-note">{l.note}{!signedIn && <> {l.signIn}</>}</p>
-      </>}
+      <div className="devotion-prayers" role="group" aria-label={l.title}>
+        {PRAYERS.map(p => {
+          const isDone = !!checks[p.key], name = ar ? p.ar : p.en;
+          return (
+            <button type="button" key={p.key} className={'devotion-prayer' + (isDone ? ' done' : '') + (next === p.key ? ' next' : '')}
+              aria-pressed={isDone} disabled={busyKey === p.key} onClick={() => toggle(p.key)}
+              aria-label={`${isDone ? l.undo : l.mark} ${name}${next === p.key ? ` (${l.next})` : current === p.key ? ` (${l.now})` : ''}`} title={isDone ? l.undo : l.mark}>
+              <span className="devotion-prayer-top"><i className="devotion-tick">{isDone && <Check size={11} />}</i><b>{name}</b></span>
+              <time>{times ? formatTime(times[p.key], tz, lang) : '—'}</time>
+            </button>
+          );
+        })}
+      </div>
+      <div className="devotion-adhkar">
+        {[['morning', Sun, 'adhkar_morning'], ['evening', Moon, 'adhkar_evening']].map(([k, Icon, key]) => (
+          <div key={k} className={'devotion-adhkar-card ' + k + (adhkarDone[k] ? ' done' : '')}>
+            <button type="button" className="devotion-tick-btn" aria-pressed={adhkarDone[k]} disabled={busyKey === key} onClick={() => toggle(key)}
+              aria-label={(adhkarDone[k] ? l.undo : l.mark) + ' ' + l[k]} title={adhkarDone[k] ? l.undo : l.mark}><i className="devotion-tick">{adhkarDone[k] && <Check size={11} />}</i></button>
+            <button type="button" className="devotion-adhkar-open" onClick={() => setAdhkarOpen(k)} title={l.open}><Icon size={15} /><b>{l[k]}</b><BookOpen size={14} /></button>
+          </div>
+        ))}
+      </div>
+      {!signedIn && <p className="devotion-note">{l.signIn}</p>}
       {showSettings && <SettingsModal l={l} ar={ar} settings={settings} onSave={saveSettings} onClose={() => setShowSettings(false)} />}
       {adhkarOpen && <AdhkarModal l={l} ar={ar} when={adhkarOpen} day={day} done={adhkarDone[adhkarOpen]}
         onClose={() => setAdhkarOpen(null)}
@@ -290,6 +261,7 @@ function SettingsModal({ l, ar, settings, onSave, onClose }) {
           <label>{l.madhab}<select value={s.madhab} onChange={e => setS({ ...s, madhab: e.target.value })}><option value="shafi">{l.shafi}</option><option value="hanafi">{l.hanafi}</option></select></label>
         </div>
         <label className="devotion-switch"><input type="checkbox" checked={s.showPoints} onChange={e => setS({ ...s, showPoints: e.target.checked })} /><span>{l.showPoints}</span></label>
+        <small className="devotion-hint">{l.note}</small>
         <fieldset>
           <legend><Bell size={13} /> {l.reminders}</legend>
           <label className="devotion-switch"><input type="checkbox" checked={s.reminders.enabled} onChange={e => setRem({ enabled: e.target.checked })} /><span>{l.enableReminders}</span></label>

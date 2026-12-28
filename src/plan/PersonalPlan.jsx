@@ -55,7 +55,7 @@ function usePlan(sb, session, demo) {
   return { ...state, uid, byCode, plan, setState, reload: () => load().then(setState) };
 }
 
-function openLessonInRoadmap(lesson, onGo) {
+export function openLessonInRoadmap(lesson, onGo) {
   writePlace('roadmap.query', '');
   writePlace('roadmap.module', lesson.module_id);
   writePlace('roadmap.lesson', lesson.id);
@@ -257,8 +257,8 @@ export function PersonalPlanCard({ planNext, lang, demo, onGo }) {
   return (
     <button type="button" className="panel pp-card" onClick={() => onGo('plan')}>
       <Route size={20} />
-      <span><b>{ar ? 'خطتي الشخصية' : 'My personal plan'}</b><small>{!hasPlan
-        ? (ar ? 'كام سؤال ويطلعلك جدول على مقاسك' : 'A few questions, then a schedule that fits you')
+      <span><b>{hasPlan ? (ar ? 'خطتي الشخصية' : 'My personal plan') : (ar ? w('ابدئي من هنا: خطتي الشخصية', 'ابدأ من هنا: خطتي الشخصية') : 'Start here: my personal plan')}</b><small>{!hasPlan
+        ? (ar ? 'كام سؤال عنك، ويطلعلك ترتيب دروس وجدول على مقاسك' : 'A few questions about you, then lessons and a schedule that fit')
         : (ar ? 'خلّصت المرحلة دي' : 'You finished this stage')}</small></span>
       {ar ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
     </button>

@@ -93,11 +93,11 @@ export function useFocusTimer({sb,session,demo,lang,notify,onChanged}){
  };
  const offsetFrom=(r,mid)=>{const s=ts(r?.segment_started_at||r?.updated_at);return s&&mid?Math.round(mid-s):offsetRef.current};
 
- const start=useCallback(async(kind,seconds)=>{
+ const start=useCallback(async(kind,seconds,{taskId=null,lessonId=null}={})=>{
   if(busy)return{ok:false};setBusy(true);
   try{
    if(demo){const nowIso=new Date().toISOString();const fake={id:'preview-'+Date.now(),session_type:kind,planned_duration_seconds:seconds,status:'active',elapsed_seconds:0,segment_started_at:nowIso,created_at:nowIso};commit(fake,0);playSound('focusStart');setMiniHidden(false);notifyRef.current?.(ar?'بدأت جلسة تجريبية؛ لن تُحفظ في حسابك.':'Preview session started; it will not be saved to an account.');return{ok:true,data:fake}}
-   const res=await rpc('start_focus_session',{p_session_type:kind,p_planned_duration_seconds:seconds,p_task_instance_id:null});
+   const res=lessonId?await rpc('start_lesson_focus_session',{p_planned_duration_seconds:seconds,p_lesson_id:lessonId}):await rpc('start_focus_session',{p_session_type:kind,p_planned_duration_seconds:seconds,p_task_instance_id:taskId});
    if(!res.ok)return res;
    const{data}=await sb.from('user_focus_sessions').select('*').eq('id',res.data).maybeSingle();
    commit(data,offsetFrom(data,res.mid));playSound('focusStart');setMiniHidden(false);changedRef.current?.();return{ok:true,data};
