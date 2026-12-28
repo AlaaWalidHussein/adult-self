@@ -77,3 +77,4 @@ Do not reapply these migrations manually. Use Supabase's migration history as th
 - `073_content_thinking_clearly.sql`: written by hand. New lesson P04-M06-L06 (The Art of Thinking Clearly): 3 approved videos, and 28xa-ikiZm4 moved there from P04-M06-L02. 275 published lessons, 1010 links. DEV + PROD. Do not rerun older content migrations after it.
 - `074_content_relationships_book.sql`: written by hand. One approved supplementary video in P05-M03-L07. 275 published lessons, 1011 links. DEV + PROD.
 - `075_content_understand_yourself.sql`: written by hand. New lessons P04-M01-L13 and L14: 13 more episodes of the Understand Yourself series, 4 core. 277 published lessons, 1024 links. DEV + PROD.
+- `076_content_usul_iman.sql`: written by hand. New module P02-M05 (Foundations of Faith): 8 lessons, 24 videos, 18 core. 37 modules, 285 published lessons, 1048 links. DEV + PROD.
