@@ -104,7 +104,7 @@ function Questions({ ar, initial, saving, onDone, onCancel }) {
         {step > 0 ? <button type="button" className="ghost-btn" onClick={() => go(step - 1)}><Prev size={16} />{ar ? 'السؤال اللي قبله' : 'Previous'}</button> : onCancel ? <button type="button" className="ghost-btn" onClick={onCancel}>{ar ? 'إلغاء' : 'Cancel'}</button> : <span />}
         <button type="button" className="primary-btn" disabled={!s.ok || saving} onClick={() => (last ? onDone(a) : go(step + 1))}>{last ? (ar ? 'جهّز خطتي' : 'Build my plan') : (ar ? 'التالي' : 'Next')}{!last && <Next size={16} />}</button>
       </div>
-      <p className="pp-private"><Lock size={14} />{ar ? 'الأسئلة دي بترتب الدروس بس، ومش اختبار نفسي ولا تشخيص. إجاباتك خاصة بيك ومحدش غيرك بيشوفها على الموقع.' : 'These questions only order the lessons. They are not a psychological test or a diagnosis. Your answers are private and nobody else on the site can see them.'}</p>
+      <p className="pp-private"><Lock size={14} />{ar ? w('الأسئلة دي بترتب الدروس بس، ومش اختبار نفسي ولا تشخيص. إجاباتك خاصة بيكي ومحدش غيرك بيشوفها على الموقع.', 'الأسئلة دي بترتب الدروس بس، ومش اختبار نفسي ولا تشخيص. إجاباتك خاصة بيك ومحدش غيرك بيشوفها على الموقع.') : 'These questions only order the lessons. They are not a psychological test or a diagnosis. Your answers are private and nobody else on the site can see them.'}</p>
     </section>
   );
 }

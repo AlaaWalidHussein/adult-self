@@ -4,7 +4,7 @@ import './curriculum.css';
 import { forgetScroll, readPlace, useScrollMemory, writePlace } from '../keepPlace.js';
 import SuggestResource from './SuggestResource.jsx';
 import { playSound } from '../sounds.js';
-import { w } from '../wording.js';
+import { w, countAr } from '../wording.js';
 import { withIcons } from '../themeArt.jsx';
 import { BookBadge, BookLink } from '../library/BookBadge.jsx';
 import { isSequential, lockedLessons, readOpened, writeOpened } from './lessonOrder.js';
@@ -59,6 +59,9 @@ function minutesLabel(n, ar) {
   const h = Math.floor(n / 60), m = n % 60;
   return ar ? `${h} س${m ? ` ${m} د` : ''}` : `${h} h${m ? ` ${m} min` : ''}`;
 }
+
+const lessonsLabel = (n, ar) => ar ? countAr(n, 'درس واحد', 'درسين', 'دروس', 'درس') : `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
+const modulesLabel = (n, ar) => ar ? countAr(n, 'وحدة واحدة', 'وحدتين', 'وحدات', 'وحدة') : `${n} ${n === 1 ? 'module' : 'modules'}`;
 
 export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, signedIn, done, onDone, next, onNext }) {
   const ar = lang === 'ar';
@@ -154,7 +157,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
         <section className={'panel lesson-done' + (done ? ' is-done' : '')}>
           {done
             ? <><span className="lesson-done-mark"><CheckCircle2 size={18} />{ar ? 'خلّصت الدرس ده' : 'You finished this lesson'}</span><button type="button" className="ghost-btn" onClick={toggleDone} disabled={saving}>{ar ? 'تراجع' : 'Undo'}</button>{next && <button type="button" className="primary-btn lesson-next" onClick={onNext}><span>{ar ? 'الدرس اللي بعده: ' : 'Next lesson: '}{tr(next.title, lang)}</span><Forward size={16} /></button>}</>
-            : <><button type="button" className="primary-btn" onClick={toggleDone} disabled={saving || !signedIn}><Check size={16} />{ar ? 'خلّصت الدرس' : 'I finished this lesson'}</button><small>{signedIn ? (ar ? 'العلامة دي خاصة بيك، والتراجع عنها ممكن في أي وقت.' : 'A mark for you only. You can undo it any time.') : (ar ? 'سجّل الدخول عشان تحفظ الدروس اللي خلّصتها.' : 'Sign in to keep track of the lessons you finish.')}</small></>}
+            : <><button type="button" className="primary-btn" onClick={toggleDone} disabled={saving || !signedIn}><Check size={16} />{ar ? 'خلّصت الدرس' : 'I finished this lesson'}</button><small>{signedIn ? (ar ? w('العلامة دي خاصة بيكي، والتراجع عنها ممكن في أي وقت.', 'العلامة دي خاصة بيك، والتراجع عنها ممكن في أي وقت.') : 'A mark for you only. You can undo it any time.') : (ar ? 'سجّل الدخول عشان تحفظ الدروس اللي خلّصتها.' : 'Sign in to keep track of the lessons you finish.')}</small></>}
         </section>
       )}
       {items !== null && <SuggestResource sb={sb} lang={lang} lessonId={lesson.id} demo={demo} />}
@@ -289,7 +292,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
         const count = lessons.filter(l => ms.some(m => m.id === l.module_id)).length;
         return (
           <section className="roadmap-pillar" key={p.id}>
-            <div className="roadmap-hero panel"><span className="stat-icon green"><Compass /></span><div><b>{tr(p.title, lang)}</b><p><bdi>{p.code}</bdi> · <bdi>{ms.length} {t.modules}</bdi> · <bdi>{count} {t.lessons}</bdi></p></div></div>
+            <div className="roadmap-hero panel"><span className="stat-icon green"><Compass /></span><div><b>{tr(p.title, lang)}</b><p><bdi>{p.code}</bdi> · <bdi>{modulesLabel(ms.length, ar)}</bdi> · <bdi>{lessonsLabel(count, ar)}</bdi></p></div></div>
             <div className="roadmap-modules">
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
@@ -300,7 +303,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
                   <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
                     <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
                       <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
-                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{ls.length} {t.lessons}{m.id === startModule && (ordered || !uid) && <span className="path-chip">{ar ? 'البداية المقترحة' : 'Suggested start'}</span>}</p></div>
+                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{lessonsLabel(ls.length, ar)}{m.id === startModule && (ordered || !uid) && <span className="path-chip">{ar ? 'البداية المقترحة' : 'Suggested start'}</span>}</p></div>
                       <ChevronDown className={expanded === m.id ? 'rotated' : ''} />
                     </button>
                     {expanded === m.id && (

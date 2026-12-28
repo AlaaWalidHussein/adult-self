@@ -6,3 +6,8 @@ let female = false;
 export const setWordingGender = gender => { female = gender === 'female'; };
 export const isFemale = () => female;
 export const w = (feminine, general) => (female ? feminine : general);
+// Counted nouns: "درس واحد", "درسين", "3 دروس", "24 درس".
+export const countAr = (n, one, two, few, many) => {
+  const r = n % 100;
+  return n === 1 ? one : n === 2 ? two : `${n} ${r >= 3 && r <= 10 ? few : many}`;
+};
