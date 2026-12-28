@@ -1,29 +1,40 @@
-"""Builds migration 067: Ahmad Alsayed's series on women's issues as a new module, one video per lesson.
+"""Builds a new module from one approved series, one video per lesson: 067 (P06-M06) and 069 (P03-M05).
 Usage: build_v18_migration.py <approved module json> <YouTube metadata json>
-Summaries, levels and lesson titles come from the approved list; titles and minutes from YouTube."""
+Summaries, levels and lesson titles come from the approved list; minutes and (unless TITLES says otherwise) titles from YouTube."""
 import json, sys
 approved, meta = (json.load(open(f)) for f in sys.argv[1:3])
 clean = lambda s: ' '.join(s.replace('ي\u0654', 'ئ').split())
 new, items = approved['new_module'], approved['items']
 C = new['code']
-MODULE = dict(code=C, pillar=C[:3], slug='women-in-islam', title=new['title'], display_order=6,
-              central_question=dict(ar='إزاي نفهم مكانة المرأة ودورها من نصوص الوحي؟', en='How do the texts of revelation shape our understanding of women and their role?'),
-              importance='supplementary', launch_phase=3, challenge_domain='LRN')
-FIRST_WEEK = 23  # the weeks of P06 go on after P06-M05
+# module fields, first week (the weeks go on after the module before it), migration file, and for each video
+# its learning role (f, u, a, r: see the SQL) and why it was selected
+MODULES = {
+    'P06-M06': (dict(slug='women-in-islam', display_order=6, importance='supplementary', launch_phase=3, challenge_domain='LRN',
+                     central_question=dict(ar='إزاي نفهم مكانة المرأة ودورها من نصوص الوحي؟', en='How do the texts of revelation shape our understanding of women and their role?')),
+                23, '067_content_women_module', [
+        ('f', 'مدخل السلسلة وقواعدها.'), ('u', 'البداية من تكريم الإسلام.'), ('u', 'نماذج من العهد النبوي.'),
+        ('u', 'نماذج في العلم والتعليم.'), ('a', 'رؤية متوازنة للمسؤوليات.'), ('a', 'تحديات وتوصيات عملية.'),
+        ('a', 'خطوات لدور نافع النهارده.'), ('u', 'توسّع في مصادر الشبهات.'), ('r', 'ملحق السلسلة.')]),
+    'P03-M05': (dict(slug='map-of-purification', display_order=5, importance='core', launch_phase=2, challenge_domain='SPR',
+                     central_question=dict(ar='إيه مصادر تزكية النفس، وإزاي أمشي فيها خطوة خطوة؟', en='What purifies the soul, and how do I take it step by step?')),
+                20, '069_content_tazkiyah_module', [
+        ('f', 'بداية الدورة ومعنى التزكية.'), ('a', 'المداومة على القليل.'), ('a', 'السنة في تفاصيل اليوم.'),
+        ('u', 'معرفة الله بأسمائه.'), ('u', 'أعمال القلوب هي الأصل.'), ('r', 'تذكّر الآخرة بتوازن.'),
+        ('a', 'ذكر ودعاء بحضور قلب.'), ('r', 'ختام الدورة بنماذج عملية.')])}
+# The YouTube titles of this course carry promotion and emojis, so the site shows topic, series and part.
+TITLES = {'P03-M05': lambda x: f"{x['title']} | خريطة التزكية ({x['episode']}) | سوبر مسلم | علاء حامد"}
+fields, FIRST_WEEK, FILE, ROWS = MODULES[C]
+MODULE = dict(code=C, pillar=C[:3], title=new['title'], **fields)
 NOTICE = 'المحتوى ده للتزكية'  # the approved mental-health notice gets a warning sign
-# learning role (f, u, a, r: see the SQL) and why each video was selected
-ROWS = dict(zip([x['video_id'] for x in items], [
-    ('f', 'مدخل السلسلة وقواعدها.'), ('u', 'البداية من تكريم الإسلام.'), ('u', 'نماذج من العهد النبوي.'),
-    ('u', 'نماذج في العلم والتعليم.'), ('a', 'رؤية متوازنة للمسؤوليات.'), ('a', 'تحديات وتوصيات عملية.'),
-    ('a', 'خطوات لدور نافع النهارده.'), ('u', 'توسّع في مصادر الشبهات.'), ('r', 'ملحق السلسلة.')]))
 data, core, lessons = [], [], []
 for n, x in enumerate(items, 1):
     vid, code = x['video_id'], x['lesson']
     assert code == f'{C}-L{n:02}' and ('المخرج:' in x['summary_ar']) == (x['level'] == 'core')
     lines = [('⚠️ ' if l.startswith(NOTICE) else '') + l for l in x['lines']]
-    if n == 1: lines.insert(0, new['note_ar'])  # shown once: the site does not show module descriptions
-    role, why = ROWS[vid]
-    data.append('¦'.join([vid, code, '1', x['level'][0] + role + 'is', str(meta[vid][0]), 'محاضرة', clean(meta[vid][1]), clean(meta[vid][2]),
+    if n == 1 and new.get('note_ar'): lines.insert(0, new['note_ar'])  # shown once: the site does not show module descriptions
+    role, why = ROWS[n - 1]
+    title = TITLES[C](x) if C in TITLES else clean(meta[vid][2])
+    data.append('¦'.join([vid, code, '1', x['level'][0] + role + 'is', str(meta[vid][0]), 'محاضرة', clean(meta[vid][1]), title,
                           '~~'.join(lines + [x['summary_ar'].replace('المخرج:', '~M')]), why]))
     if x['level'] == 'core': core.append(code)
     lessons.append(dict(code=code, module=C, display_order=n, slug=code.lower(), title=x['new_lesson_title'], suggested_week=FIRST_WEEK + n - 1))
@@ -46,7 +57,7 @@ from (select lr.lesson_id, sum(r.duration_minutes) mins from public.lesson_resou
       join public.resources r on r.id = lr.resource_id where lr.importance = 'core' group by 1) s
 where s.lesson_id = l.id and l.code like '{C}-L%';
 """
-open('database/migrations/067_content_women_module.sql', 'w').write(
+open(f'database/migrations/{FILE}.sql', 'w').write(
     f"-- New module {C}: {len(items)} approved videos in {len(lessons)} lessons.\n"
     "-- Generated by scripts/curriculum/build_v18_migration.py. Safe to run twice.\n" + sql)
 print(len(items), 'videos', len(core), 'core')
