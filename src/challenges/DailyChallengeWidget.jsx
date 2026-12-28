@@ -52,17 +52,17 @@ L.ar = {
 const DEMO = [
   { code: 'DC-EMO-001', domain_code: 'EMO', domain_title: { ar: 'الراحة والصحة النفسية', en: 'Rest & Emotional Wellbeing' }, difficulty: 1, duration_minutes: 3,
     title: { ar: 'تنفس مربع', en: 'Box breathing' },
-    instructions: { ar: 'تنفس بطريقة المربع: شهيق 4، حبس 4، زفير 4، حبس 4، لمدة ثلاث دقائق.', en: 'Do box breathing: inhale 4, hold 4, exhale 4, hold 4, for three minutes.' },
-    reflection_prompt: { ar: 'كيف تغيّر إحساسك بعد التمرين؟', en: 'How did you feel after the exercise?' } },
+    instructions: { ar: 'اتنفس بطريقة المربع: شهيق 4، حبس 4، زفير 4، حبس 4، لمدة تلات دقايق.', en: 'Do box breathing: inhale 4, hold 4, exhale 4, hold 4, for three minutes.' },
+    reflection_prompt: { ar: 'إحساسك اتغير إزاي بعد التمرين؟', en: 'How did you feel after the exercise?' } },
   { code: 'DC-CHR-003', domain_code: 'CHR', domain_title: { ar: 'الأخلاق والقيم', en: 'Character & Values' }, difficulty: 1, duration_minutes: 5,
     title: { ar: 'كلمة طيبة مقصودة', en: 'A deliberate kind word' },
-    instructions: { ar: 'قل كلمة تقدير صادقة ومحددة لثلاثة أشخاص اليوم.', en: 'Give sincere, specific appreciation to three people today.' },
-    reflection_prompt: { ar: 'كيف استقبلوا التقدير؟ وكيف شعرت أنت؟', en: 'How did they receive it, and how did you feel?' },
+    instructions: { ar: 'قول كلمة تقدير صادقة ومحددة لتلات أشخاص النهارده.', en: 'Give sincere, specific appreciation to three people today.' },
+    reflection_prompt: { ar: 'استقبلوا التقدير إزاي؟ وإنت حسيت بإيه؟', en: 'How did they receive it, and how did you feel?' },
     lesson: { code: 'P01-M04-L03', title: { ar: 'القيم الإسلامية: القيم الأساسية ومعانيها', en: 'Islamic Values: Core Values & Their Meanings' } } },
   { code: 'DC-LRN-001', domain_code: 'LRN', domain_title: { ar: 'التعلم والمعرفة', en: 'Learning & Knowledge' }, difficulty: 1, duration_minutes: 20,
-    title: { ar: 'قراءة عشر صفحات', en: 'Read ten pages' },
-    instructions: { ar: 'اقرأ عشر صفحات من كتاب نافع.', en: 'Read ten pages of a beneficial book.' },
-    reflection_prompt: { ar: 'ما الفكرة التي تريد تذكرها؟', en: 'Which idea do you want to remember?' } },
+    title: { ar: 'قراية عشر صفحات', en: 'Read ten pages' },
+    instructions: { ar: 'اقرا عشر صفحات من كتاب نافع.', en: 'Read ten pages of a beneficial book.' },
+    reflection_prompt: { ar: 'إيه الفكرة اللي عايز تفتكرها؟', en: 'Which idea do you want to remember?' } },
 ];
 
 // Arabic text uses the feminine variant (ar_f) when the profile gender is female; otherwise the general form.
