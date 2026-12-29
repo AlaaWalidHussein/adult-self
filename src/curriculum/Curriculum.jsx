@@ -64,7 +64,7 @@ function minutesLabel(n, ar) {
 const lessonsLabel = (n, ar) => ar ? countAr(n, 'درس واحد', 'درسين', 'دروس', 'درس') : `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 const modulesLabel = (n, ar) => ar ? countAr(n, 'وحدة واحدة', 'وحدتين', 'وحدات', 'وحدة') : `${n} ${n === 1 ? 'module' : 'modules'}`;
 
-export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, backLabel, onBack, session, notify, onGo, onProgress, done, onDone, next, onNext }) {
+export function LessonDetail({ sb, lang, demo, lesson, place, module, pillar, focusId, backLabel, onBack, session, notify, onGo, onProgress, done, onDone, next, onNext }) {
   const ar = lang === 'ar';
   const uid = session?.user?.id, signedIn = !!uid;
   const steps = useSteps();
@@ -138,7 +138,7 @@ export function LessonDetail({ sb, lang, demo, lesson, module, pillar, focusId, 
     <div className="lesson-detail">
       <button className="ghost-btn lesson-back" onClick={onBack}><Back size={16} />{backLabel || (ar ? 'رجوع للدروس' : 'Back to lessons')}</button>
       <header className="panel lesson-detail-head">
-        <small>{lesson.code}{pillar ? ` · ${tr(pillar.title, lang)}` : ''}{module ? ` · ${tr(module.title, lang)}` : ''}</small>
+        <small>{[place, pillar && tr(pillar.title, lang), module && tr(module.title, lang)].filter(Boolean).join(' · ')}</small>
         <h2>{tr(lesson.title, lang)}</h2>
         <div className="lesson-detail-meta">
           {lesson.suggested_week && <span><CalendarDays size={14} />{ar ? `الأسبوع المقترح ${lesson.suggested_week}` : `Suggested week ${lesson.suggested_week}`}</span>}
@@ -297,9 +297,11 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
   const openLesson = (l, resourceId = '') => { forgetScroll('roadmap/' + l.id); setExpanded(l.module_id); setFocusId(resourceId); setOpenId(l.id); };
   const lessonHits = q ? [...lessons].sort((a, b) => (a.code > b.code ? 1 : -1)).filter(l => { const m = modById[l.module_id]; return (tr(l.title, lang) + ' ' + l.code + ' ' + tr(m?.title, lang) + ' ' + tr(pilById[m?.pillar_id]?.title, lang)).toLowerCase().includes(q); }) : [];
   const resourceHits = q ? (resources || []).filter(r => (tr(r.title, lang) + ' ' + (r.author || '')).toLowerCase().includes(q)).slice(0, 30) : [];
+  // Readers see "Lesson 3", counted in reading order; the code stays internal, since lessons keep theirs when they move.
+  const lessonPlace = l => { const n = lessons.filter(x => x.module_id === l.module_id).indexOf(l) + 1; return n ? (ar ? `الدرس ${n}` : `Lesson ${n}`) : ''; };
   const siblings = open ? lessons.filter(l => l.module_id === open.module_id) : [];
   const nextLesson = open && siblings[siblings.indexOf(open) + 1];
-  if (open) return <div className="content"><LessonDetail key={open.id} next={nextLesson} onNext={() => openLesson(nextLesson)} sb={sb} lang={lang} demo={demo} lesson={open} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} session={session} notify={notify} onGo={onGo} onProgress={onProgress} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
+  if (open) return <div className="content"><LessonDetail key={open.id} next={nextLesson} onNext={() => openLesson(nextLesson)} sb={sb} lang={lang} demo={demo} lesson={open} place={lessonPlace(open)} module={modById[open.module_id]} pillar={pilById[modById[open.module_id]?.pillar_id]} focusId={focusId} backLabel={q ? (ar ? 'رجوع لنتائج البحث' : 'Back to search results') : ''} onBack={() => setOpenId('')} session={session} notify={notify} onGo={onGo} onProgress={onProgress} done={doneIds.has(open.id)} onDone={done => markDone(open.id, done)} /></div>;
   if (openId && loading) return <div className="content"><div className="loading">{t.loading}</div></div>;
   return (
     <div className="content">
@@ -312,7 +314,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
             {lessonHits.map(l => { const m = modById[l.module_id]; return (
               <button type="button" className="panel learning-card learning-card-btn" key={l.id} onClick={() => openLesson(l)}>
                 <span className="lesson-icon"><BookOpen /></span>
-                <div><small>{l.code}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
+                <div><small>{lessonPlace(l)}</small><h3>{tr(l.title, lang)}</h3><p>{tr(m?.title, lang)}{m && pilById[m.pillar_id] ? ` · ${tr(pilById[m.pillar_id].title, lang)}` : ''}</p></div>
                 <span className="duration-chip"><Clock3 size={14} />{minutesLabel(l.estimated_effort_minutes || 30, ar)}</span>
               </button>); })}
           </div>
@@ -339,7 +341,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
         const count = lessons.filter(l => ms.some(m => m.id === l.module_id)).length;
         return (
           <section className="roadmap-pillar" key={p.id}>
-            <div className="roadmap-hero panel"><span className="stat-icon green"><Compass /></span><div><b>{tr(p.title, lang)}</b><p><bdi>{p.code}</bdi> · <bdi>{modulesLabel(ms.length, ar)}</bdi> · <bdi>{lessonsLabel(count, ar)}</bdi></p></div></div>
+            <div className="roadmap-hero panel"><span className="stat-icon green"><Compass /></span><div><b>{tr(p.title, lang)}</b><p><bdi>{modulesLabel(ms.length, ar)}</bdi> · <bdi>{lessonsLabel(count, ar)}</bdi></p></div></div>
             <div className="roadmap-modules">
               {ms.map((m, i) => {
                 const ls = lessons.filter(l => l.module_id === m.id);
@@ -350,7 +352,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
                   <article className="panel roadmap-module" key={m.id} ref={m.id === focusModule ? moduleRef : undefined}>
                     <button className="module-toggle" onClick={() => setExpanded(expanded === m.id ? '' : m.id)}>
                       <span className="module-number">{String(i + 1).padStart(2, '0')}</span>
-                      <div><small>{m.code}</small><h3>{tr(m.title, lang)}</h3><p>{lessonsLabel(ls.length, ar)}{m.id === startModule && (ordered || !uid) && <span className="path-chip">{ar ? 'البداية المقترحة' : 'Suggested start'}</span>}</p></div>
+                      <div><small>{ar ? `الوحدة ${i + 1}` : `Module ${i + 1}`}</small><h3>{tr(m.title, lang)}</h3><p>{lessonsLabel(ls.length, ar)}{m.id === startModule && (ordered || !uid) && <span className="path-chip">{ar ? 'البداية المقترحة' : 'Suggested start'}</span>}</p></div>
                       <ChevronDown className={expanded === m.id ? 'rotated' : ''} />
                     </button>
                     {expanded === m.id && (
@@ -364,7 +366,7 @@ export function CurriculumRoadmap({ sb, lang, t, demo, session, isAdmin, notify,
                         ) : (
                           <button type="button" className="lesson-line lesson-line-btn" key={l.id} onClick={() => openLesson(l)}>
                             {doneIds.has(l.id) ? <CheckCircle2 size={17} className="lesson-line-done" role="img" aria-label={ar ? 'خلّصته' : 'Finished'} /> : <BookOpen size={17} />}
-                            <div><b>{tr(l.title, lang)}</b><small>{l.code}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
+                            <div><b>{tr(l.title, lang)}</b><small>{lessonPlace(l)}{l.suggested_week ? (ar ? ` · أسبوع ${l.suggested_week}` : ` · week ${l.suggested_week}`) : ''}</small></div>
                             {l === here && <span className="path-chip">{ls.some(x => doneIds.has(x.id)) ? (ar ? w('كمّلي من هنا', 'كمّل من هنا') : 'Continue here') : (ar ? w('ابدئي من هنا', 'ابدأ من هنا') : 'Start here')}</span>}
                           </button>
                         ))}
