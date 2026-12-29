@@ -39,6 +39,7 @@ function unlock() {
 const ready = () => soundsOn() && ctx?.state === 'running';
 
 export function playSound(name) {
+  if (name === 'done') window.dispatchEvent(new Event('yane-done')); // buds fly up (motion/motion.js), even when muted
   if (!ready()) return;
   for (const [freq, start, length, loudness = 1] of SOUNDS[name]) {
     const osc = ctx.createOscillator(), gain = ctx.createGain(), at = ctx.currentTime + start;
