@@ -84,3 +84,4 @@ Do not reapply these migrations manually. Use Supabase's migration history as th
 - `081_hide_paid_books.sql`: the 11 paid books become `unavailable`, so they leave the lessons and the library; rows and lesson links stay for a restore. 23 free books remain. DEV + PROD.
 - `083_content_free_books.sql`: 7 free alternatives to the hidden paid books (8 lesson links), links only. 30 visible books. DEV + PROD.
 - `085_content_source_review.sql`: written by hand. 14 videos from the source review (4 core): new lesson P04-M02-L04 «أبي الذي أكره» with 3, the rest in 11 existing lessons. 286 published lessons, 1116 links. DEV + PROD.
+- `086_content_safahat_books.sql`: 8 free Arabic books on safahat.org, supplementary, links only. 38 visible books, 1124 links. DEV + PROD.
