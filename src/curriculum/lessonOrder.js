@@ -6,6 +6,7 @@
 const OPEN_PILLARS = ['P02'];
 const OPEN_MODULES = [
   'P03-M01', 'P03-M03', // prayer and dhikr, repentance
+  'P03-M06', // patience and trials: support in hardship
   'P04-M02', 'P04-M04', // wounds and when to seek a professional, anxiety and quick calming
   'P06-M03', 'P06-M04', 'P07-M02', 'P07-M03', // enrichment topics that do not build on each other
 ];
