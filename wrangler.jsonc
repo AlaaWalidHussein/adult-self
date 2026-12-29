@@ -5,7 +5,9 @@
 {
   "name": "adult-self",
   "compatibility_date": "2026-12-01",
+  "main": "./worker/index.js",
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
