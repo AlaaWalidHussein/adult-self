@@ -2,8 +2,9 @@ import React,{forwardRef,useEffect,useImperativeHandle,useRef} from 'react';
 
 // Cloudflare Turnstile (free) for sign-in, sign-up, password reset and email links.
 // The site key is public. The matching secret lives only in Supabase:
-// Authentication > Attack Protection > CAPTCHA. Without a site key nothing loads.
-export const SITE_KEY=(import.meta.env.VITE_TURNSTILE_SITE_KEY||'').trim();
+// Authentication > Attack Protection > CAPTCHA. The widget accepts only the live
+// hostname; anywhere else the check fails quietly and no token is sent.
+export const SITE_KEY=(import.meta.env.VITE_TURNSTILE_SITE_KEY||'0x4AAAAAAHMfnwtBY9Iksiiw').trim();
 const SRC='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const QUIET_WAIT=12000,INTERACTIVE_WAIT=120000;
 
