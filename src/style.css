@@ -457,3 +457,4 @@ input{accent-color:var(--accent,#6f9a7b)}
 .stats-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .content>.stats-grid.three .stat-card{min-height:0}
 @media(max-width:420px){.stats-grid.three .stat-card{padding:10px}.stats-grid.three .stat-card strong{font-size:20px}}
+.captcha-box:empty{display:none}
